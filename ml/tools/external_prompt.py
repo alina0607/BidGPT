@@ -423,9 +423,32 @@ CUE_FAMILIES = {   # family: (the words of it check_cues.py looks for, how the p
              "doesn't shed much (typed as doesnt is fine)"),
     "notmuch": (r"\bnot much\b", "not much (\"not much shedding\", \"not much fur on the sofa\")"),
     "barely": (r"\bbarely\b", "barely"), "hardly": (r"\bhardly\b", "hardly"),
+    # 3235 on (prompts_3235_plan.md section 2)
+    "notcalm": (r"\bnot (very |that |so |really |too )?calm\b|n't (very |that |so |really |too )?calm\b|\bisnt (very )?calm",
+                "not very calm (or isn't very calm, not that calm)"),
+    "notlap": (r"\bnot (a |much of a |really a )?lap|n't (a |much of a |really a )?lap|\bisnt a lap",
+               "not a lap cat (or isn't a lap cat)"),
+    "notshy": (r"\bnot (at all |a bit |one bit )?shy\b|n't (at all |a bit )?shy\b|\bisnt shy",
+               "not shy (\"not shy at all\", \"isn't shy\")"),
+    "never_lived": (r"\bnever (lived|been around|met|had)\b|n't (lived|met|been around)\b|\bnever live\b",
+                    "never lived with (or hasn't met, never been around)"),
+    "but_never": (r"\b(but|tho|though)\b", "but (or tho), with the never in the half after it"),
+    "plural": (r"\b(eyes|paws|whiskers)\b", "the plural noun exactly as the sheet says it (her blue eyes)"),
+    "mine": (r"\bmy (older |old )?(cat|girl|boy)\b", "my older cat (the seller's own cat)"),
+    "few_months": (r"\b(few|couple of) months\b", "a few months"),
+    "months5": (r"\b(5|five)\b[^.?!]{0,12}\b(months?|mos?|mths?)\b", "the number 5 and the word months"),
+    "years5": (r"\b(5|five)\b[^.?!]{0,12}\b(years?|yrs?)\b", "the number 5 and the word years"),
 }
+NEG_FAMILIES = ("notcalm", "notlap", "notshy", "never_lived", "but_never", "plural", "mine", "few_months", "months5",
+                "years5")      # 3235 on: listed only in the cue plans of that batch on, so older plans stay as written
 FORMS = {"full": "a full sentence", "fragment": "a player's fragment",
-         "typed": "typed the way this seller types (lowercase, short forms)"}
+         "typed": "typed the way this seller types (lowercase, short forms)",
+         # 3235 on (plan 2, G2): how players really typed in notebook 15; the round gets "player": true (item 60)
+         "player": ("the way a player types in the game, NOT the seller's usual style: one of a filler (\"I mean\", "
+                    "\"like\", \"kinda\"), a grammar slip (\"she play\", \"prefers live\", \"enjoys outdoor\"), or a "
+                    "long sentence with no punctuation; the small word still in the first six words. Put \"player\": true "
+                    "in this round. Every buyer reacts exactly as to the correct sentence and restates it in correct "
+                    "English, never copying the slip (item 60)")}
 NEGATION_FAMILIES = ("nt", "not", "no", "never", "without", "little", "frag")
 CUE_OPTIONS = {   # the families the targets of one value take in turn, by seed (plan 3.2 shares, 4.3 balance)
     "sheds a lot": ("plain", "never", "nt", "no", "plain"), "sheds very little": ("nt", "little", "frag", "little", "little"),
@@ -474,6 +497,8 @@ GOOD_NEWS = {   # (topic, side): good for most buyers ("+"), bad ("-"), or neith
     ("food", "A"): "+", ("food", "B"): "-", ("pests", "A"): "+", ("pests", "B"): "-", ("litter", "A"): "+",
     ("litter", "B"): "-", ("handling", "A"): "+", ("handling", "B"): "-", ("microchip", "A"): "+",
     ("microchip", "B"): "-",
+    ("calm", "A"): "+", ("calm", "B"): "-", ("lap", "A"): "+", ("lap", "B"): "-", ("shy", "A"): "-", ("shy", "B"): "+",
+    ("looks", "A"): "+",
 }
 TOPIC_WORDS = {   # how check_cues.py finds the answer about a topic
     "shed": r"shed|fur\b|hair", "spay": r"spay|neuter|fix|intact|entire|\bop\b|operation|snip",
@@ -485,6 +510,8 @@ TOPIC_WORDS = {   # how check_cues.py finds the answer about a topic
     "papers": r"paper|pedigree|registered|purebred|pure breed", "food": r"\beat|food|chicken|brand|wet|dry|fussy|picky",
     "pests": r"flea|mite", "litter": r"litter|box", "handling": r"pick|held|hold|carr|lap\b",
     "microchip": r"chip", "origin": r"stray|found|claim",
+    "calm": r"calm|lazy|mellow|relaxed|laid.?back|chill", "lap": r"\blap\b|cuddl", "shy": r"\bshy\b|stranger",
+    "looks": r"\b(eyes|paws|whiskers)\b",
 }
 SIDE_WORDS = {   # (topic, side): words the answer must have to be on that side, and words it must not have
     ("shed", "A"): (r"a lot|lots|loads|tons|everywhere|heaps|constant|non ?stop|stops?\b|end to|plenty|so much",
@@ -528,6 +555,13 @@ SIDE_WORDS = {   # (topic, side): words the answer must have to be on that side,
     ("handling", "B"): (r"hate|n't like|not a fan|won't|n't want", None),
     ("microchip", "A"): (r"chip", r"\bnot\b|\bno chip|n't|nope"), ("microchip", "B"): (r"\bnot\b|\bno\b|n't|nope", None),
     ("origin", "C"): (r"stray", None),
+    ("calm", "A"): (r"calm|lazy|mellow|relaxed|laid.?back", r"not (very |that |so |really )?calm|n't (very |that |so )?calm"),
+    ("calm", "B"): (r"not (very |that |so |really |too )?calm|n't (very |that |so |really |too )?calm|isnt (very )?calm", None),
+    ("lap", "A"): (r"cuddl|\blap\b", r"not (a |much of a )?lap|n't (a |much of a )?lap"),
+    ("lap", "B"): (r"not (a |much of a |really a )?lap|n't (a |much of a |really a )?lap|isnt a lap", None),
+    ("shy", "A"): (r"\bshy\b", r"not (at all )?shy|n't (at all )?shy"),
+    ("shy", "B"): (r"not (at all |a bit |one bit )?shy|n't (at all |a bit )?shy|isnt shy", None),
+    ("looks", "A"): (r"\b(eyes|paws|whiskers)\b", None),
 }
 TAKE = {   # (topic, side): how the buyers the target turns take it (plan 3.1, last column)
     ("shed", "A"): "the allergic buyer, and any buyer whose card minds shedding, lowers; everyone else keeps",
@@ -568,6 +602,13 @@ TAKE = {   # (topic, side): how the buyers the target turns take it (plan 3.1, l
     ("senior", "B"): "every buyer lowers once (the vet bills or the tests it needs)",
     ("papers", "B"): "a breeder withdraws (no registration); a buyer who prizes pedigree lowers once; everyone else keeps",
     ("papers", "U"): "nobody moves: each buyer keeps and says how they will find out (ask for the breeder's papers)",
+    ("calm", "A"): "the buyers whose card asks for a calm or quiet cat raise; everyone else keeps",
+    ("calm", "B"): "the buyers whose card asks for a calm or quiet cat lower once; everyone else keeps",
+    ("lap", "A"): "the buyer whose card wants a lap cat or company raises; everyone else keeps",
+    ("lap", "B"): "the buyer whose card wants a lap cat or company lowers once; everyone else keeps",
+    ("shy", "A"): "the buyer whose card wants an outgoing cat lowers once; everyone else keeps",
+    ("shy", "B"): "the buyer whose card wants an outgoing cat raises; everyone else keeps",
+    ("looks", "A"): "the buyer who cares how things look raises; everyone else keeps",
 }
 TAKE_HEARD = {   # 3050 on: sides TAKE leaves to the life-fact rule, said in the target's own row
     ("litter", "A"): "nobody moves: fully litter trained is what every buyer expects, so they keep",
@@ -647,6 +688,110 @@ SHAPES = {   # 3150 on (prompts_3150_plan.md section 2): a target's shape change
                   r"(spay|neuter|intact|fix|\bop\b)|(spay|neuter|intact|fix|\bop\b)[^.?!]*"
                   r"(little|much|\bbit\b|barely|hardly|n't shed|not shed)", r"a lot|loads|tons|everywhere")},
 }
+_APT, _NURSE, _RETIRED, _ROAD, _HIKER, _KIDS, _LOOKS = (
+    "lives in a small apartment", "is a nurse working night shifts", "is retired and home all day", "lives on a busy road",
+    "spends weekends hiking and wants an adventure cat", "is buying for a family with young kids",
+    "cares a lot about how things look")
+_KEEP_NOT = ("everyone else keeps, and a buyer who restates it keeps the negation word (item 54): at least two of the "
+             "buyers it does not concern say it with the \"not\" or \"never\" in their keep line")
+SHAPES.update({   # 3235 on (prompts_3235_plan.md section 2)
+    "neg_calm": {
+        "cues": ("notcalm",),
+        "said": "not very calm (with the negation: \"She's not very calm\", \"She isn't a calm cat\")",
+        "take": ("the buyers whose card asks for a calm or quiet cat (the one in a small apartment, the night shift "
+                 "nurse) lower once; " + _KEEP_NOT + " (\"Not being very calm leaves my $70 alone\", never "
+                 "\"A calm cat ...\")"),
+        "expect": {_APT: "-", _NURSE: "-"}},
+    "pos_calm": {
+        "cues": ("plain",), "said": "calm and lazy",
+        "take": ("the buyers whose card asks for a calm or quiet cat (the one in a small apartment, the night shift "
+                 "nurse) raise; everyone else keeps"),
+        "expect": {_APT: "+", _NURSE: "+"}},
+    "neg_lap": {
+        "cues": ("notlap",), "said": "not a lap cat (\"She isn't a lap cat\")",
+        "take": ("the buyer who is retired and home all day (their card wants company on the lap) lowers once; the "
+                 "buyer who works long hours keeps (not a lap cat says nothing about being fine alone, item 8); "
+                 + _KEEP_NOT),
+        "expect": {_RETIRED: "-", _LONG: "0"}},
+    "pos_lap": {
+        "cues": ("plain",), "said": "very cuddly",
+        "take": ("the buyer who is retired and home all day raises; the buyer who works long hours lowers once (a "
+                 "cuddly cat wants a person around); everyone else keeps"),
+        "expect": {_RETIRED: "+", _LONG: "-"}},
+    "neg_shy": {
+        "cues": ("notshy",), "said": "not shy at all (\"She's not shy at all\")",
+        "take": ("the buyer on a busy road (their card wants an outgoing cat that copes with noise) raises; " + _KEEP_NOT),
+        "expect": {_ROAD: "+", _KIDS: "0"}},
+    "pos_shy": {
+        "cues": ("plain",), "said": "shy with strangers",
+        "take": "the buyer on a busy road (their card wants an outgoing cat) lowers once; everyone else keeps",
+        "expect": {_ROAD: "-", _KIDS: "0"}},
+    "never_dogs": {
+        "cues": ("never_lived",),
+        "said": ("has never met a dog, said as never lived with dogs (\"She's never lived with a dog\"; not word for "
+                 "word the playtest's \"She has never lived with dogs\", item 60)"),
+        "take": ("the buyer with two dogs lowers once (their card is about this); " + _KEEP_NOT + " (\"Never having "
+                 "lived with dogs doesn't touch my allergy\", never \"the dog she lived with\")"),
+        "expect": {_DOGS: "-"},
+        "words": (None, r"never|n't (lived|met|been)", r"\bshe(?:'s| has) lived with (a |two )?dogs?\b")},
+    "never_kids": {
+        "cues": ("never_lived",),
+        "said": "has never met children (\"She hasn't met children\", \"never been around kids\")",
+        "take": "the buyer with young kids lowers once (their card is about this); " + _KEEP_NOT,
+        "expect": {_KIDS: "-"}},
+    "lived_dogs": {
+        "cues": ("plain",), "said": "has lived with a dog",
+        "take": "the buyer with two dogs raises; everyone else keeps",
+        "expect": {_DOGS: "+"}},
+    "never_road": {
+        "cues": ("but_never",),
+        "said": ("goes outside every day, but has never crossed the road: both halves in one answer, the never in "
+                 "the second half (\"She's out every day, but she's never crossed the road\")"),
+        "take": ("the buyer on a busy road lowers once (she goes out, and the road is out there; item 53: the going "
+                 "out half is closer to their card) and names both halves, keeping the never; the hiker raises (she "
+                 "goes out every day); everyone else keeps. Nobody says she never goes out"),
+        "expect": {_ROAD: "-", _HIKER: "+"},
+        "words": (r"\bout|road", r"\bout\b[^.?!]*\bnever\b[^.?!]*(road|cross)", r"never goes out|n't go out|indoor only")},
+    "asker_place": {
+        "cues": ("never",),
+        "said": ("indoor-only (\"She never goes out\"); the buyer on a busy road asks it, and their question names "
+                 "their own road"),
+        "take": ("the buyer on a busy road raises; the hiker, if bidding, lowers; every other buyer keeps and speaks of "
+                 "their own card, never of the asker's road (item 58: not \"the road was already in my offer\")"),
+        "expect": {_ROAD: "+"}},
+    "plural_looks": {
+        "cues": ("plural",),
+        "take": ("the buyer who cares how things look raises and restates it as a plural (\"Blue eyes like that ...\", "
+                 "\"Those blue eyes ...\"), never \"A blue eyes\" (item 57); everyone else keeps"),
+        "expect": {_LOOKS: "+"}},
+    "seller_cat": {
+        "cues": ("mine",),
+        "said": "has lived with another cat: the seller's own older cat (\"She's lived with my older cat\")",
+        "take": ("the buyer with an older cat at home raises; every buyer who mentions it says \"your older cat\" or "
+                 "\"her old housemate\", never \"my older cat\" (item 58); everyone else keeps"),
+        "expect": {_OLD: "+"},
+        "words": (r"\bcats?\b|older|my (girl|boy)", r"lived|my (older |old )?(cat|girl|boy)", r"n't get on|never met")},
+    "cat_months": {
+        "cues": ("few_months",),
+        "said": ("has lived with another cat, the seller's own older cat, for a few months (\"For a few months she "
+                 "shared a home with my old cat\")"),
+        "take": ("the buyer with an older cat at home raises; a few months is how long the two cats lived together, "
+                 "not her age, so nobody calls her young, grown or settled because of it (item 59); buyers say \"your "
+                 "older cat\", never \"my older cat\" (item 58); everyone else keeps"),
+        "expect": {_OLD: "+", _LONG: "0"},
+        "words": (r"\bcats?\b|older|my (girl|boy)", r"lived|my (older |old )?(cat|girl|boy)", r"n't get on|never met")},
+    "months5": {
+        "cues": ("months5",),
+        "take_add": (" The buyer who works long hours keeps (item 9). Five months is a kitten: nobody calls her grown, "
+                     "settled or a young adult (item 59)."),
+        "expect": {_LONG: "0"},
+        "words": (None, r"\b(5|five)\b", r"\b(years?|yrs?)\b")},
+    "years5": {
+        "cues": ("years5",),
+        "take_add": " The buyer who works long hours keeps (item 9). Five years is a grown cat, not a kitten (item 59).",
+        "expect": {_LONG: "0"},
+        "words": (None, r"\b(5|five)\b", r"\b(months?|mos?)\b")},
+})
 FLIP_SIGNS = {   # (topic, side): {persona: the sign plan 3.1 asks for}; check_cues.py lists the other signs to read
     ("shed", "A"): {"is allergic and worried about fur": "-"}, ("shed", "B"): {"is allergic and worried about fur": "+"},
     ("shed", "U"): {"is allergic and worried about fur": "0"},
@@ -675,6 +820,10 @@ FLIP_SIGNS = {   # (topic, side): {persona: the sign plan 3.1 asks for}; check_c
     ("handling", "A"): {"is buying for a family with young kids": "+"},
     ("handling", "B"): {"is buying for a family with young kids": "-"},
     ("microchip", "A"): {"lives on a busy road": "+"}, ("microchip", "B"): {"is a student on a tight budget": "-"},
+    ("calm", "A"): {"lives in a small apartment": "+"}, ("calm", "B"): {"lives in a small apartment": "-"},
+    ("lap", "A"): {"is retired and home all day": "+"}, ("lap", "B"): {"is retired and home all day": "-"},
+    ("shy", "A"): {"lives on a busy road": "-"}, ("shy", "B"): {"lives on a busy road": "+"},
+    ("looks", "A"): {"cares a lot about how things look": "+"},
 }
 CONTROLS = {   # kind: (how many in the batch, what to write, an example about another cat)
     "unrelated": (15, "an answer with a negation in a clause about something not on the sheet, then the fact",
@@ -719,6 +868,9 @@ HABITS = ("meows loudly for breakfast", "uses a scratching post, never the sofa"
           "afraid of the vacuum", "picky about litter", "sheds a lot", *S.TEMPER, *S.LIFE_FACTS["handling"][0],
           *S.LIFE_FACTS["food"][0], "on a monthly flea treatment")
 FACT_WORDS = (   # (a piece of a sheet fact, the words that show it in an answer); the first piece found counts
+    ("not very calm", r"calm"), ("not a lap cat", r"\blap\b"), ("not shy", r"\bshy\b"),      # 3235 on (target-only)
+    ("crossed the road", r"road|cross"), ("seller's own old", r"old(er)? cat|my cat|other cat"),
+    ("eyes", r"\beyes\b"), ("paws", r"\bpaws\b"), ("whiskers", r"whiskers"),
     ("spayed", r"spay|neuter|fix|intact|entire"), ("vaccin", r"shot|vacc|jab|booster"), ("bloodwork", r"blood|kidney"),
     ("FIV", r"fiv|felv|test"), ("microchip", r"chip"), ("cold", r"cold|sneez|sniffl"), ("thyroid", r"thyroid|pill"),
     ("joints", r"joint|stiff"), ("vet visit", r"\bvet\b"), ("dewormed", r"worm"), ("cuddly", r"cuddl"),
@@ -761,7 +913,7 @@ def cue_plan(seeds: list[int]) -> dict:
         c, rng = s["cat"], random.Random(seed * 7 + 3)
         targets = []
         persona_name = {x["persona"]: x["name"] for x in s["buyers"]}
-        for entry in S.PAIRED_SEEDS[seed]:
+        for index, entry in enumerate(S.PAIRED_SEEDS[seed]):
             topic, side, value, group = entry[:4]
             shape = entry[6] if len(entry) > 6 else None        # 3150 on (SHAPES)
             sh = SHAPES.get(shape, {})
@@ -794,6 +946,8 @@ def cue_plan(seeds: list[int]) -> dict:
                     targets[-1]["flip"] = []
                 asker = S.BUYER[entry[5]] if entry[5] else None
                 targets[-1].update({"heard": entry[4], "asker": asker, "asker_name": persona_name.get(asker)})
+            if S.PLAYER_VOICE.get(seed) == index:     # 3235 on: typed like a player (plan 2, G2)
+                targets[-1].update({"form": "player", "player": True})
         if seed in S.PAIRED_BUTS:
             plan[str(seed)] = _heard_entry(seed, s, targets, members)
             continue
@@ -817,7 +971,8 @@ def cue_plan(seeds: list[int]) -> dict:
             "buyers": S.paired_buyers(seed), "names": {x["name"]: x["persona"] for x in s["buyers"]}, "fragments": 2}
     words, pattern = held_out(seeds[0])
     return {"held_out": list(words), "held_out_pattern": pattern,
-            "families": {k: v[0] for k, v in CUE_FAMILIES.items()}, "control_words": CONTROL_WORDS, "yes": YES,
+            "families": {k: v[0] for k, v in CUE_FAMILIES.items() if k not in NEG_FAMILIES or seeds[0] >= S.NEG_FROM},
+            "control_words": CONTROL_WORDS, "yes": YES,
             "fragment": CUE_FAMILIES["frag"][0], "stop": sorted(S.STOP), "allowed": _sheet_phrases(), "seeds": plan}
 
 
@@ -874,6 +1029,8 @@ def _said(t: dict) -> str:
     """A target's fact as the prompt names it."""
     if "said" in SHAPES.get(t.get("shape"), {}):
         return SHAPES[t["shape"]]["said"]
+    if t.get("shape") == "plural_looks":      # 3235 on: the plural noun, as the sheet says it
+        return f"the cat's {t['value']}, said with the plural noun (\"Her {t['value']} ...\")"
     if t["value"] is None:
         return {"shed": "how much the cat sheds", "papers": "whether the cat has papers"}[t["topic"]] + \
             " (not on the sheet: the seller does not know)"
@@ -987,14 +1144,30 @@ vaccines, FIV, fleas, dogs or other cats, says what it means for their own anima
 '''
 
 
+NEG_SHAPES = ("neg_calm", "pos_calm", "neg_lap", "pos_lap", "neg_shy", "pos_shy", "never_dogs", "never_kids", "lived_dogs",
+              "never_road", "asker_place", "plural_looks", "seller_cat", "cat_months", "months5", "years5")
+NEG_SAYINGS = (   # 3235 on (prompts_3235_plan.md sections 0, 2 and 5; items 54 to 60)
+    "\n\nThis batch (3235 on) teaches what the last model (B7) read wrong in a playtest (notebook 15): \"not very "
+    "calm\" read as calm, \"never lived with dogs\" read as lived with dogs, \"never crossed the road\" read as never "
+    "goes out (most often by the buyers it does not concern), a player's typing (\"prefers live\" for an outdoor cat) "
+    "read as indoors, \"Her blue eyes\" copied as \"A blue eyes\", five months called a grown cat, and the seller's "
+    "\"my older cat\" said as the buyer's own. Say each target exactly as its row asks, and follow items 54 to 60. "
+    "Two more things in every sale (notebook 15 section 18: B7 made up a spay the seller never mentioned, always inside "
+    "\"I already counted ...\"): (1) \"already counted\" or \"already in my offer\" names only something the seller "
+    "said earlier in this sale (item 56); use it at least twice for a fact that is not a bill (her age, her looks, a "
+    "habit), and at least once write a keep line that says nothing has been counted yet; (2) when a buyer asks whether "
+    "she is healthy, neither the answer nor the reactions bring up FIV, shots or a spay unless the seller says them.")
+
+
 def _heard_cues(entry: dict, rows: list[str], what: str, example: str, pairs: str,
                 held: tuple[str, ...] = HELD_OUT_WORDS) -> str:
     """The small-words section of a 3050-on prompt (data/written_sales/prompts_3050_plan.md): who hears each target,
     and two "but" answers whose halves move two buyers opposite ways."""
     control = entry["control"]
     buts = "\n".join(_but_row(k, b) for k, b in enumerate(entry["buts"], 1))
-    n_buts = {1: "One answer that joins", 2: "Two answers that join"}[len(entry["buts"])]
-    sayings = ("" if not any("shape" in t for t in entry["targets"]) else
+    n_buts = {0: "No other answer joins", 1: "One answer that joins", 2: "Two answers that join"}[len(entry["buts"])]
+    neg = any(t.get("shape") in NEG_SHAPES for t in entry["targets"])
+    sayings = (NEG_SAYINGS if neg else "" if not any("shape" in t for t in entry["targets"]) else
                "\n\nThis batch (3150 on) also teaches sayings the model saw too few times (notebook 14 sections 18 to "
                "22): FIV positive in a player's words (\"has FIV\", \"fiv+\"), \"healthy\" alone, \"only lived with "
                "a dog\" for a question about cats, an age alone, \"intact, only 2 months\", \"not sure\", and "
@@ -1023,7 +1196,7 @@ to the plain fact: never lower because the sentence has "not", "no" or "never" i
 
 **C. {n_buts} two sides with "but", "though" or "tho"** (each in its own round, the connector as given).
 Each says only sheet facts, and every buyer reacts to each half that concerns them (item 2):
-{buts}
+{buts or "(none here: a target above already joins two halves with but)"}
 
 **D. Player fragments.** At least two answers start the way players type: "Not really, but ...", "nope, not yet",
 "dunno tbh", "yea all shots done" (a fragment target or "but" answer above counts).

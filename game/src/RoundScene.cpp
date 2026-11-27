@@ -1,6 +1,7 @@
 #include "Crowd.h"
 #include "Scenes.h"
 #include "Stage.h"
+#include "Studio.h"
 #include "Ui.h"
 
 #include "sa/Text.h"
@@ -40,6 +41,23 @@ constexpr float kButtonGap = 8.0f;
 constexpr size_t kMaxTyped = 120;           // the server keeps at most this many characters too
 constexpr int kScenePointsPerFrame = 4; // how fast a scene is drawn, stroke by stroke
 constexpr float kCardsBottom = 640.0f;     // the buyer cards stop above the buyers' tags
+
+// The studio theme's three columns under the top bar: the listing and the last exchange, one row per buyer
+// with their reasoning, and the player's move.
+constexpr float kLeftX = studio::kMargin;
+constexpr float kLeftW = 300.0f;
+constexpr float kRowsX = 344.0f;
+constexpr float kRowsW = 592.0f;
+constexpr float kRowsTop = studio::kTop + 44.0f;
+constexpr float kRowGap = 8.0f;
+constexpr float kRowMax = 118.0f;
+constexpr float kStudioSideX = 956.0f;
+
+// Where a buyer's scene is drawn.
+struct SceneBox
+{
+    float x, top, w, bottom;
+};
 
 class RoundScene final : public sa::Scene
 {
@@ -92,6 +110,11 @@ public:
     void Render(sa::Engine& engine) override
     {
         sa::Backend& b = engine.GetBackend();
+        if (stage::Studio())
+        {
+            RenderStudio(b);
+            return;
+        }
         stage::DrawWorld(b);
         stage::DrawOnCloth(b, ctx_.drawing, ui::kInk);
         ctx_.girl.Draw(b);
@@ -126,7 +149,15 @@ private:
         stage::Load(b);
         ctx_.girl.Update(b, dt, !answerFocused_);
         ctx_.shelter.Update(b, dt);
-        UpdateCrowdSprites(b, ctx_.art, state_["buyers"], sprites_, walkers_, dt, ctx_.autoplay);
+        if (!stage::Studio())
+            UpdateCrowdSprites(b, ctx_.art, state_["buyers"], sprites_, walkers_, dt, ctx_.autoplay);
+        else if (ctx_.autoplay && !artReported_)
+        {
+            // The studio theme shows the buyers as rows, not as figures: its art is the skins (the end-to-end
+            // test reads this line as the market's "art: N looks").
+            artReported_ = true;
+            std::cout << "art: " << stage::UiSkinCount() << " skins\n";
+        }
     }
 
     // --- buyer scenes (docs/design-v2.md §5.4) ---------------------------------------------------
@@ -141,6 +172,18 @@ private:
         std::vector<std::pair<std::string, ui::Button>> out;
         if (!HasScenes())
             return out;
+        if (stage::Studio())
+        {
+            for (auto& [name, row] : BuyerRows())
+                if (Buyer(name)["present"].get<bool>())
+                {
+                    row.enabled = !waiting_;
+                    out.push_back({name, row});
+                }
+            if (sceneOpen_)
+                out.push_back({sceneBuyer_, CloseButton()});
+            return out;
+        }
         const auto spots = CrowdSpots(state_["buyers"]);
         for (size_t i = 0; i < spots.size(); ++i)
             if (state_["buyers"][i]["present"].get<bool>())
@@ -154,7 +197,42 @@ private:
         return out;
     }
 
-    ui::Button CloseButton() const { return {{kLogX + kSceneW - 110, kLogTop + 10}, {96, 32}, "Close", !waiting_}; }
+    SceneBox Scene() const
+    {
+        return stage::Studio() ? SceneBox{kRowsX, kRowsTop, kRowsW, kRowsTop + 420.0f}
+                               : SceneBox{kLogX, kLogTop, kSceneW, kSceneBottom};
+    }
+
+    ui::Button CloseButton() const
+    {
+        const SceneBox box = Scene();
+        return {{box.x + box.w - 116, box.top + 12}, {96, 32}, "Close", !waiting_, ui::ButtonStyle::Cream};
+    }
+
+    // The studio theme's buyer rows, top to bottom in the server's order: each buyer's name and their row.
+    std::vector<std::pair<std::string, ui::Button>> BuyerRows() const
+    {
+        std::vector<std::pair<std::string, ui::Button>> rows;
+        const auto& buyers = state_["buyers"];
+        const float n = static_cast<float>(std::max<size_t>(1, buyers.size()));
+        const float h = std::min(kRowMax, (studio::kBottom - kRowsTop - (n - 1) * kRowGap) / n);
+        float y = kRowsTop;
+        for (const auto& buyer : buyers)
+        {
+            rows.push_back({buyer["name"], ui::Button{{kRowsX, y}, {kRowsW, h}, "", true}});
+            y += h + kRowGap;
+        }
+        return rows;
+    }
+
+    const nlohmann::json& Buyer(const std::string& name) const
+    {
+        static const nlohmann::json none = {{"name", ""}, {"present", false}, {"offer", nullptr}};
+        for (const auto& buyer : state_["buyers"])
+            if (buyer["name"] == name)
+                return buyer;
+        return none;
+    }
 
     // A click on a Scene button opens that buyer's scene (or closes it if it is the one shown).
     // Autoplay opens the first buyer's scene before its first answer and closes it on the next turn.
@@ -208,15 +286,18 @@ private:
     // (item first, then each prop), and on the right what is in it and why.
     void RenderScene(sa::Backend& b) const
     {
-        const float bottom = kSceneBottom;
-        ui::Panel(b, {kLogX, kLogTop}, {kSceneW, bottom - kLogTop});
-        sa::DrawText(b, {kLogX + 15, kLogTop + 14}, "How " + sceneBuyer_ + " pictures it at home", 2.0f, ui::kInk);
+        const SceneBox box = Scene();
+        const float bottom = box.bottom;
+        const float pad = stage::Studio() ? 24.0f : 15.0f;
+        ui::Panel(b, {box.x, box.top}, {box.w, bottom - box.top});
+        sa::DrawText(b, {box.x + pad, box.top + 18}, "How " + sceneBuyer_ + " pictures it at home", 2.0f, ui::kInk);
         ui::DrawButton(b, CloseButton(), mouse_.Position(), 1.6f);
         const float sceneW = scene_.value("width", 512.0f), sceneH = scene_.value("height", 288.0f);
-        const float boxTop = kLogTop + 44, boxH = bottom - boxTop - 12;
-        const float k = boxH / sceneH;
-        const sa::Vec2 origin{kLogX + 15, boxTop};
-        b.DrawRect(origin, {sceneW * k, sceneH * k}, ui::kWhite);
+        const float boxTop = box.top + (stage::Studio() ? 58.0f : 44.0f), boxH = bottom - boxTop - pad;
+        // The studio's panel is narrower: the picture takes at most 58% of it, the reasons the rest.
+        const float k = stage::Studio() ? std::min(boxH / sceneH, box.w * 0.58f / sceneW) : boxH / sceneH;
+        const sa::Vec2 origin{box.x + pad, boxTop};
+        b.DrawRect(origin, {sceneW * k, sceneH * k}, stage::Studio() ? ui::kWash : ui::kWhite);
         int left = sceneShown_;
         for (const auto& o : scene_["objects"])
             for (const auto& stroke : o["strokes"])
@@ -235,7 +316,7 @@ private:
             }
         // What is in the picture and why, next to it.
         const float textX = origin.x + sceneW * k + 20;
-        const float textW = kLogX + kSceneW - 15 - textX;
+        const float textW = box.x + box.w - pad - textX;
         // The buyer GPT says one line for the whole scene and the server puts it on every prop: then the
         // things are listed and the line is shown once, in full, under them.
         std::string shared;
@@ -269,7 +350,7 @@ private:
         if (oneLine)
         {
             ty += 4;
-            const float room = bottom - 12 - ty;
+            const float room = bottom - pad - ty;
             const auto lines = WrapLines("\"" + shared + "\"", textW, static_cast<size_t>(room / sa::LineHeight(1.6f)), 1.6f);
             for (const auto& line : lines)
             {
@@ -322,15 +403,33 @@ private:
     }
 
     // The right panel: what to do now (heading), the answer field while a question waits, and the buttons.
+    float SideX() const { return stage::Studio() ? kStudioSideX : kSideX; }
+    float SideTop() const { return stage::Studio() ? studio::kTop : kSideTop; }
+    float SidePad() const { return stage::Studio() ? 24.0f : kSidePad; }
+    // The heading starts under the panel's frame and flowers (market), or under the card's own header (studio).
+    float SideHeadTop() const { return stage::Studio() ? 64.0f : kSideHeadTop; }
+    float SideHeadLeft() const { return stage::Studio() ? 24.0f : kSideHeadLeft; }
+    float HeadScale() const { return stage::Studio() ? 1.6f : 1.8f; }
+
+    std::string OpenQuestion() const
+    {
+        if (!Answering())
+            return {};
+        const auto said = buyerSpeech_.find(state_["question"].value("asker", std::string()));
+        return said == buyerSpeech_.end() ? std::string() : said->second;
+    }
+
     std::vector<std::string> SideHeading() const
     {
+        if (Answering() && stage::Studio() && !OpenQuestion().empty())
+            return WrapLines(OpenQuestion(), kSideW - SideHeadLeft() - SidePad(), 6, HeadScale());
         if (Answering())
             return {"Your answer"};
         std::vector<std::string> lines = WrapLines(!result_.empty()   ? result_
                                                    : Over()           ? "Nobody wants that. Try drawing something else."
                                                    : Offers().empty() ? "Everyone walked away."
                                                                       : "Who do you sell to?",
-                                                   kSideW - kSideHeadLeft - kSidePad, 4, 1.8f);
+                                                   kSideW - SideHeadLeft() - SidePad(), 4, HeadScale());
         if (!result_.empty())
             lines.insert(lines.begin(), "Sold!");
         return lines;
@@ -338,14 +437,16 @@ private:
 
     float SideContentTop() const
     {
-        const float heading = kSideTop + kSideHeadTop + SideHeading().size() * sa::LineHeight(1.8f);
+        const float heading = SideTop() + SideHeadTop() + SideHeading().size() * sa::LineHeight(HeadScale()) +
+                              (stage::Studio() ? 10.0f : 0.0f);
         return Answering() ? heading + kFieldH + 10 : heading + 4;
     }
 
     ui::Button AnswerField() const
     {
-        return {{kSideX + kSidePad, kSideTop + kSideHeadTop + SideHeading().size() * sa::LineHeight(1.8f)},
-                {kSideW - 2 * kSidePad, kFieldH}, ""};
+        return {{SideX() + SidePad(), SideTop() + SideHeadTop() + SideHeading().size() * sa::LineHeight(HeadScale()) +
+                                          (stage::Studio() ? 10.0f : 0.0f)},
+                {kSideW - 2 * SidePad(), kFieldH}, ""};
     }
 
     float SideBottom(const std::vector<ui::Button>& buttons) const
@@ -366,24 +467,29 @@ private:
     {
         const auto buttons = Buttons();
         const float bottom = SideBottom(buttons);
-        ui::Panel(b, {kSideX, kSideTop}, {kSideW, bottom + 40 - kSideTop});   // 40: the bottom frame and flowers
-        float y = kSideTop + kSideHeadTop;
+        const bool studioLook = stage::Studio();
+        // Below the last button: the market panel's bottom frame and flowers, or the card's padding and shadow.
+        ui::Panel(b, {SideX(), SideTop()}, {kSideW, bottom + (studioLook ? 34.0f : 40.0f) - SideTop()});
+        if (studioLook)
+            RenderSideHeader(b);
+        float y = SideTop() + SideHeadTop();
         for (const std::string& line : SideHeading())
         {
-            sa::DrawText(b, {kSideX + kSideHeadLeft, y}, line, 1.8f, line == "Sold!" ? ui::kGood : ui::kMuted);
-            y += sa::LineHeight(1.8f);
+            const sa::Color color = line == "Sold!" ? ui::kGood : studioLook ? ui::kInk : ui::kMuted;
+            sa::DrawText(b, {SideX() + SideHeadLeft(), y}, line, HeadScale(), color);
+            y += sa::LineHeight(HeadScale());
         }
         if (Answering())
-            RenderAnswerField(b, {kSideX + kSidePad, y});
+            RenderAnswerField(b, AnswerField().pos);
         for (const auto& button : buttons)
-            ui::DrawButton(b, button, mouse_.Position(), 1.8f);
+            ui::DrawButton(b, button, mouse_.Position(), studioLook ? 1.5f : 1.8f);
     }
 
     // Where the player types an answer. Empty, it says what the last typed answer was taken as (or that
     // nobody could tell), so a wrong guess is visible right away; otherwise how to use it.
     void RenderAnswerField(sa::Backend& b, sa::Vec2 pos) const
     {
-        const float w = kSideW - 2 * kSidePad;
+        const float w = kSideW - 2 * SidePad();
         // A plain white field: the flowered skin would shrink around 36px and cover the typed text.
         if (!stage::DrawRounded(b, pos, {w, kFieldH}, ui::kWhite, ui::kBorder))
             b.DrawRect(pos, {w, kFieldH}, ui::kWhite);
@@ -573,7 +679,11 @@ private:
                 std::cout << "heard: " << (reply["heard"].is_null() ? "(asked again)" : reply["heard"].dump()) << '\n';
         }
         if (!reply["new_lines"].empty())
+        {
             exchange_.clear();
+            for (auto& [name, trail] : trails_)
+                trail.fresh = false;
+        }
         for (const auto& line : reply["new_lines"])
         {
             exchange_.push_back(line);
@@ -581,10 +691,129 @@ private:
             log_.push_back(text);
             const size_t colon = text.find(": ");
             if (colon != std::string::npos && text.rfind("You:", 0) != 0)
+            {
                 buyerSpeech_[text.substr(0, colon)] = text.substr(colon + 2);
+                trails_[text.substr(0, colon)].fresh = true;
+            }
             if (ctx_.autoplay)
                 std::cout << text << '\n';      // the transcript, for test logs
         }
+        // Every buyer's offer after this message and their latest line, for their row (the studio theme).
+        for (const auto& buyer : state_["buyers"])
+        {
+            studio::BuyerTrail& trail = trails_[buyer["name"]];
+            if (!buyer["offer"].is_null())
+                trail.offers.push_back(buyer["offer"].get<double>());
+            if (const auto said = buyerSpeech_.find(buyer["name"]); said != buyerSpeech_.end())
+                trail.said = said->second;
+        }
+    }
+
+    // --- the studio theme's screen ------------------------------------------------------------------
+
+    void RenderStudio(sa::Backend& b) const
+    {
+        stage::DrawBackdrop(b);
+        ui::Title(b, "Selling: " + Noun());
+        studio::Steps(b, Asking() && !Over() ? 2 : 3);
+        RenderListing(b);
+        RenderExchange(b);
+        RenderBuyerRows(b);
+        if (sceneOpen_)
+            RenderScene(b);
+        RenderSide(b);
+        if (!error_.empty())
+        {
+            const auto lines = WrapLines(error_, kRowsW - 32, 2);
+            studio::Card(b, {kRowsX, studio::kBottom - 52}, {kRowsW, 48}, ui::kBadWash, ui::kBad);
+            for (size_t i = 0; i < lines.size(); ++i)
+                sa::DrawText(b, {kRowsX + 16, studio::kBottom - 46 + i * sa::LineHeight(1.5f)}, lines[i], 1.5f, ui::kBad);
+        }
+    }
+
+    // What is for sale: the player's drawing, its name, and where the sale stands.
+    void RenderListing(sa::Backend& b) const
+    {
+        constexpr float kPad = 24.0f, kThumbH = 132.0f;
+        ui::Panel(b, {kLeftX, studio::kTop}, {kLeftW, 268});
+        sa::DrawText(b, {kLeftX + kPad, studio::kTop + 20}, "Listing", 1.4f, ui::kMuted);
+        const sa::Vec2 thumb{kLeftX + kPad, studio::kTop + 44};
+        studio::Card(b, thumb, {kLeftW - 2 * kPad, kThumbH}, ui::kWash, ui::kRule);
+        DrawStrokesInBox(b, ctx_.drawing, {thumb.x + 12, thumb.y + 10}, {kLeftW - 2 * kPad - 24, kThumbH - 20}, 2.5f,
+                         ui::kInk);
+        std::string noun = Noun();
+        if (!noun.empty())
+            noun[0] = static_cast<char>(std::toupper(static_cast<unsigned char>(noun[0])));
+        sa::DrawText(b, {kLeftX + kPad, thumb.y + kThumbH + 14}, noun, 2.6f, ui::kInk);
+        const auto offers = Offers();
+        const std::string standing = offers.empty() ? std::string("No offers on the table")
+                                                    : std::to_string(offers.size()) + (offers.size() == 1 ? " buyer" : " buyers") +
+                                                          " in, best offer " + Money(offers.front().second);
+        sa::DrawText(b, {kLeftX + kPad, thumb.y + kThumbH + 46}, standing, 1.4f, ui::kMuted);
+    }
+
+    // The lines of the last exchange in full (your answer, each buyer's reply, the next question); the oldest
+    // give way when there is no room.
+    void RenderExchange(sa::Backend& b) const
+    {
+        constexpr float kPad = 24.0f, kScale = 1.4f, kGap = 8.0f;
+        const float top = studio::kTop + 284, height = studio::kBottom - top + 6;
+        ui::Panel(b, {kLeftX, top}, {kLeftW, height});
+        sa::DrawText(b, {kLeftX + kPad, top + 20}, "This exchange", 1.4f, ui::kMuted);
+        const float lineH = sa::LineHeight(kScale), room = height - 44 - 30;
+        std::vector<std::pair<std::vector<std::string>, sa::Color>> blocks;
+        float used = 0;
+        for (size_t i = exchange_.size(); i-- > 0;)
+        {
+            const size_t fits = static_cast<size_t>((room - used) / lineH);
+            if (fits == 0)
+                break;
+            const bool mine = exchange_[i].rfind("You:", 0) == 0;
+            auto lines = WrapLines(exchange_[i], kLeftW - 2 * kPad, fits, kScale);
+            used += lines.size() * lineH + kGap;
+            blocks.insert(blocks.begin(), {std::move(lines), mine ? ui::kAccent : ui::kInk});
+        }
+        float y = top + 44;
+        for (const auto& [lines, color] : blocks)
+        {
+            for (const auto& line : lines)
+            {
+                sa::DrawText(b, {kLeftX + kPad, y}, line, kScale, color);
+                y += lineH;
+            }
+            y += kGap;
+        }
+    }
+
+    // One row per buyer with their reasoning (Studio.h).
+    void RenderBuyerRows(sa::Backend& b) const
+    {
+        sa::DrawText(b, {kRowsX, studio::kTop + 4}, "Buyers", 2.4f, ui::kInk);
+        const std::string hint = HasScenes() ? "Click a buyer to see how they picture it at home"
+                                             : "Who they are, what they said, how the offer moved";
+        sa::DrawText(b, {kRowsX + kRowsW - sa::TextWidth(hint, 1.4f), studio::kTop + 12}, hint, 1.4f, ui::kMuted);
+        const std::string asker = Answering() ? state_["question"].value("asker", std::string()) : std::string();
+        static const studio::BuyerTrail none;
+        for (const auto& [name, row] : BuyerRows())
+        {
+            const auto trail = trails_.find(name);
+            studio::BuyerRow(b, row.pos, row.size, Buyer(name), trail == trails_.end() ? none : trail->second,
+                             name == asker, HasScenes() && !sceneOpen_ && row.Contains(mouse_.Position()));
+        }
+    }
+
+    // The top of the player's card: who is asking, or what to do.
+    void RenderSideHeader(sa::Backend& b) const
+    {
+        const sa::Vec2 at{SideX() + SidePad(), SideTop() + 22};
+        if (!Answering())
+        {
+            sa::DrawText(b, {at.x, at.y + 4}, "Your move", 1.4f, ui::kMuted);
+            return;
+        }
+        const std::string asker = state_["question"].value("asker", std::string());
+        studio::Avatar(b, at, 28, asker);
+        sa::DrawText(b, {at.x + 38, at.y + 7}, asker + " asks", 1.5f, ui::kMuted);
     }
 
     // The girl's face after the buyers' reactions: anxious when someone walked away, cross when someone
@@ -636,12 +865,20 @@ private:
                 labels.push_back("Sell to " + name + " for " + Money(offer));
             labels.push_back("Keep it");
         }
-        // One column under the heading (and the answer field while a question waits).
-        const float w = kSideW - 2 * kSidePad;
+        // One column under the heading (and the answer field while a question waits). The studio theme has one
+        // strong button at most: the best offer while selling, "Draw something new" once it is over.
+        const float w = kSideW - 2 * SidePad();
         const float top = SideContentTop();
+        const bool selling = !Over() && !Asking();
         std::vector<ui::Button> out;
         for (size_t i = 0; i < labels.size(); ++i)
-            out.push_back({{kSideX + kSidePad, top + i * (kButtonH + kButtonGap)}, {w, kButtonH}, labels[i], !waiting_});
+        {
+            const ui::ButtonStyle style = !stage::Studio() || Over()                 ? ui::ButtonStyle::Pink
+                                          : selling && i == 0 && labels.size() > 1 ? ui::ButtonStyle::Green
+                                                                                     : ui::ButtonStyle::Cream;
+            out.push_back({{SideX() + SidePad(), top + i * (kButtonH + kButtonGap)}, {w, kButtonH}, labels[i], !waiting_,
+                           style});
+        }
         return out;
     }
 
@@ -663,6 +900,7 @@ private:
     std::map<std::string, BuyerSprite> sprites_;
     std::map<std::string, Walker> walkers_;
     std::map<std::string, std::string> buyerSpeech_; // latest visible line for every buyer
+    std::map<std::string, studio::BuyerTrail> trails_; // every buyer's offers so far and latest line
     std::vector<std::string> exchange_;               // the lines of the last exchange, shown in full
     nlohmann::json scene_;        // the last scene_result
     std::string sceneBuyer_;      // whose scene is shown (or was asked for)
@@ -670,6 +908,7 @@ private:
     int sceneShown_ = 0;          // points drawn so far
     int sceneSeed_ = 1;           // a different drawing each time a scene is opened
     int autoScene_ = 0;           // autoplay: 0 = not yet, 1 = shown, 2 = closed
+    bool artReported_ = false;    // autoplay printed how much of the studio theme's art loaded
 };
 
 } // namespace

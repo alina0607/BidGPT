@@ -35,12 +35,14 @@ def test_every_other_seed_draws_exactly_what_it_drew_before():
     assert _digest(range(3000)) == "7d65b084c29b9ef5ed149c59843a8b1fade823d8b54701c469855f4e7bbd699f"
     # 3050-3149 became paired seeds on 2026-10-31 (test_heard_3050.py), 3150-3234 on 2026-11-10
     # (test_sayings_3150.py); the seeds after them recorded before that (3150-3299 was d6846b0a... until 11-10)
-    assert _digest(range(3235, 3300)) == "01c1794af3bf00f74ff595d92bf8f6da970a47519562be8ef1a6295505305d91"
+    # 3235-3239 became paired seeds on 2026-11-20 (test_neg_3235.py); 3235-3299 was 01c1794a... until then, and
+    # 3240-3299 is unchanged (digest from the stories.py before that change)
+    assert _digest(range(3240, 3300)) == "fdddbb16c1e81d7de8c500e90ad32a6a3d1aa2da9665e064265f49009d2c1382"
 
 
 def test_the_new_values_are_never_drawn_at_random():
     new = {S.SHEDS_LITTLE, *S.AGAINST.values()}
-    for seed in [*range(2000, 3000), *range(3235, 3300)]:      # 3150-3234 are paired (test_sayings_3150.py)
+    for seed in [*range(2000, 3000), *range(3240, 3300)]:      # 3150-3239 are paired (test_sayings_3150.py, test_neg_3235.py)
         assert not new & set(E.sheet_facts(S.sale_for_seed(seed)["cat"])), seed
 
 

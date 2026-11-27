@@ -140,7 +140,8 @@ public:
         const bool doodle = !shelter && ctx_.doodle.InView();
         ui::Title(b, shelter  ? "The cat shelter: click a painting to see it big"
                      : doodle ? "彩色貓塗鴉：畫一隻貓，看 AI 讀出牠的樣子"
-                              : "Draw on the cloth something you want to sell");
+                     : stage::Studio() ? "Draw something you want to sell"
+                                       : "Draw on the cloth something you want to sell");
         ui::DrawButton(b, ShelterButton(), mouse_.Position());
         ui::DrawButton(b, BuyButton(), mouse_.Position());
         if (ctx_.shelter.Started())

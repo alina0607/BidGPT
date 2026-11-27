@@ -114,7 +114,7 @@ class Models:
 
     @property
     def cat_buyers(self):
-        """Buyer GPT for cat sales, the newest checkpoint in `cat_market.CHECKPOINTS` (now B6); CPU, leaving the GPU
+        """Buyer GPT for cat sales, the newest checkpoint in `cat_market.CHECKPOINTS` (now B7); CPU, leaving the GPU
         free."""
         if not self._cat_buyers_tried:
             self._cat_buyers_tried = True
@@ -489,7 +489,11 @@ def _round_start(msg: dict[str, Any], models: Models) -> dict[str, Any]:
                 return rnd
         elif cat_gpt is not None:   # a cat sale run by the buyer GPT: the player types every answer
             from .buyers.cat_market import CatMarket
-            rnd = CatMarket.start(cat_gpt, n, seed=msg.get("seed"))
+            met = msg.get("guests")     # buyers the game already met (from a "guests" request): exactly those
+            if isinstance(met, list) and met and all(isinstance(g, dict) and "name" in g and "persona" in g for g in met):
+                rnd = CatMarket.start(cat_gpt, len(met), seed=msg.get("seed"), guests=met)
+            else:
+                rnd = CatMarket.start(cat_gpt, n, seed=msg.get("seed"))
         else:
             rnd = RoundSession.start(item, n, seed=msg.get("seed"), voice=voice)
     except ValueError as e:
@@ -537,7 +541,7 @@ def _cat_buying(msg: dict[str, Any], models: Models, n: int) -> Any:
     """A cat sale with the model as the seller and the player as the last buyer, or an error reply."""
     seller_gpt = getattr(models, "cat_seller", None) if msg.get("item") == "cat" else None
     if seller_gpt is None:
-        return _error("buying needs item 'cat' and a model that learned the seller's side (runs/sft_b6)")
+        return _error("buying needs item 'cat' and a model that learned the seller's side (runs/sft_b7)")
     from .buyers.cat_market import CatMarket, seller_sheet
     seed = msg.get("seed")
     if not isinstance(seed, int):
@@ -608,6 +612,34 @@ def _chat(msg: dict[str, Any], models: Models) -> dict[str, Any]:
     return {"type": "chat_reply", "text": "How old is it?", "offer": None}
 
 
+def _guests(msg: dict[str, Any], models: Models) -> dict[str, Any]:
+    """Buyers for a game to meet before a sale (the CS529 cat cafe gives one to each customer who comes in):
+    `{"type": "guests", "count": n, "seed": s, "exclude": [names]}` ->
+    `{"type": "guests_result", "guests": [{name, persona, card, line}]}`. `exclude` (optional) lists the names the game
+    still has in use; none of them comes back, so two buyers never share a name (fewer guests when names run out).
+    A later round_start with `"guests": [...]` seats exactly those buyers (an error if two share a name)."""
+    from .buyers.cat_market import CatMarket, guests
+    n = msg.get("count", 12)
+    if not isinstance(n, int) or not 1 <= n <= 40:
+        return _error("'count' must be an integer 1..40")
+    exclude = msg.get("exclude", [])
+    if not isinstance(exclude, list) or not all(isinstance(x, str) for x in exclude):
+        return _error("'exclude' must be a list of names")
+    met = guests(n, seed=msg.get("seed"), exclude=exclude)
+    if not met:
+        return {"type": "guests_result", "guests": []}
+    # Each guest's own first words, written by the buyer model (its sale openings), as "intro".
+    cat_gpt = getattr(models, "cat_buyers", None)
+    if cat_gpt is not None:
+        opening = CatMarket.start(cat_gpt, len(met), seed=msg.get("seed"), guests=met, ask=False)
+        for line in opening.log:
+            name, sep, text = str(line).partition(": ")
+            for g in met:
+                if sep and g["name"] == name and "intro" not in g:
+                    g["intro"] = text.split(" | $")[0]
+    return {"type": "guests_result", "guests": met}
+
+
 HANDLERS = {
     "ping": _ping,
     "draw": _draw,
@@ -623,6 +655,7 @@ HANDLERS = {
     "shelter_poll": _shelter_poll,
     "shelter_pause": _shelter_pause,
     "chat": _chat,
+    "guests": _guests,
 }
 
 

@@ -153,6 +153,19 @@ void Girl::Feel(Face face, float seconds)
 void Girl::Update(sa::Backend& backend, float dt, bool controlsEnabled)
 {
     stage::Load(backend);
+    if (stage::Studio())
+    {
+        // No character on screen: she stays where she starts, and only the camera moves (to the gallery or
+        // the doodle board, when a button asks for them).
+        if (!placed_)
+        {
+            x_ = stage::GirlStart();
+            y_ = stage::Ground();
+            placed_ = true;
+        }
+        stage::Follow(x_, dt);
+        return;
+    }
     Load(backend);
     if (!placed_)
     {
@@ -378,6 +391,8 @@ void Girl::Walk(int way, float dt)
 
 void Girl::Draw(sa::Backend& backend) const
 {
+    if (stage::Studio())
+        return;
     if (art.heart && art.heartSize.x > 0)
         for (const auto& wave : hearts_)
         {

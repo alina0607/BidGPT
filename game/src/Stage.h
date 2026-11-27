@@ -12,6 +12,19 @@
 namespace stage
 {
 
+// How the game looks. Studio (what the game starts in) is the software look: a plain canvas, cards and one typeface, with
+// no painted market and no characters walking in it. Market is the painted world it began with (--market).
+// Each has its own folder of art in the same layout (assets/ and assets/studio/), so only the folder changes.
+enum class Theme
+{
+    Studio,
+    Market,
+};
+// Call before anything is drawn; the art is loaded once, for the theme set at that moment. Without a call the
+// theme is Market, so code that never asks (the tests) sees the game as it was.
+void SetTheme(Theme theme);
+bool Studio();
+
 enum class UiSkin
 {
     Panel,
@@ -35,6 +48,8 @@ void Follow(float x, float dt);
 sa::Vec2 ToScreen(sa::Vec2 world);
 // The background and the objects (the girl and the buyers are drawn by their owners, after this).
 void DrawWorld(sa::Backend& backend);
+// The background alone, for a screen that lays out its own cards over it.
+void DrawBackdrop(sa::Backend& backend);
 // The cat shelter's easels (left to right), blank until something is painted on them: PaintEasel puts an RGBA
 // picture (rows top to bottom) on easel i, replacing what was there; ClearEasels blanks them all.
 int EaselCount();
@@ -95,6 +110,10 @@ struct SkinInsets
     float left, top, right, bottom;
 };
 SkinInsets UiSkinInsets(sa::Backend& backend, UiSkin skin, sa::Vec2 size);
+// How many of the six skins have their art (autoplay reports it, so a test notices missing art).
+int UiSkinCount();
+// The colour of text written on a skin (white on the studio theme's dark and accent buttons).
+sa::Color UiSkinText(UiSkin skin);
 // The size a skinned box needs so that `content` fits inside its frame and flowers.
 sa::Vec2 UiSkinFit(sa::Backend& backend, UiSkin skin, sa::Vec2 content);
 

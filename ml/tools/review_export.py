@@ -215,9 +215,12 @@ def collect(out: Path) -> None:
     建議不要/ and the owner left there ("suggested_out", e.g. tools/ear_strands.py); one never offered stays empty
     (manifest.csv says why)."""
     rows = {(r["source"], r["id"]): r for r in csv.DictReader(open(out / "manifest.csv"))}
+    owner = ML / "data" / "processed" / "owner_cats" / "manifest.csv"        # the owner's own cats (tools/owner_cats.py)
+    if owner.exists():
+        rows.update({(r["source"], r["id"]): r for r in csv.DictReader(open(owner))})
     table = {k: {"source": k[0], "id": k[1], **{f: "" for f in FOLDERS}} for k in rows}
     for f, dirname in FOLDERS.items():
-        for source in ("afhq", "cat"):
+        for source in ("afhq", "cat", "owner"):
             d = out / dirname / source
             for state, files in (("used", d.glob("*.jpg")), ("rejected", (d / "不要").glob("*.jpg")),
                                  ("suggested_out", (d / "建議不要").glob("*.jpg"))):

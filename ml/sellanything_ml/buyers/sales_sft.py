@@ -280,7 +280,10 @@ class _Walk:
         # everyone hears the question and the answer, but each buyer only ever sees their own reactions
         if self.current is None or self.current[0] != e["to"]:
             raise ValueError(f"sale {self.seed}: an answer to {e['to']} with no question from them")
-        if self.seller:                     # format 8: the seller answers from their sheet and what was said
+        # format 8: the seller answers from their sheet and what was said. An answer typed like a player (a filler or a
+        # grammar slip, marked "player": seeds 3235 on) trains only the buyers who hear it, never the seller, who should
+        # write sound sentences (owner, 2026-11-20: prompts_3235_plan.md section 8 B)
+        if self.seller and not e.get("player"):
             self.add_seller("answer", self.heard(), e["says"])
         self.seller_log.append(f"You: {e['says']}")
         for s in self.stories.values():

@@ -35,11 +35,13 @@ from .sales_sft import CARDS_FILE, TASK_TOKENS, Story, animal, buyer_prompt, car
 from .schema import DATA_DIR
 
 ML_DIR = DATA_DIR.parent
-# newest first; B4f9 is retired (owner, 2026-10-28); the game's buyers are B6 (owner, 2026-11-06)
-CHECKPOINTS = (ML_DIR / "runs" / "sft_b6" / "best.pt", ML_DIR / "runs" / "sft_b5" / "best.pt",
+# newest first; B4f9 is retired (owner, 2026-10-28); the game's buyers were B6 (owner, 2026-11-06), B7 from 2026-11-20
+CHECKPOINTS = (ML_DIR / "runs" / "sft_b7" / "best.pt", ML_DIR / "runs" / "sft_b6" / "best.pt",
+               ML_DIR / "runs" / "sft_b5" / "best.pt",
                ML_DIR / "runs" / "sft_b3_resume" / "best.pt", ML_DIR / "runs" / "sft_b2" / "best.pt",
                ML_DIR / "runs" / "sft_b1" / "best.pt")
-SELLER_CHECKPOINTS = (ML_DIR / "runs" / "sft_b6" / "best.pt",        # prompt formats 8 and 10: the seller's side too
+SELLER_CHECKPOINTS = (ML_DIR / "runs" / "sft_b7" / "best.pt",        # prompt formats 8 and 10: the seller's side too
+                      ML_DIR / "runs" / "sft_b6" / "best.pt",
                       ML_DIR / "runs" / "sft_b5" / "best.pt")
 TYPICAL = 75                               # a typical cat's price in the sales the model learned from
 # note: prompt format 7; answer, decide and reply: format 8 (the longest written ones are 117, 64 and 51 tokens).
@@ -62,25 +64,28 @@ def max_new(task: str, prompt_format: int) -> int:
 class BuyerGPT:
     """The fine-tuned model and its tokenizer; `say` completes one buyer's prompt."""
 
-    def __init__(self, path: Path, device: str = "cpu", temperature: float = 0.7, top_k: int = 50):
+    # the game picks words the way chat GPTs usually do: temperature and top-p (nucleus) sampling (owner, 2026-11-06;
+    # top-k 50 until then; notebook 14 section 30)
+    def __init__(self, path: Path, device: str = "cpu", temperature: float = 0.7, top_k: int | None = None,
+                 top_p: float | None = 0.9):
         import torch
         from ..llm.evaluate import load_model
         self.torch = torch
         self.model, self.tok = load_model(path, torch.device(device))
         self.prompt_format = self.model.prompt_format          # 4: B1, budget on the card; 5: no budget
         self.name = "buyer_gpt_" + path.parent.name.removeprefix("sft_")     # runs/sft_b2/best.pt -> buyer_gpt_b2
-        self.device, self.temperature, self.top_k = device, temperature, top_k
+        self.device, self.temperature, self.top_k, self.top_p = device, temperature, top_k, top_p
 
     def say(self, prompt: str, task: str, seed: int, temperature: float | None = None, top_k: int | None = None,
             top_p: float | None = None) -> str:
         """The model's line for this prompt, sampled with the given seed, without the prompt and <|end|>. Without
-        `temperature` it picks words the game's way (the model's temperature and top-k); with it, `top_k` and `top_p`
+        `temperature` it picks words the game's way (the model's temperature and top-p); with it, `top_k` and `top_p`
         are taken as given (None: no cut), for comparing ways to pick (variants.py)."""
         torch = self.torch
         torch.manual_seed(seed)          # same seed, same line: a whole sale can be replayed exactly
         ids = torch.tensor([self.tok.encode(prompt)], device=self.device)
         if temperature is None:
-            temperature, top_k = self.temperature, self.top_k
+            temperature, top_k, top_p = self.temperature, self.top_k, self.top_p
         with torch.no_grad():
             out = self.model.generate(ids, max_new(task, self.prompt_format), temperature=temperature,
                                       top_k=top_k, stop_id=self.tok.eos_id, top_p=top_p)
@@ -113,6 +118,24 @@ def seller_sheet(seed: int) -> dict[str, Any]:
     asking price set from the cat's facts alone (asking.asking), as for the written sales' decisions."""
     sale = stories.sale_for_seed(seed)
     return {**sale, "asking": asking(sale)}
+
+
+def guests(n: int, seed: int | None = None, exclude: list[str] | tuple[str, ...] = ()) -> list[dict[str, Any]]:
+    """n buyers for a game to meet before any sale (the cat cafe's customers): a name, a persona and which of that
+    persona's cards they are. Names do not repeat within a batch, and none is in `exclude` (the names the game still
+    has in use, so a later batch never brings a second buyer of the same name); with fewer free names than n, fewer
+    buyers. A sale is then started with some of them (`CatMarket.start(guests=...)`)."""
+    rng = random.Random(seed)
+    pool = load_cards()
+    personas = [p for p in stories.PERSONAS if pool.get(p)]
+    free = [name for name in stories.NAMES if name not in set(exclude)]
+    names = rng.sample(free, min(n, len(free)))
+    out = []
+    for name in names:
+        persona = rng.choice(personas)
+        out.append({"name": name, "persona": persona, "card": rng.randrange(len(pool[persona])),
+                    "line": f"{name}, who {persona}."})
+    return out
 
 
 def load_cards(path: Path = CARDS_FILE) -> dict[str, list[dict[str, Any]]]:
@@ -233,7 +256,7 @@ class CatMarket:
     @classmethod
     def start(cls, gpt: BuyerGPT, n_buyers: int = 4, seed: int | None = None,
               cards: dict[str, list[dict[str, Any]]] | None = None, seller: dict[str, Any] | None = None,
-              player: str | None = None, ask: bool = True) -> CatMarket:
+              player: str | None = None, ask: bool = True, guests: list[dict[str, Any]] | None = None) -> CatMarket:
         """n buyers with different names and personas, each with a card from the pool; every buyer opens, then the
         first one asks. The same seed gives the same sale. With `seller` (a seller_sheet) the model is the seller and
         the sale runs until the player is needed; `player` names the player when they join as the last buyer.
@@ -250,7 +273,17 @@ class CatMarket:
         m = cls(gpt, rng, seller=seller, player=player)
         personas = [p for p in stories.PERSONAS if pool.get(p)]
         names = [n for n in stories.NAMES if n != player]
-        for name, persona in zip(rng.sample(names, n_buyers), rng.sample(personas, n_buyers), strict=True):
+        if guests:      # a game that already met its buyers (`guests` below): exactly those, with their cards
+            seated = [g["name"] for g in guests]
+            if len(set(seated)) != len(seated):     # buyers are kept by name: a second one would replace the first
+                raise ValueError("two guests with the same name: " + ", ".join(sorted({x for x in seated if seated.count(x) > 1})))
+            for g in guests:
+                cards_for = pool.get(g["persona"]) or pool[personas[0]]
+                m.cards[g["name"]] = {"persona": g["persona"] if pool.get(g["persona"]) else personas[0],
+                                      **cards_for[int(g.get("card", 0)) % len(cards_for)]}
+                m.stories[g["name"]] = m._story(g["name"])
+                m.moods[g["name"]] = "idle"
+        for name, persona in ([] if guests else zip(rng.sample(names, n_buyers), rng.sample(personas, n_buyers), strict=True)):
             m.cards[name] = {"persona": persona, **rng.choice(pool[persona])}
             m.stories[name] = m._story(name)
             m.moods[name] = "idle"

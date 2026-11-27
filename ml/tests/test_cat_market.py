@@ -176,3 +176,24 @@ def test_a_format_10_model_hears_the_older_answers():
             m.answer_text(f"Answer {k}.")
         last = [p for p in gpt.prompts if p.endswith(REACT)][-1]
         assert ("-> Answer 0." in last) is kept and "Seller: Answer 3." in last
+
+
+def test_guests_leave_out_the_names_still_in_use():
+    first = C.guests(18, seed=17)
+    assert len({g["name"] for g in first}) == len(first) == len(C.stories.NAMES)
+    in_use = [g["name"] for g in first[:15]]
+    more = C.guests(18, seed=575, exclude=in_use)            # every name not in use, and no more
+    assert sorted(g["name"] for g in more) == sorted(set(C.stories.NAMES) - set(in_use))
+    assert C.guests(18, seed=1, exclude=list(C.stories.NAMES)) == []
+
+
+def test_a_sale_with_two_guests_of_the_same_name_is_refused():
+    a, b = C.guests(2, seed=3)
+    try:
+        C.CatMarket.start(ScriptedGPT(), 2, seed=1, cards=CARDS, guests=[a, {**b, "name": a["name"]}])
+    except ValueError as e:
+        assert a["name"] in str(e)
+    else:
+        raise AssertionError("two buyers of one name were seated")
+    m = C.CatMarket.start(ScriptedGPT(), 2, seed=1, cards=CARDS, guests=[a, b], ask=False)
+    assert list(m.cards) == [a["name"], b["name"]]

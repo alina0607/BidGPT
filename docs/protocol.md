@@ -123,7 +123,7 @@ shows `heard.answer` so a wrong guess is visible. Empty text is an `error`.
 
 ### Buying a cat: `round_start` with `"role": "buyer"`, then `round_buy`
 
-With a model that learned the seller's side too (prompt format 8 or 10: `runs/sft_b6`, else `runs/sft_b5`), the
+With a model that learned the seller's side too (prompt format 8 or 10: `runs/sft_b7`, else `runs/sft_b6`, else `runs/sft_b5`), the
 player can be one of the buyers of a cat while the model is the seller and every other buyer
 (`ml/sellanything_ml/buyers/cat_market.py`; the game's screen is `game/src/BuyScene.cpp`, reached by "Buy a cat" or
 `--buy`):
@@ -167,7 +167,7 @@ offers. The `state` has `compare`, `seed`, `buyers` (each with `offers` per mode
 
 **One model, several ways of picking words** (`ml/sellanything_ml/buyers/variants.py`; in the game:
 `--compare b5:greedy,b5:topp,b5:topk,b5:topk2`). Names of the form `<model>:<way>` play one model in each way:
-`greedy` (always the likeliest word), `topp` (top-p 0.9), `topk` (top-k 50, the game's way) and `topk2` (top-k 50 on
+`greedy` (always the likeliest word), `topp` (top-p 0.9), `topk` (top-k 50, the game's way until 2026-11-06, when the game moved to top-p 0.9) and `topk2` (top-k 50 on
 the seed plus 1), all at temperature 0.7 except greedy; `topk` must be among them. Every buyer's story follows `topk`,
 so in every turn each way answers the very same prompt. The `state` has the same fields as above with one column per
 way, plus `lead` (the way the stories follow), `labels` (each way's name for the screen) and, in every turn and the

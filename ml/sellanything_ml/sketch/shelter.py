@@ -31,6 +31,15 @@ cat<k>.jsonl (the cat's clock t, the phase, the layer and the stroke's own token
 bins, after an "eyes" line with the eye canvas's box), each finished cat's tokens and painting, and on every pause
 paused.json with paused.png (the canvas) and, while the eyes are painted, paused_eyes.png. tools/shelter_replay.py
 paints any stretch of a cat again from that record.
+
+A brush preview (owner, 2026-10-27: "change L8's brushes and look in the game", then "only the fine hairs"): with
+SHELTER_BRUSHES=painterly, L8's hair layers (the same tokens) are laid with tools/brush_lab.py's painterly brushes
+(PAINTERLY), each stroke on the canvas as it is; the layers before them keep the digital brushes. L8 learnt its
+strokes for the digital brushes, so this shows the brushes, not what a model trained with them would paint. The eyes
+keep their own brushes.
+
+The eye model: SHELTER_EYE_RUN (default EYE_RUN), with its brushes from SHELTER_EYE_BRUSHES when that is set (a run
+folder without brushes.json, e.g. E8, which another window is still working in).
 """
 
 from __future__ import annotations
@@ -59,6 +68,9 @@ RECORD_ROOT = G.ML_DIR / "logs" / "shelter"
 RECENT = 24                          # stroke positions sent with a canvas
 EYE_STROKE_SECONDS = 0.04            # the eye model makes 192 strokes in about 4 s on the CPU: about 8 s to watch
 TOOLS = G.ML_DIR / "tools"           # the digital painter's brushes and the eye canvas
+BRUSH_STYLE = os.environ.get("SHELTER_BRUSHES", "digital")       # digital (as L8 learnt) or painterly (a preview)
+PAINTERLY = {5: "furbrush", 6: "furbrush", 7: "furbrush"}   # brush_lab's brush for L8's hair layers (fur, dark, light)
+FUR_DIAMETER = 0.25                  # the Fur Brush's diameter, a share of the hair stroke's length (L8's hairs are 1-2 px wide)
 
 
 def _u8(canvas) -> np.ndarray:
@@ -160,10 +172,26 @@ def face_strokes(E, canvas, layer: int, rows: list[np.ndarray], grid):
         return E.blend_composite(canvas, s) if br["blend"] else B.composite(canvas, s, grid)
 
 
+def painterly_strokes(canvas, layer: int, rows: list[np.ndarray]):
+    """L8 strokes of one layer laid one after another with brush_lab's PAINTERLY brush (same position, size, angle,
+    colour and opacity as the tokens say; a blending layer's strength is the drag's opacity)."""
+    import torch
+    _tools()
+    import brush_lab as BL
+    v = L.stroke_values(np.concatenate(rows), layer)
+    t = lambda a: torch.as_tensor(np.asarray(a, np.float32), device=canvas.device)  # noqa: E731
+    lw = np.asarray(v["length_width"], np.float32)
+    if PAINTERLY[layer] == "furbrush":
+        lw = np.c_[lw[:, 0], FUR_DIAMETER * lw[:, 0]]
+    p = B.StrokeParams(t(v["xy"]), t(lw), t(v["angle"]), t(v["colour"]), t(v["alpha"]))
+    return BL.paint(canvas, PAINTERLY[layer], p, BL.seed_of(v["xy"], v["angle"], B.SIDE).to(canvas.device))
+
+
 class ShelterPainter:
     """Paints CATS cats in turn on a worker thread; `state` reads where it is without waiting for it."""
 
-    def __init__(self, face_run: str = FACE_RUN, eye_run: str | None = EYE_RUN, device: str | None = None) -> None:
+    def __init__(self, face_run: str = FACE_RUN, eye_run: str | None = os.environ.get("SHELTER_EYE_RUN", EYE_RUN),
+                 device: str | None = None) -> None:
         self.face_checkpoint = G.RUN_DIR / face_run / "best.pt"
         self.eye_dir = None if eye_run is None else EG.RUN_DIR / eye_run
         self.face_run, self.eye_run = face_run, eye_run
@@ -207,7 +235,8 @@ class ShelterPainter:
             self._face = G.load_model(self.face_checkpoint, self.device)
             if self.eye_dir is not None:
                 self._eye = EG.load_model(self.eye_dir / "best.pt", self.device)
-                self._brushes = json.loads((self.eye_dir / "brushes.json").read_text())
+                path = os.environ.get("SHELTER_EYE_BRUSHES") or self.eye_dir / "brushes.json"
+                self._brushes = json.loads(open(path).read())
                 if len(self._brushes) != self._eye.vocab.n_layers:
                     raise ValueError(f"{self.eye_dir}: {len(self._brushes)} brushes for {self._eye.vocab.n_layers} layers")
         return self._face, self._eye
@@ -293,7 +322,7 @@ class ShelterPainter:
             self.record_dir.mkdir(parents=True, exist_ok=True)
             (self.record_dir / "run.json").write_text(json.dumps(
                 {"run": run, "seed": seed, "face_run": self.face_run, "eye_run": self.eye_run, "device": self.device,
-                 "eye_stroke_seconds": EYE_STROKE_SECONDS}, indent=1) + "\n")
+                 "eye_stroke_seconds": EYE_STROKE_SECONDS, "face_brushes": BRUSH_STYLE}, indent=1) + "\n")
         self._thread = threading.Thread(target=self._paint_all, args=(run, seed, self._stop), daemon=True)
         self._thread.start()
         return run
@@ -381,7 +410,9 @@ class ShelterPainter:
         masks: dict[frozenset, torch.Tensor] = {}
         cache = [{"size": max_len} for _ in model.blocks]
         track, laid, end = FaceStrokes(), 0, max_len
-        paint = Layers(canvas, lambda c, j, rows: face_strokes(E, c, j, rows, grid), lambda j: L.brush(j)["blend"])
+        new = PAINTERLY if BRUSH_STYLE == "painterly" else {}
+        paint = Layers(canvas, lambda c, j, rows: painterly_strokes(c, j, rows) if j in new else face_strokes(E, c, j, rows, grid),
+                       lambda j: j not in new and L.brush(j)["blend"])
         with torch.no_grad(), G.autocast(dev):
             logits, _ = model(rows[:, :1], cache=cache)
             for p in range(1, max_len):

@@ -9,9 +9,10 @@ is at most MAX_MOVE of the offer held and the offer stays within MAX_PEAK times 
 1.38 times their opening for 99% of buyers (1.62 at most). A question counts as a repeat when at least half of its
 content words were in one earlier question (a rough measure of "the same meaning").
 
-The model completes every validation prompt the way the game samples (temperature 0.7, top-k 50, a fixed seed per
-prompt) and each line is checked by the same program rules the training sales passed, against the buyer's card in
-the prompt; no other model judges. Also how often the model moves its offer the same way the sale's buyer did.
+The model completes every validation prompt the way the game samples (temperature 0.7, top-p 0.9 since 2026-11-06;
+reports before then used top-k 50, and each report records its sampling; a fixed seed per prompt) and each line is
+checked by the same program rules the training sales passed, against the buyer's card in the prompt; no other model
+judges. Also how often the model moves its offer the same way the sale's buyer did.
 A readable copy of some examples goes next to the report (`*_samples.md`); `--outputs` also keeps every line the
 model wrote with its checks (one JSON object per example), for measurements on the outputs (tools/measure_outputs.py).
 """
@@ -35,7 +36,7 @@ OFFER_NOW = re.compile(r"offer now \$(\d+)")
 OPENING = re.compile(r"Your opening \(\$(\d+)\)")
 FINAL_OFFER = re.compile(r"'s final offer: \$(\d+)")             # format 8: the offer the seller decides on
 ASKING = re.compile(r" \| asking \$(\d+)")                      # format 8: the seller's asking price
-TEMPERATURE, TOP_K = 0.7, 50                       # as the game samples (cat_market.BuyerGPT)
+TEMPERATURE, TOP_K, TOP_P = 0.7, 0, 0.9            # as the game samples (cat_market.BuyerGPT; top-k 50 until 11-06)
 MAX_MOVE, MAX_PEAK, SAME_QUESTION = 0.40, 1.6, 0.5
 TASKS = ("open", "ask", "react", "imagine", "note", "answer", "decide", "reply")    # the last three: format 8
 RATES = ("spoken_ok", "new_question", "new_in_meaning", "rules_ok", "same_direction", "said_equals_offer", "reasonable",
@@ -194,7 +195,7 @@ def main() -> None:
                     help="added to every prompt's seed: the same prompts sampled again, to measure sampling noise")
     ap.add_argument("--temperature", type=float, default=TEMPERATURE, help="0 = always the likeliest token (greedy)")
     ap.add_argument("--top-k", type=int, default=TOP_K, help="keep the k likeliest tokens (0 = no cut)")
-    ap.add_argument("--top-p", type=float, default=None, help="keep the likeliest tokens up to this probability")
+    ap.add_argument("--top-p", type=float, default=TOP_P, help="keep the likeliest tokens up to this probability")
     a = ap.parse_args()
     device = a.device or pick_device()
     model, tok = load_model(a.checkpoint, device)

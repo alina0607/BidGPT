@@ -10,8 +10,11 @@ Strokes whose centre is in the uncertain region carry loss weight 0 (tools/prepa
 Splits: AFHQ's test (380) and validation (291) cats are those of runs D-K (data/processed/brushgpt/tokens_runs_DEFG.npz,
 so photos can be compared with run I's); every other cat (including the 1,467 not in that split) is training.
 Mirror images of the training cats (tools/mirror_l.py, plan mirrored too) are added by listing their folder in `data`.
+Cats named in `--exclude` (data/processed/pupil_audit/eye_exclude.tsv: unusable eyes, owner 2026-10-30) leave every
+split, mirrors included.
 
     python -m sellanything_ml.sketch.brushgpt_l data --cats data/processed/brush_l/cats --layers 5 --out data/processed/brush_l/data_L5.npz
+    python -m sellanything_ml.sketch.brushgpt_l data --cats … --layers 8 --exclude data/processed/pupil_audit/eye_exclude.tsv --out …
     python -m sellanything_ml.sketch.brushgpt_l train --name L5 --data data/processed/brush_l/data_L5.npz
     python -m sellanything_ml.sketch.brushgpt_l train --name L8 --data …/data_L8.npz --layers 8 --init-from runs/brushgpt/L5/best.pt
     python -m sellanything_ml.sketch.brushgpt_l sample --name L5 --n 16
@@ -39,13 +42,23 @@ ALL = "ALL"                         # the allowed set of padding positions (thei
 
 
 # ------------------------------------------------------------------ data
-def build(cats_dirs: list[Path], n_layers: int, out: Path) -> dict:
+def read_exclude(path: Path | None) -> set[str]:
+    """Names in an exclusion list (first column of each non-comment line)."""
+    if path is None:
+        return set()
+    return {ln.split("\t")[0].strip() for ln in Path(path).read_text().splitlines() if ln.strip() and not ln.startswith("#")}
+
+
+def build(cats_dirs: list[Path], n_layers: int, out: Path, exclude: set[str] | None = None) -> dict:
     """Every prepared cat (tools/prepare_l.py; mirror images from tools/mirror_l.py) in the folders → one file:
     concatenated tokens, per-token loss weights and allowed-set ids, offsets, names and splits. A mirror image
-    (<name>__mirror) takes its cat's split and must be a training cat."""
+    (<name>__mirror) takes its cat's split and must be a training cat. Cats in `exclude` (and their mirrors) are
+    left out of every split."""
     z = np.load(SPLIT_FILE)
     old = {str(i).split("/")[-1].rsplit(".", 1)[0]: str(s) for i, s in zip(z["ids"], z["split"])}
-    files = sorted(f for d in cats_dirs for f in d.glob("*.npz") if not f.name.endswith(".tmp.npz"))
+    exclude = exclude or set()
+    every = sorted(f for d in cats_dirs for f in d.glob("*.npz") if not f.name.endswith(".tmp.npz"))
+    files = [f for f in every if f.stem.removesuffix("__mirror") not in exclude]
     sets: dict[frozenset, int] = {frozenset([ALL]): 0}
     toks, wts, sids, offs, names, split = [], [], [], [0], [], []
     for f in files:
@@ -62,7 +75,8 @@ def build(cats_dirs: list[Path], n_layers: int, out: Path) -> dict:
         split.append(old.get(name, "train"))
         assert split[-1] == "train" or not f.stem.endswith("__mirror"), f"mirror of a {split[-1]} cat: {f.stem}"
     info = {"cats": len(files), "mirrors": sum(n.endswith("__mirror") for n in names), "split": {s: split.count(s) for s in ("train", "val", "test")},
-            "tokens": [int(min(np.diff(offs))), int(max(np.diff(offs)))], "sets": len(sets), "n_layers": n_layers}
+            "tokens": [int(min(np.diff(offs))), int(max(np.diff(offs)))], "sets": len(sets), "n_layers": n_layers,
+            "excluded": len(every) - len(files)}
     out.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(out, tokens=np.concatenate(toks), loss_w=np.concatenate(wts), set_ids=np.concatenate(sids),
                         offsets=np.array(offs, np.int64), names=np.array(names), split=np.array(split),
@@ -333,6 +347,7 @@ def main() -> None:
     d.add_argument("--cats", type=Path, nargs="+", required=True)
     d.add_argument("--layers", type=int, default=5)
     d.add_argument("--out", type=Path, required=True)
+    d.add_argument("--exclude", type=Path, default=None, help="cats to leave out (data/processed/pupil_audit/eye_exclude.tsv)")
     t = sub.add_parser("train")
     t.add_argument("--data", type=Path, required=True)
     t.add_argument("--layers", type=int, default=5)
@@ -347,7 +362,7 @@ def main() -> None:
     s.add_argument("--max-len", type=int, default=MAX_SEQ)
     a = ap.parse_args()
     if a.cmd == "data":
-        print(json.dumps(build(a.cats, a.layers, a.out)))
+        print(json.dumps(build(a.cats, a.layers, a.out, read_exclude(a.exclude))))
     elif a.cmd == "train":
         cfg = Config(**cast(dict[str, Any], {k: (bool(getattr(a, k)) if isinstance(v, bool) else getattr(a, k))
                                              for k, v in asdict(Config()).items() if k != "n_paint_layers"}),

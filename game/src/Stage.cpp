@@ -34,14 +34,21 @@ struct Object
     float bottom = 0.0f;
 };
 
+// A skin's texture, its nine-slice cut and the colour of text written on it.
+struct Skin
+{
+    sa::TextureId texture = 0;
+    stage::SkinInsets cut{};
+    sa::Color text{};
+};
+
 struct Art
 {
     bool tried = false;
     sa::TextureId background = 0;
     sa::Vec2 backgroundSize;
     sa::TextureId fill = 0, edge = 0;
-    sa::TextureId uiPanel = 0, uiTitle = 0, uiButton = 0, uiButtonGreen = 0, uiButtonCream = 0,
-                  uiSpeech = 0;
+    Skin skins[6];                  // by UiSkin
     std::vector<Object> objects;
     sa::Vec2 clothPos, clothSize;   // world
     Object stall;                   // the object whose meta has the cloth (drawn again by DrawStall)
@@ -63,6 +70,7 @@ struct Art
 };
 
 Art art;
+stage::Theme theme = stage::Theme::Market;     // until main picks one (the game starts in Studio)
 float cameraX = -kScreenW / 2;   // world x at the screen's left edge: the stall in the middle
 bool lookAtShelter = false;      // the camera shows the shelter instead of following the girl
 bool lookAtDoodle = false;       // the camera shows the doodle station instead of following the girl
@@ -75,30 +83,73 @@ nlohmann::json ReadJson(const std::string& path)
 
 sa::Vec2 ClothScreenPos() { return stage::ToScreen(art.clothPos); }
 
+Skin& SkinOf(stage::UiSkin skin) { return art.skins[static_cast<int>(skin)]; }
+
+// The six skins from `dir`. The cuts are the market art's unless `dir` has a skins.json (the studio theme's
+// art is made with its own, scripts/make_studio_art.py): {"panel": {"cut": [l, t, r, b], "text": [r, g, b]}}.
+void LoadSkins(sa::Backend& backend, const std::string& dir)
+{
+    struct Entry
+    {
+        stage::UiSkin skin;
+        const char* name;
+        stage::SkinInsets cut;
+    };
+    const Entry entries[] = {
+        {stage::UiSkin::Panel, "panel", {62, 38, 68, 40}},
+        {stage::UiSkin::Title, "title", {150, 65, 150, 48}},
+        {stage::UiSkin::Button, "button", {30, 20, 76, 20}},
+        {stage::UiSkin::ButtonGreen, "button_green", {72, 22, 32, 22}},
+        {stage::UiSkin::ButtonCream, "button_cream", {34, 24, 78, 24}},
+        {stage::UiSkin::Speech, "speech", {54, 26, 105, 52}},
+    };
+    const auto meta = ReadJson(dir + "/skins.json");
+    for (const Entry& entry : entries)
+    {
+        Skin& skin = SkinOf(entry.skin);
+        skin.texture = backend.LoadTexture(dir + "/" + entry.name + ".png", sa::TextureFilter::Smooth);
+        skin.cut = entry.cut;
+        skin.text = ui::kInk;
+        if (!meta.is_object() || !meta.contains(entry.name))
+            continue;
+        const auto& m = meta[entry.name];
+        if (m.contains("cut") && m["cut"].size() == 4)
+            skin.cut = {m["cut"][0].get<float>(), m["cut"][1].get<float>(), m["cut"][2].get<float>(),
+                        m["cut"][3].get<float>()};
+        if (m.contains("text") && m["text"].size() == 3)
+            skin.text = {m["text"][0].get<float>() / 255.0f, m["text"][1].get<float>() / 255.0f,
+                         m["text"][2].get<float>() / 255.0f, 1.0f};
+    }
+}
+
 } // namespace
 
 namespace stage
 {
+
+void SetTheme(Theme t) { theme = t; }
+bool Studio() { return theme == Theme::Studio; }
 
 void Load(sa::Backend& backend)
 {
     if (art.tried)
         return;
     art.tried = true;
-    const std::string dir = AssetDir() + "/stage";
-    sa::LoadFont(backend, AssetDir() + "/fonts/nunito.png", AssetDir() + "/fonts/nunito.txt");
+    const std::string root = Studio() ? AssetDir() + "/studio" : AssetDir();
+    const std::string dir = root + "/stage";
+    if (Studio())
+    {
+        ui::UseStudioPalette();
+        sa::LoadFont(backend, root + "/fonts/inter.png", root + "/fonts/inter.txt");
+    }
+    else
+        sa::LoadFont(backend, AssetDir() + "/fonts/nunito.png", AssetDir() + "/fonts/nunito.txt");
     sa::LoadFallbackFont(backend, AssetDir() + "/fonts/cjk.png", AssetDir() + "/fonts/cjk.txt");
     art.background = backend.LoadTexture(dir + "/background.png", sa::TextureFilter::Smooth);
     art.backgroundSize = backend.TextureSize(art.background);
     art.fill = backend.LoadTexture(dir + "/round_fill.png", sa::TextureFilter::Smooth);
     art.edge = backend.LoadTexture(dir + "/round_edge.png", sa::TextureFilter::Smooth);
-    const std::string ui = AssetDir() + "/ui";
-    art.uiPanel = backend.LoadTexture(ui + "/panel.png", sa::TextureFilter::Smooth);
-    art.uiTitle = backend.LoadTexture(ui + "/title.png", sa::TextureFilter::Smooth);
-    art.uiButton = backend.LoadTexture(ui + "/button.png", sa::TextureFilter::Smooth);
-    art.uiButtonGreen = backend.LoadTexture(ui + "/button_green.png", sa::TextureFilter::Smooth);
-    art.uiButtonCream = backend.LoadTexture(ui + "/button_cream.png", sa::TextureFilter::Smooth);
-    art.uiSpeech = backend.LoadTexture(ui + "/speech.png", sa::TextureFilter::Smooth);
+    LoadSkins(backend, root + "/ui");
     const auto layout = ReadJson(dir + "/layout.json");
     if (layout.is_object())
     {
@@ -160,7 +211,7 @@ void Follow(float x, float dt)
 
 sa::Vec2 ToScreen(sa::Vec2 world) { return {world.x - cameraX, world.y}; }
 
-void DrawWorld(sa::Backend& backend)
+void DrawBackdrop(sa::Backend& backend)
 {
     Load(backend);
     if (art.background && art.backgroundSize.x > 0)
@@ -172,6 +223,11 @@ void DrawWorld(sa::Backend& backend)
     }
     else
         backend.DrawRect({0, 0}, {10000, 10000}, ui::kBackground);
+}
+
+void DrawWorld(sa::Backend& backend)
+{
+    DrawBackdrop(backend);
     for (const Object& o : art.objects)
         backend.DrawSprite(o.texture, {}, ToScreen({o.x - o.size.x / 2, o.bottom - o.size.y}), o.size);
     for (int i = 0; i < EaselCount(); ++i)
@@ -333,18 +389,18 @@ namespace
 // The texture and its nine-slice cut (left, top, right, bottom in texture pixels) for a skin.
 std::pair<sa::TextureId, SkinInsets> SkinCut(UiSkin skin)
 {
-    switch (skin)
-    {
-    case UiSkin::Panel:       return {art.uiPanel, {62, 38, 68, 40}};
-    case UiSkin::Title:       return {art.uiTitle, {150, 65, 150, 48}};
-    case UiSkin::Button:      return {art.uiButton, {30, 20, 76, 20}};
-    case UiSkin::ButtonGreen: return {art.uiButtonGreen, {72, 22, 32, 22}};
-    case UiSkin::ButtonCream: return {art.uiButtonCream, {34, 24, 78, 24}};
-    case UiSkin::Speech:      return {art.uiSpeech, {54, 26, 105, 52}};
-    }
-    return {0, {}};
+    const Skin& s = SkinOf(skin);
+    return {s.texture, s.cut};
 }
 } // namespace
+
+int UiSkinCount()
+{
+    return static_cast<int>(std::count_if(std::begin(art.skins), std::end(art.skins),
+                                          [](const Skin& s) { return s.texture != 0; }));
+}
+
+sa::Color UiSkinText(UiSkin skin) { return art.tried ? SkinOf(skin).text : ui::kInk; }
 
 SkinInsets UiSkinInsets(sa::Backend& backend, UiSkin skin, sa::Vec2 size)
 {
@@ -386,21 +442,7 @@ sa::Vec2 UiSkinFit(sa::Backend& backend, UiSkin skin, sa::Vec2 content)
 
 bool DrawUiSkin(sa::Backend& backend, UiSkin skin, sa::Vec2 pos, sa::Vec2 size, float alpha, sa::Color tint)
 {
-    struct Insets
-    {
-        float left, top, right, bottom;
-    };
-    sa::TextureId texture = 0;
-    Insets cut{};
-    switch (skin)
-    {
-    case UiSkin::Panel:       texture = art.uiPanel;       cut = {62, 38, 68, 40}; break;
-    case UiSkin::Title:       texture = art.uiTitle;       cut = {150, 65, 150, 48}; break;
-    case UiSkin::Button:      texture = art.uiButton;      cut = {30, 20, 76, 20}; break;
-    case UiSkin::ButtonGreen: texture = art.uiButtonGreen; cut = {72, 22, 32, 22}; break;
-    case UiSkin::ButtonCream: texture = art.uiButtonCream; cut = {34, 24, 78, 24}; break;
-    case UiSkin::Speech:      texture = art.uiSpeech;      cut = {54, 26, 105, 52}; break;
-    }
+    const auto [texture, cut] = SkinCut(skin);
     const sa::Vec2 tex = backend.TextureSize(texture);
     if (!texture || tex.x <= 0 || tex.y <= 0)
         return false;

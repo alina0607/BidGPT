@@ -39,7 +39,9 @@ def test_the_sheets_before_3050_and_after_3149_are_what_they_were():
     assert _digest(range(3000, 3050)) == "7056a60e839a10c5c15b1b4705162788ac72bf37ed4e00b58be137f4a0a6bd0e"
     # 3150-3299 was d6846b0a... until 2026-11-10, when 3150-3234 were paired (tests/test_sayings_3150.py); the
     # rest of that range is unchanged (digest from the stories.py before that change)
-    assert _digest(range(3235, 3300)) == "01c1794af3bf00f74ff595d92bf8f6da970a47519562be8ef1a6295505305d91"
+    # 3235-3239 became paired seeds on 2026-11-20 (test_neg_3235.py); 3235-3299 was 01c1794a... until then, and
+    # 3240-3299 is unchanged (digest from the stories.py before that change)
+    assert _digest(range(3240, 3300)) == "fdddbb16c1e81d7de8c500e90ad32a6a3d1aa2da9665e064265f49009d2c1382"
 
 
 def test_the_targets_follow_the_quotas_of_section_3_1():

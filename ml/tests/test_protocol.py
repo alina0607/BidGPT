@@ -299,7 +299,7 @@ def test_a_compare_sale_plays_one_model_in_several_ways_of_picking_words(monkeyp
     ways = ["b5:greedy", "b5:topp", "b5:topk", "b5:topk2"]
     reply = handle_message({**start, "compare": ways}, Models())
     assert reply["type"] == "round_state" and reply["state"]["compare"] == ways
-    assert reply["state"]["labels"]["b5:topk"] == "top-k 50 (the game)"
+    assert reply["state"]["labels"]["b5:topk"] == "top-k 50"
     reply = handle_message({"type": "round_answer", "session": "w", "text": "yes"}, Models())
     assert set(reply["state"]["turns"][0]["reactions"]) == set(ways)
     for bad in (["b5:greedy", "b4:topk"], ["b5:topk", "b5"], ["b5:greedy", "b5:topp"], ["zz:topk"]):

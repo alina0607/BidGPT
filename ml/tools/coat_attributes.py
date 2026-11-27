@@ -360,16 +360,23 @@ def classify(row: dict) -> dict:
 def describe(i: int) -> dict:
     """The measurements of cat i (labels come later, from `classify`)."""
     import torch
+    torch.set_num_threads(1)
+    rel, stem, painted, box, img, m, face = load_cat(i, np.load(LABELS))
+    row = measure(img, m, face, np.random.default_rng(i))
+    if "error" in row:
+        return {"id": rel, **row}
+    return {"id": rel, "stem": stem, "painted": painted, "box": list(box), **row}
+
+
+def measure(img: np.ndarray, m: np.ndarray, face, rng: np.random.Generator) -> dict:
+    """The measurements of one SIDE × SIDE image (RGB 0–1: a photo or a painting) with its subject mask m (0–1) and
+    face points (oilprocess.Face on this canvas)."""
     from scipy import ndimage as ndi
     from scipy.ndimage import map_coordinates
     from skimage.color import rgb2lab
     from skimage.measure import label as cc_label
     from skimage.measure import regionprops
     from skimage.morphology import disk
-    torch.set_num_threads(1)
-    labels = np.load(LABELS)
-    rel, stem, painted, box, img, m, face = load_cat(i, labels)
-    rng = np.random.default_rng(i)
     d = face.d
     u, v = face_uv(face)
     lab = rgb2lab(img.clip(0, 1))
@@ -380,7 +387,7 @@ def describe(i: int) -> dict:
     no_eyes = (dist(eyes[0]) > EYE_R * d) & (dist(eyes[1]) > EYE_R * d) & (dist(face.nose.numpy()) > NOSE_R * d)
     fur = (m > 0.9) & no_eyes
     if fur.sum() < 500:
-        return {"id": rel, "error": f"only {int(fur.sum())} fur pixels"}
+        return {"error": f"only {int(fur.sum())} fur pixels"}
     wm = fur.astype(float)
 
     def nblur(x: np.ndarray, s: float) -> np.ndarray:                # blur that only averages fur pixels
@@ -478,7 +485,7 @@ def describe(i: int) -> dict:
         e = e[(e[:, 0] >= lo) & (e[:, 0] <= hi)]
         eyes_lab[key] = [round(float(x), 1) for x in e.mean(0)]
 
-    return {"id": rel, "stem": stem, "painted": painted, "box": list(box), "d_px": round(d, 1),
+    return {"d_px": round(d, 1),
             "main_lab": [round(float(x), 1) for x in main],
             "palette": [{"lab": [round(float(x), 1) for x in c], "share": round(float(s), 3)}
                         for c, s in zip(centres, shares)],

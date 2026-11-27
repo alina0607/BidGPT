@@ -1673,6 +1673,64 @@ PAIRED_PRESENT.update({   # breeders in half of the intact_months sales
 })
 
 
+# Seeds 3235 on (data/written_sales/prompts_3235_plan.md, approved by the owner 2026-11-20): B7 read "not very calm"
+# as calm, "never lived with dogs" as lived with dogs, a plural it copied as "A blue eyes", five months as a grown cat
+# and a seller's "my older cat" as the buyer's own (notebook 15). Some of these facts were never on a sheet, so they
+# are target-only values: never drawn for any other seed, so no older sheet and no game sheet changes (plan 8 C).
+NEG_FROM = 3235
+NEG_TEMPER = ("not very calm", "not a lap cat", "not shy at all")   # temperaments said only as targets
+TARGET_EXTRA = {   # shape: the fact the shape adds to the sheet's "also" list (said by the seller, plan 2)
+    "neg_lap": "not a lap cat",
+    "never_road": "goes outside every day but has never crossed the road",
+    "seller_cat": "lived with the seller's own older cat",
+    "cat_months": "lived with the seller's own old cat for a few months",    # not the playtest's words (plan 1)
+}
+LOOKS = ("blue eyes", "green eyes", "big paws", "long whiskers")    # plural looks (plan 2, G3), target-only
+SHAPE_BUYERS.update({   # 3235 on: the buyers a shape needs (plan 3.1, last column)
+    "neg_calm": ("apartment", "nurse"), "pos_calm": ("apartment", "nurse"),
+    "neg_lap": ("retired", "long hours"), "pos_lap": ("retired", "long hours"),
+    "neg_shy": ("busy road", "kids"), "pos_shy": ("busy road", "kids"),
+    "never_dogs": ("dogs",), "never_kids": ("kids",), "lived_dogs": ("dogs",),
+    "never_road": ("busy road", "hiker"), "asker_place": ("busy road",),
+    "plural_looks": ("looks",), "seller_cat": ("old cat",), "cat_months": ("old cat", "long hours"),
+    "months5": ("long hours", "kids"), "years5": ("long hours", "kids"),
+})
+PAIRED_BUYERS.update({"calm": (PERSONAS[0],), "lap": (PERSONAS[11],), "shy": (PERSONAS[13],), "looks": (PERSONAS[7],)})
+PAIRED_SEEDS.update({   # 3235-3239: the five-sale pilot (plan 3.3); the rest is allocated after the owner reads it
+    3235: (("calm", "B", "not very calm", "n_calm1", "self", "apartment", "neg_calm"),
+           ("lap", "B", "not a lap cat", "n_lap1", "other", "long hours", "neg_lap"),
+           ("dogs", "A", "has lived with a dog", "n_dogs1", "self", "dogs", "lived_dogs")),
+    3236: (("dogs", "U", "has never met a dog", "n_dogs1", "self", "dogs", "never_dogs"),
+           ("kids", "U", "has never met children", "n_kids1", "other", "nurse", "never_kids"),
+           ("calm", "A", "calm and lazy", "n_calm1", "inside", None, "pos_calm")),
+    3237: (("home", "B", "indoor-outdoor", "n_road1", "self", "busy road", "never_road"),
+           ("vacc", "A", "microchipped and healthy", "n_health1", "self", "excellent", "healthy"),
+           ("shy", "B", "not shy at all", "n_shy1", "other", "apartment", "neg_shy")),
+    3238: (("looks", "A", "blue eyes", "n_looks1", "self", "looks", "plural_looks"),
+           ("cats", "A", "has lived with another cat", "n_seller1", "self", "old cat", "seller_cat"),
+           ("home", "A", "indoor-only", "n_road1", "self", "busy road", "asker_place")),
+    3239: (("age", "A", "5 months", "n_age1", "self", "kids", "months5"),
+           ("cats", "A", "has lived with another cat", "n_seller1", "other", "retired", "cat_months"),
+           ("lap", "A", "very cuddly", "n_lap1", "self", "retired", "pos_lap")),
+})
+PLAYER_VOICE = {3235: 0, 3236: 0, 3237: 0, 3238: 0, 3239: 1}   # which target the seller types like a player (plan 2, G2)
+PAIRED_CONTROLS.update({   # 3235-3239 (plan 1: one control a sale), on facts the pilot sheets leave free
+    3235: ("unrelated", ("afraid of the vacuum",)),
+    3236: ("not_only", ("spayed/neutered", "tested negative for FIV and FeLV")),
+    3237: ("double_neg", ("only drinks from a running tap",)),
+    3238: ("no_doubt", ("sheds a lot",)),
+    3239: ("neg_question", ("tested negative for FIV and FeLV",)),
+})
+PAIRED_BUTS.update({   # one "but" a sale (plan 1); 3237's target already joins two halves, so none there
+    3235: (("good but bad", "but", "other", "student", None, "nurse", ("is fine with children", "meows loudly for breakfast")),),
+    3236: (("bad but good", "but", "other", "pedigree", "looks", "allergic",
+            ("afraid of the vacuum", "uses a scratching post, never the sofa")),),
+    3237: (),
+    3238: (("good but bad", "but", "other", "student", "lost cat", "allergic", ("very cuddly", "afraid of the vacuum")),),
+    3239: (("bad but good", "but", "other", "deal", "old cat", "dogs", ("has never met a dog", "tested negative for FIV and FeLV")),),
+})
+
+
 
 def paired_buyers(seed: int) -> list[str]:
     """The personas that must bid in a paired sale: the buyers its targets turn, and from HEARD_FROM on also the
@@ -1696,6 +1754,10 @@ def paired_months(target: PairedTarget) -> list[int]:
         return [m for m in AGES_MONTHS if 12 <= m <= 120]
     if PAIRED_GROUP_BUYERS.get(target[3]) == (BREEDER,):
         return [m for m in paired_months((topic, side, value, "")) if m <= BREEDING_MONTHS]
+    if shape == "months5":                 # 3235 on: five months, beside AGES_MONTHS (plan 2, G4)
+        return [5]
+    if shape == "years5":
+        return [60]
     if topic == "age":
         return [2] if side == "A" else [24]
     if topic == "senior" or value in HEALTH_SENIOR:
@@ -1712,7 +1774,7 @@ def paired_months(target: PairedTarget) -> list[int]:
         return [m for m in AGES_MONTHS if m >= 12]
     if topic == "spay" and side == "A":
         return [m for m in AGES_MONTHS if m >= 6]
-    return list(AGES_MONTHS)
+    return sorted({*AGES_MONTHS, 5})        # 5 months only ever chosen from NEG_FROM on (apply_paired)
 
 
 def _kind_of(entry: str) -> str:
@@ -1727,7 +1789,8 @@ def apply_paired(seed: int, s: Sale) -> None:
     rng, c = random.Random(seed * 3011 + 13), s["cat"]
     targets = PAIRED_SEEDS[seed]
     by = {t[0]: t[2] for t in targets}
-    months = [m for m in AGES_MONTHS if all(m in paired_months(t) for t in targets)]
+    ages = sorted({*AGES_MONTHS, 5}) if seed >= NEG_FROM else AGES_MONTHS       # 5 months: 3235 on only
+    months = [m for m in ages if all(m in paired_months(t) for t in targets)]
     if c["months"] not in months:
         c["months"] = rng.choice(months)
     c["age"] = _age(c["months"])
@@ -1775,7 +1838,7 @@ def apply_paired(seed: int, s: Sale) -> None:
     if "dog_only" in shapes:                # "Not really, but she has lived with a dog": both are on the sheet
         company = [cast(str, by["cats"]), "has lived with a dog"]
     c["company"] = company
-    temper = [t[2] for t in targets if t[2] in TEMPER]
+    temper = [t[2] for t in targets if t[2] in TEMPER or (seed >= NEG_FROM and t[2] in NEG_TEMPER[::2])]
     if temper:
         c["temperament"] = temper[0]
     elif "scratch" in by and c["temperament"] == TEMPER[5]:  # one that only uses its post doesn't scratch when annoyed
@@ -1797,6 +1860,12 @@ def apply_paired(seed: int, s: Sale) -> None:
         c.pop(key, None)
     if by.get("papers") == "no papers":
         c["extra_kinds"], c["extra"] = ["no papers"], [f"a purebred {c['breed'][2:]}, but never had papers"]
+    if seed >= NEG_FROM:                    # 3235 on: target-only facts said by the seller (plan 2)
+        added = [TARGET_EXTRA[t[6]] for t in targets if t[6] in TARGET_EXTRA]
+        added += [cast(str, t[2]) for t in targets if t[0] == "looks"]
+        if added:
+            c["extra_kinds"] = c.get("extra_kinds", []) + ["target"] * len(added)
+            c["extra"] = c.get("extra", []) + added
     c["life_kinds"], c["life"] = list(life), list(life.values())
     while len(c["life"]) < PAIRED_LIFE:
         kinds = [k for k in PAIRED_LIFE_WEIGHTS if k not in c["life_kinds"] and _life_options(k, c)]

@@ -1,5 +1,6 @@
 #include "GameContext.h"
 #include "Scenes.h"
+#include "Stage.h"
 
 #include "sa/Engine.h"
 
@@ -15,7 +16,9 @@ namespace
 
 void PrintUsage()
 {
-    std::cout << "Usage: sell_anything [--backend NAME] [--server HOST:PORT] [--autoplay] [--buy] [--list-backends]\n"
+    std::cout << "Usage: sell_anything [--backend NAME] [--server HOST:PORT] [--autoplay] [--buy] [--market]\n"
+                 "                     [--list-backends]\n"
+                 "--market shows the painted market and its characters instead of the studio look\n"
                  "--buy starts at buying a cat from the model seller (with --autoplay: one test purchase)\n"
                  "--compare A,B sells cats to two buyer models at once (runs/sft_A, runs/sft_B), side by side;\n"
                  "  --compare b5:greedy,b5:topp,b5:topk,b5:topk2 compares B5's ways of picking words\n"
@@ -33,6 +36,7 @@ struct Options
     int port = 5555;
     bool autoplay = false;
     bool buy = false;
+    bool market = false;
     std::string compare;
 };
 
@@ -72,6 +76,8 @@ std::optional<int> ParseArgs(int argc, char** argv, Options& options)
             options.autoplay = true;
         else if (arg == "--buy")
             options.buy = true;
+        else if (arg == "--market")
+            options.market = true;
         else if (arg == "--compare" && hasValue)
             options.compare = argv[++i];
         else if (arg == "--list-backends" || arg == "--help")
@@ -105,6 +111,7 @@ int main(int argc, char** argv)
     }
     std::cout << "Using backend: " << backend->Name() << ", ML server " << options.host << ':' << options.port << '\n';
 
+    stage::SetTheme(options.market ? stage::Theme::Market : stage::Theme::Studio);
     GameContext ctx(options.host, options.port);
     ctx.autoplay = options.autoplay;
     sa::EngineConfig config;

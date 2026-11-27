@@ -106,6 +106,41 @@ Done (2026-10-04):
 frame is drawn on its own cell and rejected if it reaches the 1 px margin), so real art replaces
 PNGs and nothing else.
 
+## Two themes: studio (default) and market
+
+The game has two looks, chosen when it starts (`game/src/Stage.h`, `stage::Theme`):
+
+| Theme | How | What it is |
+|---|---|---|
+| **Studio** | default | The software look: a plain canvas with a dot grid, white cards, Inter, one indigo accent, a bar across the top with the steps of a sale. No painted world and no characters on screen. |
+| **Market** | `--market` | The painted market described in the rest of this file: the watercolor world, the girl, the buyers as figures. |
+
+Each theme has its own folder of art in the same layout, so the code only swaps the folder: `game/assets/` for the
+market and `game/assets/studio/` for the studio. The studio's art is **drawn by code**, by
+`python3 scripts/make_studio_art.py` (flat shapes, soft shadows and the font atlas; no painted or generated
+illustration), from `art/studio/Inter-Medium.ttf` and `Inter-SemiBold.ttf` (SIL OFL, `art/studio/OFL.txt`):
+
+- `stage/background.png`, `stall.png` (the drawing canvas as a window card; the same cloth rectangle as the stall, so
+  strokes, the classifier and the AI's drawings land where they did), `shelter.png` (the cat gallery; the same easel
+  rectangles), `layout.json`, `round_fill.png` / `round_edge.png`;
+- `ui/*.png` and `ui/skins.json`: the nine-slice cards and buttons, each skin's cut and the colour of the text on it
+  (the market's cuts stay in `Stage.cpp`);
+- `fonts/inter.png` / `inter.txt`: Medium up to 22 px, SemiBold above, in the format `sa::LoadFont` reads.
+
+The palette the game draws with is in `game/src/Ui.h` (`UseStudioPalette`); the studio's own pieces (cards, avatars,
+chips, the steps in the bar, and the row that lays out one buyer's reasoning) are in `game/src/Studio.h`.
+
+**What each screen does in the studio theme**
+
+| Screen | Studio layout |
+|---|---|
+| Selling round (`RoundScene.cpp`) | Three columns: the listing and the last exchange; **one row per buyer** (who they are, what they care about, their offer, how the last answer moved it, the offers so far as a step chart, and the reason in their own words; a line from an earlier exchange is marked as earlier); the player's move. Clicking a buyer's row opens "How they picture it at home". |
+| Confirm (`ConfirmScene.cpp`) | The drawing in a card, the classifier's guesses as a list. |
+| Buying a cat (`BuyScene.cpp`) | The sale's lines on the left, the same buyer rows in the middle (the player's own row last), the player's turn on the right. |
+| Drawing, doodle board, cat gallery, comparison | The market's layout with the studio's art, palette and font (no layout of their own yet). |
+
+Without `SetTheme` the theme is Market, so the tests see the game as it was; `main.cpp` picks Studio.
+
 ## The world and the girl
 
 ### Non-negotiable animation consistency

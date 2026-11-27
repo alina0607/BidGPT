@@ -26,7 +26,7 @@ def test_the_sheets_before_3150_are_what_they_were():
 
 
 def test_the_targets_follow_the_quotas_of_section_3_1():
-    batch = {seed: ts for seed, ts in S.PAIRED_SEEDS.items() if seed >= S.SAYINGS_FROM}
+    batch = {seed: ts for seed, ts in S.PAIRED_SEEDS.items() if S.SAYINGS_FROM <= seed < S.NEG_FROM}
     assert sorted(batch) == list(SEEDS)
     targets = [t for ts in batch.values() for t in ts]
     assert all(len(ts) == 3 and len({t[0] for t in ts}) == 3 for ts in batch.values())

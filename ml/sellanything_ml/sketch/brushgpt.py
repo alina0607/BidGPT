@@ -168,9 +168,12 @@ def eye_strokes(rows: np.ndarray, points: np.ndarray) -> np.ndarray:
 
 
 def split_of(rel: str) -> str:
-    """'test' for AFHQ's test folder; otherwise 'val' for a stable VAL_PERCENT% of cats, else 'train'."""
+    """'test' for AFHQ's test folder; 'train' for the owner's own cats (owner, 2026-10-28: all of them train;
+    tools/owner_cats.py); otherwise 'val' for a stable VAL_PERCENT% of cats, else 'train'."""
     if rel.startswith("test/"):
         return "test"
+    if Path(rel).stem.startswith("owner_"):
+        return "train"
     h = int(hashlib.sha1(Path(rel).stem.encode()).hexdigest(), 16)
     return "val" if h % 100 < VAL_PERCENT else "train"
 

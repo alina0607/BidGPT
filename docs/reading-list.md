@@ -135,6 +135,11 @@ the paper is read.
 | G9 | Zou et al., Stylized Neural Painting | CVPR 2021 | fitting strokes to a photo through a differentiable renderer (`catbrush.py`) | 1 | ☐ |
 | G10 | Arar et al., SwiftSketch: A Diffusion Model for Image-to-Vector Sketch Generation | SIGGRAPH 2025 | source of ControlSketch, the 32-Bézier sketches of `linegpt.py` | 2 | ☐ |
 | G11 | Du et al., ControlSketch-Part release | 2026, CC BY 4.0 (as cited in `linegpt.py`; title to verify) | part annotations for those sketches | 3 | ☐ |
+| G12 | Park, Liu, Wang & Zhu, Semantic Image Synthesis with Spatially-Adaptive Normalization (SPADE, "GauGAN") | CVPR 2019 (arXiv 1903.07291) | a rough map of what is where becomes a realistic picture, differently each time: the player's doodled markings (heart on the forehead, cow-cat spots) as a condition (owner, 2026-10-28) | 1 | ☐ |
+| G13 | Zhang, Rao & Agrawala, Adding Conditional Control to Text-to-Image Diffusion Models (ControlNet) | ICCV 2023 (arXiv 2302.05543) | adding a spatial condition to an already trained model; scribble conditions made from images | 1 | ☐ |
+| G14 | Gafni et al., Make-A-Scene: Scene-Based Text-to-Image Generation with Human Priors | ECCV 2022 (arXiv 2203.13131) | an autoregressive transformer that takes the user's scene map as tokens | 2 | ☐ |
+| G15 | Meng et al., SDEdit: Guided Image Synthesis and Editing with Stochastic Differential Equations | ICLR 2022 (arXiv 2108.01073) | rough strokes to a realistic picture; how faithful vs how realistic | 2 | ☐ |
+| G16 | Brooks, Holynski & Efros, InstructPix2Pix: Learning to Follow Image Editing Instructions | CVPR 2023 (arXiv 2211.09800) | edits learned from generated before/after pairs (docs/plan.md, model rule 4) | 1 | ☐ |
 
 ## H. Cat facts behind the buyers' knowledge
 

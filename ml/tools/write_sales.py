@@ -36,7 +36,8 @@ def _rounds(m: stories.Market, spec: dict[str, Any], problems: list[str]) -> Non
         m.events.append({"kind": "ask", "round": k, "name": rnd["name"], "offer": m.offers.get(rnd["name"], 0),
                          "says": rnd["q"]})
         m.events.append({"kind": "answer", "round": k, "to": rnd["name"], "q": rnd["q"], "says": rnd["a"],
-                         **({"note": rnd["note"]} if rnd.get("note") else {})})     # prompt format 7 reads it
+                         **({"note": rnd["note"]} if rnd.get("note") else {}),     # prompt format 7 reads it
+                         **({"player": True} if rnd.get("player") else {})})   # 3235 on: typed like a player
         missing = set(m.present()) - set(rnd["react"])
         extra = set(rnd["react"]) - set(m.present())
         if missing or extra:

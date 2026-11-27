@@ -36,10 +36,10 @@ class Way:
 WAYS = {
     "greedy": Way("always the likeliest", 0.0),
     "topp": Way("top-p 0.9", 0.7, top_p=0.9),
-    "topk": Way("top-k 50 (the game)", 0.7, top_k=50),
+    "topk": Way("top-k 50", 0.7, top_k=50),
     "topk2": Way("top-k 50, other seed", 0.7, top_k=50, seed_offset=1),
 }
-LEAD = "topk"                                   # the game's way: the stories follow it
+LEAD = "topk"                                   # the stories follow it (the game's way on 10-28; top-p since 11-06)
 PERSONA = re.compile(r"<\|persona\|>([^,|]+),")
 
 

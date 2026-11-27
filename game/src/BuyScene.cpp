@@ -1,6 +1,7 @@
 #include "Crowd.h"
 #include "Scenes.h"
 #include "Stage.h"
+#include "Studio.h"
 #include "Ui.h"
 
 #include "sa/Text.h"
@@ -21,15 +22,27 @@ namespace
 constexpr float kLogX = 20.0f;
 constexpr float kLogTop = 78.0f;
 constexpr float kLogW = 300.0f;
-constexpr float kLogBottom = 425.0f;    // above the leftmost buyer's bubble
-constexpr float kLogTextW = 200.0f;     // inside the panel's frame and flowers
+constexpr float kMarketLogBottom = 425.0f;    // above the leftmost buyer's bubble
+constexpr float kMarketLogTextW = 200.0f;     // inside the panel's frame and flowers
 constexpr float kLineScale = 1.4f;
 constexpr float kSideX = 960.0f;
 constexpr float kSideW = 300.0f;
 constexpr float kSideTop = 78.0f;
 constexpr float kSidePad = 14.0f;
-constexpr float kSideHeadTop = 40.0f;   // below the panel's top frame and flowers (as in RoundScene)
-constexpr float kSideHeadLeft = 62.0f;
+constexpr float kMarketHeadTop = 40.0f;   // below the panel's top frame and flowers (as in RoundScene)
+constexpr float kMarketHeadLeft = 62.0f;
+// The studio theme: the sale's lines fill the left column, one row per buyer the middle (Studio.h), and the
+// cards need no room for a painted frame.
+constexpr float kRowsX = 344.0f;
+constexpr float kRowsW = 592.0f;
+constexpr float kRowsTop = studio::kTop + 44.0f;
+constexpr float kRowGap = 8.0f;
+constexpr float kRowMax = 118.0f;
+
+float LogBottom() { return stage::Studio() ? studio::kBottom : kMarketLogBottom; }
+float LogTextW() { return stage::Studio() ? 252.0f : kMarketLogTextW; }
+float SideHeadTop() { return stage::Studio() ? 24.0f : kMarketHeadTop; }
+float SideHeadLeft() { return stage::Studio() ? 24.0f : kMarketHeadLeft; }
 constexpr float kFieldH = 36.0f;
 constexpr float kFieldPad = 12.0f;
 constexpr float kFieldScale = 1.8f;
@@ -66,7 +79,7 @@ public:
         stage::Load(b);
         ctx_.girl.Update(b, static_cast<float>(dt), !focused_);
         ctx_.shelter.Update(b, static_cast<float>(dt));
-        if (state_.is_object())
+        if (state_.is_object() && !stage::Studio())     // the studio theme shows the buyers as rows
             UpdateCrowdSprites(b, ctx_.art, state_["buyers"], sprites_, walkers_, static_cast<float>(dt),
                                ctx_.autoplay);
         if (b.KeyPressed(sa::Key::Escape))
@@ -97,6 +110,17 @@ public:
     void Render(sa::Engine& engine) override
     {
         sa::Backend& b = engine.GetBackend();
+        if (stage::Studio())
+        {
+            stage::DrawBackdrop(b);
+            ui::Title(b, state_.is_object() ? "Buying a cat: asking " + Money(state_.value("asking", 0), false)
+                                            : "Buying a cat");
+            RenderBuyerRows(b);
+            RenderLog(b);
+            RenderSide(b);
+            RenderError(b);
+            return;
+        }
         stage::DrawWorld(b);
         ctx_.girl.Draw(b);
         if (state_.is_object())
@@ -113,6 +137,33 @@ public:
     }
 
 private:
+    // The studio theme's middle column: one row per buyer (the player's own row last, as the server lists them)
+    // with who they are, their offer and how it moved, and what they last said.
+    void RenderBuyerRows(sa::Backend& b) const
+    {
+        sa::DrawText(b, {kRowsX, studio::kTop + 4}, "Buyers", 2.4f, ui::kInk);
+        const std::string hint = "Who they are, what they said, how the offer moved";
+        sa::DrawText(b, {kRowsX + kRowsW - sa::TextWidth(hint, 1.4f), studio::kTop + 12}, hint, 1.4f, ui::kMuted);
+        if (!state_.is_object())
+        {
+            sa::DrawText(b, {kRowsX, kRowsTop + 8}, "Waiting for the seller and the other buyers...", 1.6f, ui::kMuted);
+            return;
+        }
+        const auto& buyers = state_["buyers"];
+        const float n = static_cast<float>(std::max<size_t>(1, buyers.size()));
+        const float h = std::min(kRowMax, (studio::kBottom - kRowsTop - (n - 1) * kRowGap) / n);
+        static const studio::BuyerTrail none;
+        float y = kRowsTop;
+        for (const auto& buyer : buyers)
+        {
+            const std::string name = buyer["name"];
+            const auto trail = trails_.find(name);
+            studio::BuyerRow(b, {kRowsX, y}, {kRowsW, h}, buyer, trail == trails_.end() ? none : trail->second,
+                             name == Asker(), false);
+            y += h + kRowGap;
+        }
+    }
+
     // The player's input: focusing the field, typing (Enter sends), paging the lines, and the buttons.
     void UpdateTurn(sa::Engine& engine, sa::Backend& b)
     {
@@ -146,7 +197,7 @@ private:
         if (error_.empty())
             return;
         const auto lines = WrapLines(error_, kLogW - 28, 3);
-        const float top = kLogBottom + 50, lineH = sa::LineHeight(1.5f);
+        const float top = LogBottom() + 50, lineH = sa::LineHeight(1.5f);
         ui::Panel(b, {kLogX, top}, {kLogW, lines.size() * lineH + 16});
         for (size_t i = 0; i < lines.size(); ++i)
             sa::DrawText(b, {kLogX + 14, top + 8 + i * lineH}, lines[i], 1.5f, ui::kBad);
@@ -212,6 +263,9 @@ private:
         const size_t firstNew = wrapped_.size();
         for (const auto& line : reply["new_lines"])
             AddLine(line.get<std::string>());
+        for (const auto& buyer : state_["buyers"])      // every buyer's offer after this message, for their row
+            if (!buyer["offer"].is_null())
+                trails_[buyer["name"]].offers.push_back(buyer["offer"].get<double>());
         // Show the new lines from the first one, or the last page when they all fit with some earlier ones.
         top_ = std::min(firstNew, wrapped_.size() > visible_ ? wrapped_.size() - visible_ : size_t{0});
         if (Step() == "open")
@@ -234,12 +288,18 @@ private:
         const bool mine = text.rfind(std::string(kPlayer) + ":", 0) == 0;
         const bool seller = text.rfind("Seller:", 0) == 0;
         const sa::Color color = mine ? ui::kAccent : seller ? ui::kGood : ui::kInk;
-        for (auto& line : WrapLines(text, kLogTextW, 12, kLineScale))
+        for (auto& line : WrapLines(text, LogTextW(), 12, kLineScale))
             wrapped_.emplace_back(std::move(line), color);
         wrapped_.emplace_back("", ui::kInk);     // a gap between lines
         const size_t colon = text.find(": ");
         if (colon != std::string::npos && !mine && !seller)
             speech_[text.substr(0, colon)] = text.substr(colon + 2);
+        if (colon != std::string::npos && !seller)
+        {
+            studio::BuyerTrail& trail = trails_[text.substr(0, colon)];
+            trail.said = text.substr(colon + 2);
+            trail.fresh = true;
+        }
     }
 
     // --- the player's turn ----------------------------------------------------------------------
@@ -350,10 +410,10 @@ private:
                                  : step == "react" ? "What you say, and your offer now"
                                  : step == "reply" ? "The seller counters at " + Money(CounterPrice(), false) + "."
                                                    : "";
-        return WrapLines(text, kSideW - kSideHeadLeft - kSidePad, 4, 1.8f);
+        return WrapLines(text, kSideW - SideHeadLeft() - kSidePad, 4, 1.8f);
     }
 
-    float FieldTop() const { return kSideTop + kSideHeadTop + Heading().size() * sa::LineHeight(1.8f); }
+    float FieldTop() const { return kSideTop + SideHeadTop() + Heading().size() * sa::LineHeight(1.8f); }
     ui::Button Field() const { return {{kSideX + kSidePad, FieldTop()}, {kSideW - 2 * kSidePad, kFieldH}, ""}; }
     bool HasOffer() const { return Step() == "open" || Step() == "react"; }
     float OfferTop() const { return FieldTop() + kFieldH + 10; }
@@ -415,16 +475,16 @@ private:
         const auto actions = Actions();
         const float bottom = actions.empty() ? FieldTop() + (Typing() ? kFieldH : 0) : actions.back().button.pos.y + kButtonH;
         ui::Panel(b, {kSideX, kSideTop}, {kSideW, bottom + 40 - kSideTop});
-        float y = kSideTop + kSideHeadTop;
+        float y = kSideTop + SideHeadTop();
         for (const std::string& line : Heading())
         {
-            sa::DrawText(b, {kSideX + kSideHeadLeft, y}, line, 1.8f, Finished() ? ui::kGood : ui::kMuted);
+            sa::DrawText(b, {kSideX + SideHeadLeft(), y}, line, 1.8f, Finished() ? ui::kGood : ui::kMuted);
             y += sa::LineHeight(1.8f);
         }
         if (Typing())
             RenderField(b);
         if (HasOffer() && !waiting_)
-            sa::DrawText(b, {kSideX + kSideHeadLeft, OfferTop() + 4}, "Your offer: " + Money(offer_, false), 1.8f,
+            sa::DrawText(b, {kSideX + SideHeadLeft(), OfferTop() + 4}, "Your offer: " + Money(offer_, false), 1.8f,
                          ui::kInk);
         for (const Action& a : actions)
             ui::DrawButton(b, a.button, mouse_.Position(), 1.8f);
@@ -465,10 +525,16 @@ private:
 
     // --- the left panel: every line of the sale, a page at a time ---------------------------------
 
-    ui::Button EarlierButton() const { return {{kLogX + 14, kLogBottom - 46}, {120, 34}, "Earlier", top_ > 0}; }
+    // Paging the sale's lines is a small action: a plain button in the studio theme.
+    static ui::ButtonStyle PageStyle() { return stage::Studio() ? ui::ButtonStyle::Cream : ui::ButtonStyle::Pink; }
+    ui::Button EarlierButton() const
+    {
+        return {{kLogX + 14, LogBottom() - 46}, {120, 34}, "Earlier", top_ > 0, PageStyle()};
+    }
     ui::Button LaterButton() const
     {
-        return {{kLogX + kLogW - 134, kLogBottom - 46}, {120, 34}, "Later", top_ + visible_ < wrapped_.size()};
+        return {{kLogX + kLogW - 134, LogBottom() - 46}, {120, 34}, "Later", top_ + visible_ < wrapped_.size(),
+                PageStyle()};
     }
 
     // The left panel: a page of the sale's lines (measuring how many fit), with Earlier / Later.
@@ -476,12 +542,12 @@ private:
     {
         if (wrapped_.empty())
             return;
-        const sa::Vec2 size{kLogW, kLogBottom - kLogTop};
+        const sa::Vec2 size{kLogW, LogBottom() - kLogTop};
         const sa::Vec2 inset = ui::PanelInset(b, size);
         ui::Panel(b, {kLogX, kLogTop}, size);
         const float lineH = sa::LineHeight(kLineScale);
         const float first = kLogTop + inset.y;
-        visible_ = static_cast<size_t>((kLogBottom - 52 - first) / lineH);
+        visible_ = static_cast<size_t>((LogBottom() - 52 - first) / lineH);
         for (size_t i = top_; i < wrapped_.size() && i < top_ + visible_; ++i)
             sa::DrawText(b, {kLogX + inset.x, first + (i - top_) * lineH}, wrapped_[i].first, kLineScale,
                          wrapped_[i].second);
@@ -506,6 +572,7 @@ private:
     size_t top_ = 0;                // the first wrapped line shown
     size_t visible_ = 12;           // how many fit (measured when drawn)
     std::map<std::string, std::string> speech_;                // each buyer's latest line, for their bubble
+    std::map<std::string, studio::BuyerTrail> trails_;         // each buyer's offers so far and latest line
     std::map<std::string, BuyerSprite> sprites_;
     std::map<std::string, Walker> walkers_;
 };
