@@ -1861,7 +1861,7 @@ def apply_paired(seed: int, s: Sale) -> None:
     if by.get("papers") == "no papers":
         c["extra_kinds"], c["extra"] = ["no papers"], [f"a purebred {c['breed'][2:]}, but never had papers"]
     if seed >= NEG_FROM:                    # 3235 on: target-only facts said by the seller (plan 2)
-        added = [TARGET_EXTRA[t[6]] for t in targets if t[6] in TARGET_EXTRA]
+        added = [TARGET_EXTRA[t[6]] for t in targets if len(t) > 6 and t[6] in TARGET_EXTRA]
         added += [cast(str, t[2]) for t in targets if t[0] == "looks"]
         if added:
             c["extra_kinds"] = c.get("extra_kinds", []) + ["target"] * len(added)

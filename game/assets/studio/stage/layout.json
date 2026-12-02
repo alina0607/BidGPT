@@ -1,0 +1,21 @@
+{
+ "objects": [
+  {
+   "image": "stall",
+   "x": 0,
+   "bottom": 590,
+   "height": 500
+  },
+  {
+   "image": "shelter",
+   "x": 1500,
+   "bottom": 575,
+   "height": 575
+  }
+ ],
+ "ground": 545,
+ "girl_height": 200,
+ "buyer_scale": 3.125,
+ "girl_start": 330,
+ "npc_height": 200
+}
