@@ -54,3 +54,8 @@ wandb/
 
 # Notebook scratch output
 ml/notebooks/tokenizer_work/
+
+# LimeZu Modern Interiors (paid asset pack): used locally, never published from this public repo
+game/assets/limezu/
+# NYAN dots cat sprites (re-distribution prohibited by its terms): used locally only
+game/assets/nyan_dots/
