@@ -17,7 +17,8 @@ namespace
 void PrintUsage()
 {
     std::cout << "Usage: sell_anything [--backend NAME] [--server HOST:PORT] [--autoplay] [--buy] [--market]\n"
-                 "                     [--list-backends]\n"
+                 "                     [--cafe] [--list-backends]\n"
+                 "--cafe opens the top-down cat cafe prototype (a Tiled map; needs no ML server yet)\n"
                  "--market shows the painted market and its characters instead of the studio look\n"
                  "--buy starts at buying a cat from the model seller (with --autoplay: one test purchase)\n"
                  "--compare A,B sells cats to two buyer models at once (runs/sft_A, runs/sft_B), side by side;\n"
@@ -37,6 +38,7 @@ struct Options
     bool autoplay = false;
     bool buy = false;
     bool market = false;
+    bool cafe = false;
     std::string compare;
 };
 
@@ -78,6 +80,8 @@ std::optional<int> ParseArgs(int argc, char** argv, Options& options)
             options.buy = true;
         else if (arg == "--market")
             options.market = true;
+        else if (arg == "--cafe")
+            options.cafe = true;
         else if (arg == "--compare" && hasValue)
             options.compare = argv[++i];
         else if (arg == "--list-backends" || arg == "--help")
@@ -118,7 +122,9 @@ int main(int argc, char** argv)
     config.window.width = static_cast<int>(kWidth);
     config.window.height = static_cast<int>(kHeight);
     sa::Engine engine(std::move(backend), config);
-    if (!options.compare.empty())
+    if (options.cafe)
+        engine.SetScene(MakeCafeScene(ctx));
+    else if (!options.compare.empty())
         engine.SetScene(MakeCompareScene(ctx, options.compare));
     else
         engine.SetScene(options.buy ? MakeBuyScene(ctx) : MakeCanvasScene(ctx));

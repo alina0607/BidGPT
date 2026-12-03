@@ -70,6 +70,7 @@ target_compile_options(sell_anything PRIVATE ${SA_WARNINGS})
 
 enable_testing()
 add_test(NAME smoke_null_backend COMMAND sell_anything --backend null)
+add_test(NAME smoke_cafe COMMAND sell_anything --backend null --cafe)
 
 add_executable(text_test engine/tests/text_test.cpp)
 target_link_libraries(text_test PRIVATE sa::engine)
@@ -104,3 +105,9 @@ target_link_libraries(girl_test PRIVATE sa::engine nlohmann_json::nlohmann_json)
 target_compile_definitions(girl_test PRIVATE SA_SOURCE_ASSETS="${CMAKE_SOURCE_DIR}/game/assets")
 target_compile_options(girl_test PRIVATE ${SA_WARNINGS})
 add_test(NAME girl COMMAND girl_test)
+
+add_executable(tilemap_test game/tests/tilemap_test.cpp game/src/TileMap.cpp)
+target_include_directories(tilemap_test PRIVATE game/src)
+target_link_libraries(tilemap_test PRIVATE sa::engine nlohmann_json::nlohmann_json)
+target_compile_options(tilemap_test PRIVATE ${SA_WARNINGS})
+add_test(NAME tilemap COMMAND tilemap_test "${CMAKE_SOURCE_DIR}/game/assets")

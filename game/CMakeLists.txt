@@ -21,6 +21,8 @@ add_executable(sell_anything
   src/Sheets.cpp
   src/Npc.cpp
   src/Crowd.cpp
+  src/TileMap.cpp
+  src/CafeScene.cpp
 )
 # The art is read from the source tree unless SA_ASSETS points elsewhere (see Characters.cpp).
 target_compile_definitions(sell_anything PRIVATE SA_SOURCE_ASSETS="${CMAKE_CURRENT_SOURCE_DIR}/assets"

@@ -249,7 +249,13 @@ cmake --build build
 ./build/game/sell_anything --market       # the painted market and its characters instead of the studio look
 ./build/game/sell_anything --buy          # buy a cat: the buyer GPT B6 is the seller and the other buyers
 ./build/game/sell_anything --compare b4f9,b5   # the same cat sale to two buyer models, side by side
+./build/game/sell_anything --cafe         # the top-down cat cafe prototype (no ML server needed yet)
 ```
+
+The cat cafe is a room made of tiles: [`game/assets/cafe/cafe.tmj`](game/assets/cafe/cafe.tmj) is a
+[Tiled](https://www.mapeditor.org) map (open it there to edit; `game/tools/make_cafe_map.py` wrote the first
+version). Its art is LimeZu's Modern Interiors, which is licensed and is not in this repository: put it in
+`game/assets/limezu/` (ignored by git). Without it the room is drawn as grey blocks and still plays.
 
 "Buy a cat" (on the drawing screen, or `--buy`) turns the sale around: the player is the last buyer in the row,
 opens with an offer, asks the seller one question and reacts to every answer; at the end the seller decides on each
