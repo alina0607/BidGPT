@@ -1,6 +1,6 @@
 // The cat cafe, seen from above: a room made of tiles (game/assets/cafe/cafe.tmj, a Tiled map) that the chef
-// walks around in. A prototype: walls and furniture block, and characters are drawn in front of or behind the
-// furniture by where their feet are.
+// walks around in. A prototype: walls and furniture block, characters are drawn in front of or behind the
+// furniture by where their feet are, and the front door opens when someone walks up to it.
 //
 // The art is LimeZu's Modern Interiors (48 px), which is licensed and not in this repo: copy it from the private
 // bidgpt-art repo into game/assets/limezu/, then run game/tools/make_pink_art.py for the cafe's pink copies.
@@ -68,6 +68,65 @@ struct Walker
     }
 };
 
+// The front door: LimeZu's animated door, made into a strip of 5 frames of 48 × 144 by make_pink_art.py (closed,
+// three swinging, open). The closed door fills rows 57-140 of a frame; the frames between swing out past its top.
+constexpr int kDoorFrames = 5;
+constexpr sa::Vec2 kDoorFrame{48.0f, 144.0f};
+constexpr float kDoorBottom = 141.0f;     // the door's bottom edge, in frame pixels
+constexpr float kDoorHeight = 84.0f;      // the closed door, and the doorway behind it
+constexpr float kDoorStep = 0.1f;         // seconds per frame, as in the GIF
+// Feet this close open it: within 40 px to either side of its middle and 64 px in front of the wall.
+constexpr sa::Vec2 kDoorReach{40.0f, 64.0f};
+
+struct Door
+{
+    bool present = false;   // the map has a "door" point
+    sa::Vec2 pos;           // the middle of the door's bottom edge, map pixels
+    sa::SpriteSheet sheet;
+    int frame = 0;          // 0 closed … kDoorFrames - 1 open
+    float timer = 0.0f;
+
+    bool Near(sa::Vec2 feet) const
+    {
+        return std::fabs(feet.x - pos.x) < kDoorReach.x && feet.y >= pos.y && feet.y - pos.y < kDoorReach.y;
+    }
+
+    // One frame every kDoorStep towards open (someone near) or closed, so walking away halfway reverses it.
+    void Update(bool open, float dt)
+    {
+        const int target = open ? kDoorFrames - 1 : 0;
+        if (frame == target)
+        {
+            timer = 0.0f;
+            return;
+        }
+        for (timer += dt; timer >= kDoorStep && frame != target; timer -= kDoorStep)
+            frame += target > frame ? 1 : -1;
+    }
+
+    void Draw(sa::Backend& b, sa::Vec2 origin) const
+    {
+        const sa::Vec2 bottom{origin.x + pos.x, origin.y + pos.y};
+        // The doorway, seen where the door has swung away.
+        b.DrawRect({bottom.x - kDoorFrame.x / 2, bottom.y - kDoorHeight}, {kDoorFrame.x, kDoorHeight},
+                   {0.24f, 0.17f, 0.21f, 1.0f});
+        if (sheet.texture)
+        {
+            // LimeZu drew the door for a wall three cells high; this one is two, so the swinging frames would poke
+            // out over its top. Everything above the map's top edge is cut off.
+            const float cut = std::clamp(kDoorBottom - pos.y, 0.0f, kDoorFrame.y);
+            const float u = static_cast<float>(frame) / kDoorFrames;
+            b.DrawSprite(sheet.texture, {{u, cut / kDoorFrame.y}, {1.0f / kDoorFrames, 1.0f - cut / kDoorFrame.y}},
+                         {bottom.x - kDoorFrame.x / 2, bottom.y - kDoorBottom + cut}, {kDoorFrame.x, kDoorFrame.y - cut});
+        }
+        else   // no art: a door that gets narrower as it opens
+        {
+            const float w = kDoorFrame.x * (1.0f - static_cast<float>(frame) / (kDoorFrames - 1)) + 4.0f;
+            b.DrawRect({bottom.x - kDoorFrame.x / 2, bottom.y - kDoorHeight}, {w, kDoorHeight}, {0.7f, 0.5f, 0.55f, 1.0f});
+        }
+    }
+};
+
 sa::SpriteSheet LoadCharacter(sa::Backend& b, const std::string& path)
 {
     sa::SpriteSheet sheet;
@@ -105,6 +164,13 @@ public:
         customer_.feet = map_.SpawnPoint("customer", {tile * 3.5f, tile * 8.0f});
         customer_.facing = kUp;
         customer_.stand = {0.85f, 0.45f, 0.55f, 1.0f};
+
+        door_.present = map_.SpawnPoint("door", {-1.0f, -1.0f}).x >= 0.0f;
+        door_.pos = map_.SpawnPoint("door", {});
+        door_.sheet.texture = b.LoadTexture(assets + "/limezu/pink/door.png", sa::TextureFilter::Pixel);
+        door_.sheet.cols = kDoorFrames;
+        door_.sheet.rows = 1;
+        door_.sheet.frames = kDoorFrames;
     }
 
     void Update(sa::Engine& engine, double dt) override
@@ -139,6 +205,9 @@ public:
         }
         else
             player_.time = 0.0f;
+
+        if (door_.present)
+            door_.Update(door_.Near(player_.feet) || door_.Near(customer_.feet), static_cast<float>(dt));
     }
 
     void Render(sa::Engine& engine) override
@@ -167,6 +236,9 @@ private:
                                     origin_.y + static_cast<float>(row * map_.TileHeight())},
                                    {static_cast<float>(map_.TileWidth()), static_cast<float>(map_.TileHeight())},
                                    {0.55f, 0.52f, 0.5f, 1.0f});
+        // The door is part of the back wall, so it is drawn before anything that stands in front of the wall.
+        if (door_.present)
+            door_.Draw(b, origin_);
 
         // Furniture row by row from the back; before each row, the characters whose feet are above its bottom
         // edge. So a character stands in front of everything in the rows behind it and behind the rows in front.
@@ -191,6 +263,7 @@ private:
     sa::Vec2 origin_;
     Walker player_;
     Walker customer_;
+    Door door_;
     std::string problem_;
 };
 

@@ -28,7 +28,8 @@ SETS = [
       32, 33, 34]),         # table with a pink check cloth (its hem, 48-50, is walkable like the counter's edge)
     ("decor", "../limezu/tilesets_768/Interiors_2_768x768_TILESETS_B_C_D_E.png", (768, 768),
      [114,         # small plant
-      115, 116]),  # palm pot (its leaves, 99 and 100, hang over the wall)
+      115, 116]),  # palm pot (its leaves, 99 and 100, hang over the cell behind it)
+    ("cream", "../limezu/pink/cream.png", (480, 672), []),   # the room sheet in cream, for the walkway
 ]
 
 first_gid = {}
@@ -58,11 +59,15 @@ def block(layer, col, row, tile_set, rows_of_numbers):
                 put(layer, col + c, row + r, tile_set, number)
 
 
-# Floor: the 3 × 2 wood pattern (pink wood), under the whole room (the walls cover the top two rows).
+# Floor: the 3 × 2 wood pattern (pink wood), under the whole room (the walls cover the top two rows). The first row
+# in front of the back wall is a walkway from the door, in cream tiles, and nothing stands on it.
+WALKWAY = 2
 floor = grid()
 for row in range(ROWS):
     for col in range(COLS):
         put(floor, col, row, "room", 40 + col % 3 + 10 * (row % 2))
+for col in range(1, COLS - 1):
+    put(floor, col, WALKWAY, "cream", 91)
 
 # Walls (solid layer): the back wall is two cells high (pink, with a white top and a skirting board), the side walls
 # one cell wide. The front of the room is cut away, so you see in; the map's edge stops you there.
@@ -82,16 +87,24 @@ for row in range(ROWS):
 # with the 48 px grid; the cloth table, for one, starts 27 px into its first cell and is three cells wide.
 chairs = grid()
 furniture = grid()
-block(furniture, 2, 1, "kitchen", [[6, 7], [22, 23], [38, 39]])        # two fridges against the back wall
-block(furniture, 5, 1, "kitchen", [[120], [136]])                      # hood and cooktop
-block(furniture, 2, 5, "kitchen", [[169, 170, 171], [185, 186, 187]])  # the counter where customers order
-for col, row in [(8, 4), (13, 4), (8, 8), (13, 8)]:                    # four tables with a chair each side
+# Everything stands south of the walkway. A tall piece's top (a fridge's, the palm's leaves) is drawn in the cell
+# behind it, so it shows over the walkway's edge, but its solid cells are all further down.
+block(furniture, 2, 2, "kitchen", [[6, 7], [22, 23], [38, 39]])        # two fridges
+put(furniture, 5, 3, "kitchen", 136)                                   # cooktop
+block(furniture, 2, 6, "kitchen", [[169, 170, 171], [185, 186, 187]])  # the counter where customers order
+for col, row in [(8, 5), (13, 5), (8, 9), (13, 9)]:                    # four tables with a chair each side
     block(furniture, col, row, "kitchen", [[32, 33, 34], [48, 49, 50]])
     block(chairs, col, row, "tables", [[20], [36]])                    # faces right, at the cloth's left edge
     block(chairs, col + 2, row, "tables", [[52], [68]])                # faces left, at its right edge
-block(furniture, 17, 1, "decor", [[99, 100], [115, 116]])              # palm in the corner
-put(furniture, 1, 10, "decor", 114)
-put(furniture, 18, 10, "decor", 114)
+block(furniture, 17, 2, "decor", [[99, 100], [115, 116]])              # palm in the corner
+put(furniture, 1, 11, "decor", 114)
+put(furniture, 18, 11, "decor", 114)
+
+# The front door is in the back wall, between the two columns of tables. It is not a tile: the game draws it (an
+# animation, game/assets/limezu/pink/door.png) with the bottom middle of the door at this point.
+DOOR = {"name": "door", "point": True, "x": 12 * TILE, "y": WALKWAY * TILE, "type": "", "rotation": 0, "visible": True}
+SOLID = {cell(name, n) for name, _, _, solid in SETS for n in solid}
+assert not SOLID & set(furniture[WALKWAY] + chairs[WALKWAY]), "something solid is standing on the walkway"
 
 
 def layer(name, cells, solid=False, sorted_=False):
@@ -120,12 +133,12 @@ def tile_set(name, image, size, solid):
 
 tmj = {
     "type": "map", "version": "1.10", "orientation": "orthogonal", "renderorder": "right-down", "infinite": False,
-    "width": COLS, "height": ROWS, "tilewidth": TILE, "tileheight": TILE, "nextlayerid": 6, "nextobjectid": 3,
+    "width": COLS, "height": ROWS, "tilewidth": TILE, "tileheight": TILE, "nextlayerid": 6, "nextobjectid": 4,
     "tilesets": [tile_set(*s) for s in SETS],
     "layers": [layer("floor", floor), layer("walls", walls, solid=True), layer("chairs", chairs, sorted_=True),
                layer("furniture", furniture, sorted_=True),
                {"type": "objectgroup", "name": "spawns", "x": 0, "y": 0, "opacity": 1, "visible": True,
-                "draworder": "topdown", "objects": [dict(spawn("player", 3, 4), id=1), dict(spawn("customer", 3, 7), id=2)]}],
+                "draworder": "topdown", "objects": [dict(spawn("player", 3, 5), id=1), dict(spawn("customer", 3, 8), id=2), dict(DOOR, id=3)]}],
 }
 for i, entry in enumerate(tmj["layers"], 1):
     entry["id"] = i

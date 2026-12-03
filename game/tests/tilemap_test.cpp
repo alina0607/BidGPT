@@ -111,7 +111,12 @@ int main(int argc, char** argv)
         Check(loaded, "the cafe map loads");
         if (!loaded)
             std::printf("  %s\n", cafe.Error().c_str());
-        Check(loaded && !cafe.IsSolid(cafe.Cols() / 2, cafe.Rows() - 2), "the cafe has floor to stand on");
+        bool walkway = loaded;   // the row in front of the back wall (rows 0-1) is clear from wall to wall
+        for (int col = 1; col < cafe.Cols() - 1; ++col)
+            walkway = walkway && !cafe.IsSolid(col, 2);
+        Check(walkway, "the cafe's walkway along the back wall is clear");
+        Check(cafe.SpawnPoint("door", {-1.0f, -1.0f}).y == 2.0f * static_cast<float>(cafe.TileHeight()),
+              "the cafe's door stands at the foot of the back wall");
     }
 
     std::printf(failures ? "%d failure(s)\n" : "all passed\n", failures);
