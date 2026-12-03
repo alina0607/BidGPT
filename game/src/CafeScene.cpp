@@ -3,7 +3,8 @@
 // furniture by where their feet are.
 //
 // The art is LimeZu's Modern Interiors (48 px), which is licensed and not in this repo: copy it from the private
-// bidgpt-art repo into game/assets/limezu/. Without it the room is drawn as grey blocks and still plays.
+// bidgpt-art repo into game/assets/limezu/, then run game/tools/make_pink_art.py for the cafe's pink copies.
+// Without it the room is drawn as grey blocks and still plays.
 
 #include "Characters.h"
 #include "Scenes.h"
@@ -93,7 +94,7 @@ public:
             return;
         }
         if (!map_.LoadTextures(b))
-            problem_ = "No LimeZu art: copy it from the bidgpt-art repo into game/assets/limezu/";
+            problem_ = "No LimeZu art: copy it into game/assets/limezu/, then run game/tools/make_pink_art.py";
         origin_ = {std::round((kWidth - map_.PixelSize().x) / 2), std::round((kHeight - map_.PixelSize().y) / 2)};
 
         const float tile = static_cast<float>(map_.TileWidth());

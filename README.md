@@ -255,7 +255,8 @@ cmake --build build
 The cat cafe is a room made of tiles: [`game/assets/cafe/cafe.tmj`](game/assets/cafe/cafe.tmj) is a
 [Tiled](https://www.mapeditor.org) map (open it there to edit; `game/tools/make_cafe_map.py` wrote the first
 version). Its art is LimeZu's Modern Interiors, which is licensed and is not in this repository: put it in
-`game/assets/limezu/` (ignored by git). Without it the room is drawn as grey blocks and still plays.
+`game/assets/limezu/` (ignored by git) and run `ml/.venv/bin/python game/tools/make_pink_art.py`, which makes the
+cafe's pink copies there. Without it the room is drawn as grey blocks and still plays.
 
 "Buy a cat" (on the drawing screen, or `--buy`) turns the sale around: the player is the last buyer in the row,
 opens with an offer, asks the seller one question and reacts to every answer; at the end the seller decides on each

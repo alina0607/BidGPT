@@ -16,16 +16,16 @@ from pathlib import Path
 OUT = Path(__file__).resolve().parents[1] / "assets" / "cafe" / "cafe.tmj"
 COLS, ROWS, TILE = 20, 12, 48
 
-# name, image (relative to the map), size in pixels, solid cells
+# name, image (relative to the map), size in pixels, solid cells. The pink sheets are made by make_pink_art.py.
 SETS = [
-    ("room", "../limezu/48x48/Tileset_48x48_13.png", (480, 672), []),
-    ("tables", "../limezu/tilesets_768/Interiors_16_768x768_TILESETS_B_C_D_E.png", (768, 768),
-     [149, 150, 165, 166,   # beige table, 2 × 2
-      38, 69]),             # chair seats (their backrests, 22 and 53, can be walked behind)
-    ("kitchen", "../limezu/tilesets_768/Interiors_17_768x768_TILESETS_B_C_D_E.png", (768, 768),
-     [22, 23, 38, 39,                  # fridges, below their tops (6, 7)
-      136,                             # cooktop
-      169, 170, 171]),                 # glass display counter (its bottom edge, 185-187, is a thin strip: walkable)
+    ("room", "../limezu/pink/room.png", (480, 672), []),
+    ("tables", "../limezu/pink/tables.png", (768, 768),
+     [36, 68]),             # chair seats (their backrests, 20 and 52, can be walked behind)
+    ("kitchen", "../limezu/pink/kitchen.png", (768, 768),
+     [22, 23, 38, 39,       # fridges, below their tops (6, 7)
+      136,                  # cooktop
+      169, 170, 171,        # glass display counter (its bottom edge, 185-187, is a thin strip: walkable)
+      32, 33, 34]),         # table with a pink check cloth (its hem, 48-50, is walkable like the counter's edge)
     ("decor", "../limezu/tilesets_768/Interiors_2_768x768_TILESETS_B_C_D_E.png", (768, 768),
      [114,         # small plant
       115, 116]),  # palm pot (its leaves, 99 and 100, hang over the wall)
@@ -51,38 +51,44 @@ def put(layer, col, row, tile_set, number):
 
 
 def block(layer, col, row, tile_set, rows_of_numbers):
-    """Places a multi-cell piece: rows_of_numbers[r][c] goes to (col + c, row + r)."""
+    """Places a multi-cell piece: rows_of_numbers[r][c] goes to (col + c, row + r); 0 leaves a cell empty."""
     for r, numbers in enumerate(rows_of_numbers):
         for c, number in enumerate(numbers):
-            put(layer, col + c, row + r, tile_set, number)
+            if number:
+                put(layer, col + c, row + r, tile_set, number)
 
 
-# Floor: the 3 × 2 wood pattern, under the whole room (the walls cover the top two rows).
+# Floor: the 3 × 2 wood pattern (pink wood), under the whole room (the walls cover the top two rows).
 floor = grid()
 for row in range(ROWS):
     for col in range(COLS):
         put(floor, col, row, "room", 40 + col % 3 + 10 * (row % 2))
 
-# Walls (solid layer): the back wall is two cells high, the side walls one cell wide. The front of the room is cut
-# away, so you see in; the map's edge stops you there.
+# Walls (solid layer): the back wall is two cells high (pink, with a white top and a skirting board), the side walls
+# one cell wide. The front of the room is cut away, so you see in; the map's edge stops you there.
 walls = grid()
 for col in range(1, COLS - 1):
-    end = 64 if col == 1 else 66 if col == COLS - 2 else 65
+    end = 24 if col == 1 else 26 if col == COLS - 2 else 25
     put(walls, col, 0, "room", end)
     put(walls, col, 1, "room", end + 10)
 for row in range(ROWS):
     put(walls, 0, row, "room", 113)
     put(walls, COLS - 1, row, "room", 123)
 
-# Furniture (sorted layer: drawn row by row between the characters).
+# Chairs and furniture are both sorted layers (drawn row by row between the characters). The chairs come first, so a
+# table drawn after them covers the front of a seat that is tucked under its cloth.
+#
+# Pieces are placed whole: every cell a piece's pixels reach is included. LimeZu's 768 sheets don't always line up
+# with the 48 px grid; the cloth table, for one, starts 27 px into its first cell and is three cells wide.
+chairs = grid()
 furniture = grid()
 block(furniture, 2, 1, "kitchen", [[6, 7], [22, 23], [38, 39]])        # two fridges against the back wall
 block(furniture, 5, 1, "kitchen", [[120], [136]])                      # hood and cooktop
 block(furniture, 2, 5, "kitchen", [[169, 170, 171], [185, 186, 187]])  # the counter where customers order
-for col, row in [(9, 4), (14, 4), (9, 8), (14, 8)]:                    # four tables with a chair each side
-    block(furniture, col, row, "tables", [[149, 150], [165, 166]])
-    block(furniture, col - 1, row, "tables", [[22], [38]])
-    block(furniture, col + 2, row, "tables", [[53], [69]])
+for col, row in [(8, 4), (13, 4), (8, 8), (13, 8)]:                    # four tables with a chair each side
+    block(furniture, col, row, "kitchen", [[32, 33, 34], [48, 49, 50]])
+    block(chairs, col, row, "tables", [[20], [36]])                    # faces right, at the cloth's left edge
+    block(chairs, col + 2, row, "tables", [[52], [68]])                # faces left, at its right edge
 block(furniture, 17, 1, "decor", [[99, 100], [115, 116]])              # palm in the corner
 put(furniture, 1, 10, "decor", 114)
 put(furniture, 18, 10, "decor", 114)
@@ -114,9 +120,10 @@ def tile_set(name, image, size, solid):
 
 tmj = {
     "type": "map", "version": "1.10", "orientation": "orthogonal", "renderorder": "right-down", "infinite": False,
-    "width": COLS, "height": ROWS, "tilewidth": TILE, "tileheight": TILE, "nextlayerid": 5, "nextobjectid": 3,
+    "width": COLS, "height": ROWS, "tilewidth": TILE, "tileheight": TILE, "nextlayerid": 6, "nextobjectid": 3,
     "tilesets": [tile_set(*s) for s in SETS],
-    "layers": [layer("floor", floor), layer("walls", walls, solid=True), layer("furniture", furniture, sorted_=True),
+    "layers": [layer("floor", floor), layer("walls", walls, solid=True), layer("chairs", chairs, sorted_=True),
+               layer("furniture", furniture, sorted_=True),
                {"type": "objectgroup", "name": "spawns", "x": 0, "y": 0, "opacity": 1, "visible": True,
                 "draworder": "topdown", "objects": [dict(spawn("player", 3, 4), id=1), dict(spawn("customer", 3, 7), id=2)]}],
 }
