@@ -64,6 +64,14 @@ private:
     static constexpr int kKeyCount = static_cast<int>(Key::K) + 1;
 
     void PushQuad(const std::array<Vec2, 4>& corners, Color color, unsigned texture, UVRect uv);
+    // Where the game's fixed-size canvas sits in the window (window points): scaled to fit, centered, so a window
+    // the OS made smaller than asked shows the whole canvas instead of its top-left corner.
+    struct Fit
+    {
+        float scale = 1.0f;
+        Vec2 offset;
+    };
+    Fit CanvasFit() const;
     static unsigned MakeGLTexture(const unsigned char* rgba, int width, int height,
                                   TextureFilter filter = TextureFilter::Pixel);
 
@@ -72,6 +80,7 @@ private:
     unsigned vao_ = 0;
     unsigned vbo_ = 0;
     int screenSizeLocation_ = -1;
+    Vec2 canvas_;   // the size the game draws in (WindowDesc), whatever size the window ends up
     std::vector<Vertex> vertices_;
     std::vector<Batch> batches_;
     std::vector<Texture> textures_;   // TextureId n is textures_[n - 1]

@@ -196,6 +196,7 @@ bool OpenGLBackend::Init(const WindowDesc& desc)
         glfwWindowHint(GLFW_COCOA_RETINA_FRAMEBUFFER, GLFW_FALSE);
 #endif
 
+    canvas_ = {static_cast<float>(desc.width), static_cast<float>(desc.height)};
     window_ = glfwCreateWindow(desc.width, desc.height, desc.title.c_str(), nullptr, nullptr);
     if (!window_)
     {
@@ -292,12 +293,20 @@ void OpenGLBackend::EndFrame()
 {
     if (!vertices_.empty())
     {
-        int width = 0, height = 0;
-        glfwGetWindowSize(window_, &width, &height);
+        // Draw into the part of the framebuffer the canvas fits in (framebuffer pixels can be 2 per window point).
+        int windowW = 0, fbWidth = 0, fbHeight = 0, unused = 0;
+        glfwGetWindowSize(window_, &windowW, &unused);
+        glfwGetFramebufferSize(window_, &fbWidth, &fbHeight);
+        const Fit fit = CanvasFit();
+        const float px = windowW > 0 ? static_cast<float>(fbWidth) / static_cast<float>(windowW) : 1.0f;
+        const float w = canvas_.x * fit.scale * px, h = canvas_.y * fit.scale * px;
+        glViewport(static_cast<GLint>(fit.offset.x * px),
+                   static_cast<GLint>(static_cast<float>(fbHeight) - fit.offset.y * px - h),   // GL counts y from the bottom
+                   static_cast<GLsizei>(w), static_cast<GLsizei>(h));
 
         glUseProgram(program_);
         glUniform1i(glGetUniformLocation(program_, "uTexture"), 0);
-        glUniform2f(screenSizeLocation_, static_cast<float>(width), static_cast<float>(height));
+        glUniform2f(screenSizeLocation_, canvas_.x, canvas_.y);
         glBindVertexArray(vao_);
         glBindBuffer(GL_ARRAY_BUFFER, vbo_);
         glBufferData(GL_ARRAY_BUFFER, static_cast<GLsizeiptr>(vertices_.size() * sizeof(Vertex)),
@@ -357,7 +366,19 @@ Vec2 OpenGLBackend::MousePosition() const
         return scripted;
     double x = 0.0, y = 0.0;
     glfwGetCursorPos(window_, &x, &y);
-    return {static_cast<float>(x), static_cast<float>(y)};
+    const Fit fit = CanvasFit();
+    return {(static_cast<float>(x) - fit.offset.x) / fit.scale, (static_cast<float>(y) - fit.offset.y) / fit.scale};
+}
+
+OpenGLBackend::Fit OpenGLBackend::CanvasFit() const
+{
+    int width = 0, height = 0;
+    glfwGetWindowSize(window_, &width, &height);
+    if (width <= 0 || height <= 0 || canvas_.x <= 0.0f || canvas_.y <= 0.0f)
+        return {};
+    const float w = static_cast<float>(width), h = static_cast<float>(height);
+    const float scale = std::min(w / canvas_.x, h / canvas_.y);
+    return {scale, {(w - canvas_.x * scale) * 0.5f, (h - canvas_.y * scale) * 0.5f}};
 }
 
 bool OpenGLBackend::MouseDown(MouseButton button) const
