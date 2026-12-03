@@ -4,6 +4,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <deque>
 #include <fstream>
 #include <sstream>
 
@@ -40,7 +41,11 @@ sa::UVRect TileSet::Cell(int id) const
     const int row = id / columns;
     const float w = imageSize.x > 0.0f ? static_cast<float>(tileWidth) / imageSize.x : 1.0f;
     const float h = imageSize.y > 0.0f ? static_cast<float>(tileHeight) / imageSize.y : 1.0f;
-    return {{static_cast<float>(col) * w, static_cast<float>(row) * h}, {w, h}};
+    // Half a pixel in from each edge: when the window scales the picture by a fraction, the edge of a cell would
+    // otherwise sample its neighbour on the sheet (a dark outline showing as a thin line across the floor).
+    const float insetX = imageSize.x > 0.0f ? 0.5f / imageSize.x : 0.0f;
+    const float insetY = imageSize.y > 0.0f ? 0.5f / imageSize.y : 0.0f;
+    return {{static_cast<float>(col) * w + insetX, static_cast<float>(row) * h + insetY}, {w - 2 * insetX, h - 2 * insetY}};
 }
 
 bool TileMap::Load(const std::string& path)
@@ -120,7 +125,8 @@ bool TileMap::Parse(std::string_view text, const std::string& dir)
         if (l.value("type", "") == "objectgroup")
         {
             for (const json& o : l.value("objects", json::array()))
-                spawns_.push_back({o.value("name", ""), {o.value("x", 0.0f), o.value("y", 0.0f)}});
+                spawns_.push_back({o.value("name", ""), {o.value("x", 0.0f), o.value("y", 0.0f)},
+                                   {o.value("width", 0.0f), o.value("height", 0.0f)}});
             continue;
         }
         if (l.value("type", "") != "tilelayer")
@@ -262,6 +268,52 @@ sa::Vec2 TileMap::Move(const Box& box, sa::Vec2 delta) const
     if (delta.y != 0.0f)
         moved.pos.y = MoveAxis(moved, delta.y, false);
     return moved.pos;
+}
+
+Cell TileMap::CellAt(sa::Vec2 pixel) const
+{
+    return {FloorDiv(pixel.x, tileWidth_), FloorDiv(pixel.y, tileHeight_)};
+}
+
+bool TileMap::FindPath(Cell from, Cell to, std::vector<Cell>& path) const
+{
+    path.clear();
+    if (IsSolid(to.col, to.row) || from.col < 0 || from.row < 0 || from.col >= cols_ || from.row >= rows_)
+        return false;
+    if (from == to)
+        return true;
+    // Breadth first from `to`, so following the links from `from` walks forwards. `from` itself may be solid (a
+    // character standing half on a counter's edge still gets home).
+    const auto index = [&](Cell c) { return static_cast<size_t>(c.row) * static_cast<size_t>(cols_) + static_cast<size_t>(c.col); };
+    std::vector<int> next(static_cast<size_t>(cols_) * static_cast<size_t>(rows_), -1);   // the step towards `to`
+    std::deque<Cell> open{to};
+    next[index(to)] = static_cast<int>(index(to));
+    constexpr Cell kSteps[] = {{0, -1}, {1, 0}, {0, 1}, {-1, 0}};
+    while (!open.empty() && next[index(from)] < 0)
+    {
+        const Cell c = open.front();
+        open.pop_front();
+        for (const Cell step : kSteps)
+        {
+            const Cell n{c.col + step.col, c.row + step.row};
+            if (n.col < 0 || n.row < 0 || n.col >= cols_ || n.row >= rows_ || next[index(n)] >= 0)
+                continue;
+            if (n == from || !IsSolid(n.col, n.row))
+            {
+                next[index(n)] = static_cast<int>(index(c));
+                open.push_back(n);
+            }
+        }
+    }
+    if (next[index(from)] < 0)
+        return false;
+    for (Cell c = from; !(c == to);)
+    {
+        const int i = next[index(c)];
+        c = {i % cols_, i / cols_};
+        path.push_back(c);
+    }
+    return true;
 }
 
 void TileMap::DrawRows(sa::Backend& backend, const TileLayer& layer, sa::Vec2 origin, int firstRow, int lastRow) const

@@ -4,8 +4,10 @@
 #include "TileMap.h"
 
 #include <cmath>
+#include <cstdlib>
 #include <cstdio>
 #include <string>
+#include <vector>
 
 namespace
 {
@@ -73,9 +75,10 @@ int main(int argc, char** argv)
     Check(map.Find(27, &id) == nullptr, "a number past the last set's tiles is unknown");
     Check(map.Layers()[1].gids[14] == 13, "the flip flag is stripped from the tile number");
 
-    const sa::UVRect cell = map.TileSets()[1].Cell(5);   // column 1, row 1 of a 4 × 4 sheet
-    Check(std::fabs(cell.offset.x - 0.25f) < 1e-6f && std::fabs(cell.offset.y - 0.25f) < 1e-6f &&
-              std::fabs(cell.size.x - 0.25f) < 1e-6f, "a tile's texture coordinates");
+    // Column 1, row 1 of a 4 × 4 sheet of 64 × 64 px: from 0.25 to 0.5, half a pixel (1/128) in from each edge.
+    const sa::UVRect cell = map.TileSets()[1].Cell(5);
+    Check(std::fabs(cell.offset.x - (0.25f + 1 / 128.0f)) < 1e-6f && std::fabs(cell.offset.y - (0.25f + 1 / 128.0f)) < 1e-6f &&
+              std::fabs(cell.size.x - (0.25f - 1 / 64.0f)) < 1e-6f, "a tile's texture coordinates, half a pixel in");
 
     Check(map.IsSolid(0, 0) && map.IsSolid(5, 3) && !map.IsSolid(1, 1), "wall cells are solid, floor isn't");
     Check(map.IsSolid(3, 1), "a tile marked solid in its tile set blocks");
@@ -94,6 +97,26 @@ int main(int argc, char** argv)
     Check(Near(map.Move({{40, 17}, feet}, {-3, 0}), 37, 17), "a box flush against a wall can move away");
     Check(Near(map.Move({{17, 17}, feet}, {0, -40}), 17, 16), "up into the top wall");
 
+    std::vector<tiles::Cell> path;
+    bool steps = map.FindPath({1, 1}, {4, 1}, path) && path.size() == 5 && path.back() == tiles::Cell{4, 1};
+    tiles::Cell at{1, 1};
+    for (const tiles::Cell c : path)   // one cell up, down, left or right at a time, never into a solid one
+    {
+        steps = steps && std::abs(c.col - at.col) + std::abs(c.row - at.row) == 1 && !map.IsSolid(c.col, c.row);
+        at = c;
+    }
+    Check(steps, "a path around the solid table at (3, 1): 5 steps, each to a free neighbour");
+    Check(!map.FindPath({1, 1}, {3, 1}, path) && !map.FindPath({1, 1}, {0, 0}, path), "no path into a solid cell");
+    Check(map.FindPath({2, 2}, {2, 2}, path) && path.empty(), "already there: an empty path");
+    Check(!map.FindPath({-5, 1}, {1, 1}, path), "no path from outside the map");
+    Check(map.CellAt({17.0f, 31.9f}) == tiles::Cell{1, 1} && map.CellAt({-1.0f, 0.0f}) == tiles::Cell{-1, 0},
+          "the cell a pixel is in");
+
+    tiles::TileMap rects;
+    Check(rects.Parse(Replace(kMap, R"("point": true, "x": 40, "y": 44)", R"("x": 16, "y": 16, "width": 32, "height": 16)"),
+                      ".") && Near(rects.Spawns()[0].size, 32, 16),
+          "a rectangle object keeps its size");
+
     tiles::TileMap bad;
     Check(!bad.Parse(Replace(kMap, R"("name": "walls", "firstgid": 1,)", R"("source": "walls.tsj", "firstgid": 1,)"), "."),
           "a tile set in its own file is refused");
@@ -111,10 +134,35 @@ int main(int argc, char** argv)
         Check(loaded, "the cafe map loads");
         if (!loaded)
             std::printf("  %s\n", cafe.Error().c_str());
-        bool walkway = loaded;   // the row in front of the back wall (rows 0-1) is clear from wall to wall
-        for (int col = 1; col < cafe.Cols() - 1; ++col)
+        // The kitchen is the top-left corner (columns 1-8); from there the row in front of the back wall is a
+        // walkway, clear to the right-hand wall.
+        bool walkway = loaded;
+        for (int col = 9; col < cafe.Cols() - 1; ++col)
             walkway = walkway && !cafe.IsSolid(col, 2);
         Check(walkway, "the cafe's walkway along the back wall is clear");
+        // The waiter can get from the waiter's spot to the dining room side of every place on the pass, and to the
+        // cell in front of every table (the row below its cloth); the cook to the floor below every station.
+        bool reach = loaded;
+        const tiles::Cell waiter = cafe.CellAt(cafe.SpawnPoint("waiter", {}));
+        const tiles::Cell cook = cafe.CellAt(cafe.SpawnPoint("player", {}));
+        for (const tiles::Spawn& place : cafe.Spawns())
+        {
+            const tiles::Cell first = cafe.CellAt(place.pos);
+            const int cols = static_cast<int>(place.size.x) / cafe.TileWidth();
+            const int rows = static_cast<int>(place.size.y) / cafe.TileHeight();
+            for (int c = first.col; c < first.col + cols; ++c)
+            {
+                if (place.name == "pass")   // a place on the long table: its front is below, the waiter below that
+                    reach = reach && cafe.FindPath(waiter, {c, first.row + 2}, path) && cafe.FindPath(cook, {c, first.row - 1}, path);
+                else if (place.name == "board")
+                    reach = reach && cafe.FindPath(cook, {c, first.row - 1}, path);
+                else if (place.name == "stove" || place.name == "sink" || place.name == "fridge")
+                    reach = reach && cafe.FindPath(cook, {c, first.row + rows}, path);
+            }
+            if (place.name == "table")
+                reach = reach && cafe.FindPath(waiter, {first.col + 1, first.row + rows}, path);
+        }
+        Check(reach, "the cafe's waiter reaches the pass and every table, the cook every station");
         Check(cafe.SpawnPoint("door", {-1.0f, -1.0f}).y == 2.0f * static_cast<float>(cafe.TileHeight()),
               "the cafe's door stands at the foot of the back wall");
     }

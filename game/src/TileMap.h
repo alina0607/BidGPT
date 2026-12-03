@@ -42,11 +42,21 @@ struct TileLayer
     bool sorted = false;    // layer property "sorted": drawn row by row between the characters (furniture)
 };
 
-// A named point from an object layer (Tiled: Insert Point), e.g. where the player starts. Map pixels.
+// A named object from an object layer, in map pixels: a point (Tiled: Insert Point), e.g. where the player starts,
+// or a rectangle (Insert Rectangle), e.g. a kitchen station. A point's size is 0.
 struct Spawn
 {
     std::string name;
-    sa::Vec2 pos;
+    sa::Vec2 pos;       // a point, or a rectangle's top-left
+    sa::Vec2 size;
+};
+
+// A cell of the grid.
+struct Cell
+{
+    int col = 0;
+    int row = 0;
+    bool operator==(const Cell&) const = default;
 };
 
 // A rectangle in map pixels: x right, y down, from the map's top-left corner.
@@ -89,6 +99,12 @@ public:
     // Moves the box by `delta`, x first and then y, stopping it flush against the first solid cell on each axis.
     // Sliding along a wall keeps the other axis's movement. The box must not start inside a solid cell.
     sa::Vec2 Move(const Box& box, sa::Vec2 delta) const;
+
+    // The cell a map pixel is in (outside the map gives cells outside it).
+    Cell CellAt(sa::Vec2 pixel) const;
+    // A shortest walk from `from` to `to` through cells that aren't solid, moving up, down, left or right: the cells
+    // after `from`, ending with `to` (empty if they are the same cell). False if `to` is solid or can't be reached.
+    bool FindPath(Cell from, Cell to, std::vector<Cell>& path) const;
 
     // Draws rows [firstRow, lastRow) of a layer with the map's top-left corner at `origin` (window pixels).
     void DrawRows(sa::Backend& backend, const TileLayer& layer, sa::Vec2 origin, int firstRow, int lastRow) const;

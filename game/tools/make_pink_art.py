@@ -1,5 +1,5 @@
-"""Makes the pink cat cafe's art: recoloured copies of LimeZu sheets in game/assets/limezu/pink/, and the door's
-opening animation as a strip of frames (the engine draws PNGs, not GIFs).
+"""Makes the pink cat cafe's art in game/assets/limezu/pink/: recoloured copies of LimeZu sheets, the Kitchen sheet
+at 48 px, and the animated GIFs (door, fridge, sink, burner, pan) as strips of frames (the engine draws PNGs).
 
 LimeZu's Modern Interiors is licensed (editing is allowed, sharing the files is not), so both the originals and
 these copies stay out of this repo: game/assets/limezu/ is ignored by git. Run this after copying the originals in
@@ -68,26 +68,43 @@ def pinken(picture, *, wood_hue=DEEP, wood_sat=0.55, wood_light=0.06, red_sat=0.
     return Image.fromarray((out * 255 + 0.5).astype(np.uint8), "RGBA"), int(warm.sum()), int(red.sum())
 
 
-def door_strip(src, dst, **colours):
-    """The door GIF's frames side by side, at the cafe's 48 px scale, recoloured.
+def to_48(art, scale):
+    """LimeZu pixel art at another scale → 48 px, pixel for pixel. scale 16: tripled. scale 32: the 32 px sheets are
+    16 px art at 2x (every pixel a 2 × 2 block), so halved, then tripled. scale 48: as it is."""
+    if scale == 32:
+        a = np.asarray(art)
+        assert np.array_equal(a[::2, ::2], a[1::2, 1::2]), "not 2x pixel art"
+        art = art.resize((art.width // 2, art.height // 2), Image.NEAREST)
+    if scale in (16, 32):
+        art = art.resize((art.width * 3, art.height * 3), Image.NEAREST)
+    return art
 
-    The 32 px door is 16 px art drawn at 2x (every pixel is a 2 × 2 block), so it is halved and then tripled, which
-    is exactly LimeZu's 48 px scale. A frame becomes 48 × 144; the closed door fills rows 57-140 of it.
-    """
-    frames = []
-    for frame in ImageSequence.Iterator(Image.open(src)):
-        art = frame.convert("RGBA")
-        assert np.array_equal(np.asarray(art)[::2, ::2], np.asarray(art)[1::2, 1::2]), "not 2x pixel art"
-        small = art.resize((art.width // 2, art.height // 2), Image.NEAREST)
-        frames.append(small.resize((small.width * 3, small.height * 3), Image.NEAREST))
-    w, h = frames[0].size
-    strip = Image.new("RGBA", (w * len(frames), h))
-    for i, frame in enumerate(frames):
-        strip.paste(frame, (i * w, 0))
-    out, warm, red = pinken(strip, **colours)
+
+def sheet(src, dst, scale, **colours):
+    """A sheet at 48 px; recoloured when colours are given (pass pink=True for the defaults), else as drawn."""
+    pink = colours.pop("pink", False) or bool(colours)
+    art = to_48(Image.open(src).convert("RGBA"), scale)
+    if pink:
+        art, _, _ = pinken(art, **colours)
     OUT.mkdir(parents=True, exist_ok=True)
-    out.save(OUT / dst)
-    print(f"{dst}: {len(frames)} frames of {w} × {h}, {warm} warm pixels recoloured")
+    art.save(OUT / dst)
+    print(f"{dst}: {art.width} × {art.height}{' recoloured' if pink else ''}")
+
+
+def strip(src, dst, scale, **colours):
+    """An animated GIF's frames side by side at 48 px, in a PNG (the engine draws PNGs, not GIFs). The frame size and
+    count are what the game expects, so they are printed; colours as for sheet()."""
+    pink = colours.pop("pink", False) or bool(colours)
+    frames = [to_48(frame.convert("RGBA"), scale) for frame in ImageSequence.Iterator(Image.open(src))]
+    w, h = frames[0].size
+    art = Image.new("RGBA", (w * len(frames), h))
+    for i, frame in enumerate(frames):
+        art.paste(frame, (i * w, 0))
+    if pink:
+        art, _, _ = pinken(art, **colours)
+    OUT.mkdir(parents=True, exist_ok=True)
+    art.save(OUT / dst)
+    print(f"{dst}: {len(frames)} frames of {w} × {h}")
 
 
 # Walls, skirting and floors: the floor light, so the furniture stands out.
@@ -101,4 +118,15 @@ recolor(LIMEZU / "tilesets_768" / "Interiors_16_768x768_TILESETS_B_C_D_E.png", "
 # so a pink copy would look like the rest of the floor.
 recolor(LIMEZU / "48x48" / "Tileset_48x48_13.png", "cream.png", wood_hue=40 / 360, wood_sat=0.35, wood_light=0.18)
 # The front door, in the tables' pink wood.
-door_strip(LIMEZU / "32x32" / "animated_door_big_5_32x32.gif", "door.png", wood_sat=0.45, wood_light=0.12)
+strip(LIMEZU / "32x32" / "animated_door_big_5_32x32.gif", "door.png", 32, wood_sat=0.45, wood_light=0.12)
+
+# The kitchen (LimeZu's Kitchen theme): counters with pink wooden fronts, and the same sheet as drawn for the food and
+# the dishes (recoloured, carrots and omelettes would turn pink too).
+KITCHEN = LIMEZU / "32x32" / "12_Kitchen_32x32.png"
+sheet(KITCHEN, "kitchen12.png", 32, wood_sat=0.45, wood_light=0.12)
+sheet(KITCHEN, "food.png", 32)
+# The kitchen's animations, as drawn (they are grey steel).
+strip(LIMEZU / "48x48" / "animated_fridge_grey_48x48.gif", "fridge.png", 48)
+strip(LIMEZU / "48x48" / "animated_kitchen_oven_1cooker_48x48.gif", "burner.png", 48)
+strip(LIMEZU / "48x48" / "animated_kitchen_pan_with_omelette_48x48.gif", "pan.png", 48)
+strip(LIMEZU / "16x16" / "animated_kitchen_sink_1.gif", "sink.png", 16)
