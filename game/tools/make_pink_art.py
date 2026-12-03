@@ -91,11 +91,32 @@ def sheet(src, dst, scale, **colours):
     print(f"{dst}: {art.width} × {art.height}{' recoloured' if pink else ''}")
 
 
-def strip(src, dst, scale, **colours):
+def customer(dst, hair, trousers):
+    """A customer: Molly (the waiter) with other hair and trousers, for every frame of her sheet. Her hair is the
+    saturated, not too light warm colour (her skin is the light, paler one); her trousers and eyes are the blues.
+    hair = (hue, saturation scale, value scale); trousers = (hue, saturation scale)."""
+    image = np.asarray(Image.open(LIMEZU / "48x48" / "Molly_48x48.png").convert("RGBA")).astype(float) / 255
+    rgb, alpha = image[..., :3], image[..., 3:]
+    h, s, v = rgb_to_hsv(rgb)
+    hair_px = (h >= 10 / 360) & (h <= 45 / 360) & (s > 0.45) & (v < 0.92)
+    blue_px = (h >= 190 / 360) & (h <= 250 / 360) & (s > 0.15)
+    h2, s2, v2 = h.copy(), s.copy(), v.copy()
+    h2[hair_px], s2[hair_px], v2[hair_px] = hair[0], np.clip(s[hair_px] * hair[1], 0, 1), np.clip(v[hair_px] * hair[2], 0, 1)
+    h2[blue_px], s2[blue_px] = trousers[0], np.clip(s[blue_px] * trousers[1], 0, 1)
+    out = np.concatenate([hsv_to_rgb(h2, s2, v2), alpha], -1)
+    OUT.mkdir(parents=True, exist_ok=True)
+    Image.fromarray((out * 255 + 0.5).astype(np.uint8), "RGBA").save(OUT / dst)
+    print(f"{dst}: {int(hair_px.sum())} hair and {int(blue_px.sum())} blue pixels recoloured")
+
+
+def strip(src, dst, scale, height=None, **colours):
     """An animated GIF's frames side by side at 48 px, in a PNG (the engine draws PNGs, not GIFs). The frame size and
-    count are what the game expects, so they are printed; colours as for sheet()."""
+    count are what the game expects, so they are printed; `height` keeps only the frames' top rows; colours as for
+    sheet()."""
     pink = colours.pop("pink", False) or bool(colours)
     frames = [to_48(frame.convert("RGBA"), scale) for frame in ImageSequence.Iterator(Image.open(src))]
+    if height:
+        frames = [frame.crop((0, 0, frame.width, height)) for frame in frames]
     w, h = frames[0].size
     art = Image.new("RGBA", (w * len(frames), h))
     for i, frame in enumerate(frames):
@@ -130,3 +151,13 @@ strip(LIMEZU / "48x48" / "animated_fridge_grey_48x48.gif", "fridge.png", 48)
 strip(LIMEZU / "48x48" / "animated_kitchen_oven_1cooker_48x48.gif", "burner.png", 48)
 strip(LIMEZU / "48x48" / "animated_kitchen_pan_with_omelette_48x48.gif", "pan.png", 48)
 strip(LIMEZU / "16x16" / "animated_kitchen_sink_1.gif", "sink.png", 16)
+# The receptionist at the door: only her and her laptop (the top 75 rows); the game sits her behind a pink counter
+# instead of the GIF's own strip of wooden desk, which doesn't join up with any counter on the sheets.
+strip(LIMEZU / "48x48" / "animated_receptionist_48x48.gif", "receptionist.png", 48, height=75)
+
+# Customers: LimeZu's only walking characters here are the chef and Molly (the waiter), so the customers are Molly
+# with other hair and trousers.
+customer("customer_1.png", hair=(0.08, 0.35, 0.42), trousers=(140 / 360, 1.2))   # black hair, green
+customer("customer_2.png", hair=(48 / 360, 0.75, 1.25), trousers=(330 / 360, 1.1))   # blonde, plum
+customer("customer_3.png", hair=(280 / 360, 0.6, 0.8), trousers=(35 / 360, 1.3))    # purple, tan
+customer("customer_4.png", hair=(5 / 360, 0.95, 0.95), trousers=(170 / 360, 1.0))   # red, teal

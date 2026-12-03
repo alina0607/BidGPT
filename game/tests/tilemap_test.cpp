@@ -135,11 +135,16 @@ int main(int argc, char** argv)
         if (!loaded)
             std::printf("  %s\n", cafe.Error().c_str());
         // The kitchen is the top-left corner (columns 1-8); from there the row in front of the back wall is a
-        // walkway, clear to the right-hand wall.
+        // walkway, clear up to the receptionist's chair behind the reception counter.
+        tiles::Cell desk{-1, -1};
+        for (const tiles::Spawn& place : cafe.Spawns())
+            if (place.name == "reception")
+                desk = cafe.CellAt(place.pos);
+        Check(desk.col > 9, "the cafe has a reception counter");
         bool walkway = loaded;
-        for (int col = 9; col < cafe.Cols() - 1; ++col)
+        for (int col = 9; col < desk.col; ++col)
             walkway = walkway && !cafe.IsSolid(col, 2);
-        Check(walkway, "the cafe's walkway along the back wall is clear");
+        Check(walkway && cafe.IsSolid(desk.col, 2), "the cafe's walkway is clear up to the receptionist's chair");
         // The waiter can get from the waiter's spot to the dining room side of every place on the pass, and to the
         // cell in front of every table (the row below its cloth); the cook to the floor below every station.
         bool reach = loaded;
@@ -163,6 +168,20 @@ int main(int argc, char** argv)
                 reach = reach && cafe.FindPath(waiter, {first.col + 1, first.row + rows}, path);
         }
         Check(reach, "the cafe's waiter reaches the pass and every table, the cook every station");
+        // Customers: from the door to the floor below the reception counter's front (and the line to its left), from
+        // there to behind every table (the row above its cloth), and back to the door.
+        const tiles::Cell door = cafe.CellAt(cafe.SpawnPoint("door", {}) + sa::Vec2{12.0f, 6.0f});
+        const tiles::Cell talk{desk.col, desk.row + 2};
+        bool visit = loaded && desk.col > 0;
+        for (int k = 0; k < 4; ++k)
+            visit = visit && cafe.FindPath(door, {talk.col - k, talk.row}, path);
+        for (const tiles::Spawn& place : cafe.Spawns())
+            if (place.name == "table")
+            {
+                const tiles::Cell behind{cafe.CellAt(place.pos).col + 1, cafe.CellAt(place.pos).row - 1};
+                visit = visit && cafe.FindPath(talk, behind, path) && cafe.FindPath(behind, door, path);
+            }
+        Check(visit, "a customer walks from the door to the reception counter, to every table and out again");
         Check(cafe.SpawnPoint("door", {-1.0f, -1.0f}).y == 2.0f * static_cast<float>(cafe.TileHeight()),
               "the cafe's door stands at the foot of the back wall");
     }

@@ -1,8 +1,10 @@
 // The cat cafe, seen from above: a room made of tiles (game/assets/cafe/cafe.tmj, a Tiled map). You are the cook in
 // the kitchen (the top-left corner): take vegetables from the fridge, wash them at the sink, chop them on the board,
 // cook them on the stove and put the dish on the pass, the long table's right half. The waiter takes it from the
-// dining room side to the customer who ordered it. Walls and furniture block, characters are drawn in front of or
-// behind the furniture by where their feet are, and the front door opens when someone walks up to it.
+// dining room side to the customer who ordered it. Customers come in at the front door and go to the reception
+// counter first, where the receptionist gives them a table number; they walk to that table, order, eat and leave.
+// Walls and furniture block, characters are drawn in front of or behind the furniture by where their feet are, and
+// the front door opens when someone walks up to it.
 //
 // The art is LimeZu's Modern Interiors (48 px), which is licensed and not in this repo: copy it from the private
 // bidgpt-art repo into game/assets/limezu/, then run game/tools/make_pink_art.py for the cafe's copies (pink
@@ -246,18 +248,53 @@ struct Station
     tiles::Box area;    // the cells it covers, map pixels
 };
 
-// A customer standing behind a table. They order (a bubble with the dish over their head), wait, eat, and some
-// time after order again.
+// A customer's visit, in order: in at the front door, into the line at the reception counter, a table number from
+// the receptionist, to that table (they stand behind it), an order, the meal, and out the way they came.
+enum class Visit
+{
+    Gone,       // not in the cafe: a free slot
+    Arriving,   // outside, while the door opens
+    InLine,     // walking to, or standing in, the line in front of the reception counter
+    Talking,    // at the counter: asks for a table, and the receptionist gives one
+    ToTable,
+    Choosing,   // at the table, a moment before ordering
+    Waiting,    // ordered: a bubble with the dish over their head until the waiter brings it
+    Eating,     // the dish is on their table
+    Leaving,    // back to the door
+    Exiting,    // out through it
+};
+
 struct Customer
 {
-    sa::Vec2 feet;
-    int table = -1;          // index into tables_
-    float untilOrder = 0.0f;
-    bool waiting = false;    // ordered, not served yet
-    float eating = 0.0f;     // seconds of eating left; the dish is on their table meanwhile
+    Walker body;
+    Visit visit = Visit::Gone;
+    std::vector<tiles::Cell> path;
+    tiles::Cell spot{-1, -1};   // their place in the line, while in it
+    int arrival = 0;            // the order they came in: the line is first come first served
+    int table = -1;             // index into tables_, from the receptionist until they leave it
+    float timer = 0.0f;
 };
+constexpr float kCustomerSpeed = 110.0f;
+constexpr float kAskTime = 1.4f;      // "A table, please!"
+constexpr float kAnswerTime = 1.6f;   // "Table 2, please!"
+constexpr float kChooseTime = 2.0f;
 constexpr float kEatTime = 8.0f;
-constexpr int kIdleFrames = 6;   // Witch_idle_anim_48x48.png: 6 frames of 48 × 96
+constexpr int kLineLength = 4;        // no one else comes in while this many are waiting for a table
+constexpr float kArrivalGaps[] = {7.0f, 11.0f, 6.0f, 9.0f, 8.0f};   // seconds between customers, in turn
+// customer_1.png … customer_4.png (make_pink_art.py: Molly with other hair and clothes), and their colour when there
+// is no art.
+constexpr int kCustomerLooks = 4;
+constexpr std::array<sa::Color, kCustomerLooks> kCustomerColours{{{0.3f, 0.55f, 0.4f, 1.0f},
+                                                                  {0.6f, 0.35f, 0.55f, 1.0f},
+                                                                  {0.5f, 0.4f, 0.7f, 1.0f},
+                                                                  {0.3f, 0.6f, 0.6f, 1.0f}}};
+
+// The receptionist: LimeZu's GIF of a girl typing at a laptop, its top 75 rows (make_pink_art.py), sitting behind
+// the reception counter with the laptop on its top.
+constexpr int kReceptionistFrames = 7;
+constexpr sa::Vec2 kReceptionistFrame{48.0f, 75.0f};
+constexpr float kReceptionistLift = 45.0f;   // her frame's top is this far above the top of the counter's cell
+constexpr float kReceptionistFps = 8.0f;
 
 // A dish on the pass, and who it is for (-1: nobody has ordered it yet).
 struct PassPlace
@@ -295,9 +332,9 @@ public:
         waiter_.feet = map_.SpawnPoint("waiter", {tile_ * 10.5f, tile_ * 7.0f});
         waiter_.stand = {0.85f, 0.45f, 0.55f, 1.0f};
         waiterHome_ = map_.CellAt(waiter_.feet);
-        customerSheet_.texture = b.LoadTexture(art + "48x48/Witch_idle_anim_48x48.png", sa::TextureFilter::Pixel);
-        customerSheet_.cols = kIdleFrames;
-        customerSheet_.frames = kIdleFrames;
+        for (int i = 0; i < kCustomerLooks; ++i)
+            customerSheets_[static_cast<size_t>(i)] = LoadCharacter(b, art + "pink/customer_" + std::to_string(i + 1) + ".png");
+        receptionist_ = LoadStrip(b, art + "pink/receptionist.png", kReceptionistFrame, kReceptionistFrames);
 
         food_ = b.LoadTexture(art + "pink/food.png", sa::TextureFilter::Pixel);
         fridge_ = LoadStrip(b, art + "pink/fridge.png", {96, 144}, 10);
@@ -312,20 +349,13 @@ public:
             else if (s.size.x > 0.0f)
                 stations_.push_back({s.name, {s.pos, s.size}});
         }
-        // Customers stand behind a table: the one whose cloth is the row below them. They order a few seconds
-        // apart.
-        for (const tiles::Spawn& s : map_.Spawns())
-            if (s.name == "customer")
-            {
-                Customer c;
-                c.feet = s.pos;
-                const tiles::Cell front = map_.CellAt({s.pos.x, s.pos.y + tile_});
-                for (size_t t = 0; t < tables_.size(); ++t)
-                    if (Contains(tables_[t], front))
-                        c.table = static_cast<int>(t);
-                c.untilOrder = 1.5f + 4.0f * static_cast<float>(customers_.size());
-                customers_.push_back(c);
-            }
+        // Customers talk to the receptionist from the floor below the counter's front (the counter's top is the
+        // receptionist's cell, its front the next row).
+        if (const Station* reception = Find("reception"))
+        {
+            const tiles::Cell desk = map_.CellAt(reception->area.pos);
+            talkSpot_ = {desk.col, desk.row + 2};
+        }
         if (const Station* pass = Find("pass"))
             passPlaces_.assign(static_cast<size_t>(pass->area.size.x / tile_), {});
 
@@ -335,6 +365,8 @@ public:
         door_.sheet.cols = kDoorFrames;
         door_.sheet.rows = 1;
         door_.sheet.frames = kDoorFrames;
+        doorStep_ = door_.pos + sa::Vec2{12.0f, 6.0f};   // just inside the doorway: where customers appear and vanish
+        doorCell_ = map_.CellAt(doorStep_);
     }
 
     void Update(sa::Engine& engine, double delta) override
@@ -353,7 +385,12 @@ public:
         UpdateCustomers(dt);
         UpdateWaiter(dt);
         if (door_.present)
-            door_.Update(door_.Near(player_.feet) || door_.Near(waiter_.feet), dt);
+        {
+            bool someone = door_.Near(player_.feet) || door_.Near(waiter_.feet);
+            for (const Customer& c : customers_)
+                someone = someone || (c.visit != Visit::Gone && door_.Near(c.body.feet));
+            door_.Update(someone, dt);
+        }
     }
 
     void Render(sa::Engine& engine) override
@@ -524,24 +561,160 @@ private:
 
     void UpdateCustomers(float dt)
     {
+        if ((nextArrival_ -= dt) <= 0.0f)   // the next one comes in, if there is a table for them; else try again soon
+            nextArrival_ = Arrive() ? kArrivalGaps[static_cast<size_t>(arrivals_) % std::size(kArrivalGaps)] : 1.0f;
+
+        // The line, first come first served: the first at the counter, the others behind them going left.
+        std::vector<Customer*> line;
+        for (Customer& c : customers_)
+            if (c.visit == Visit::InLine || c.visit == Visit::Talking)
+                line.push_back(&c);
+        std::sort(line.begin(), line.end(), [](const Customer* a, const Customer* c) { return a->arrival < c->arrival; });
+        for (size_t k = 0; k < line.size(); ++k)
+        {
+            Customer& c = *line[k];
+            if (c.visit == Visit::Talking)
+            {
+                Talk(c, dt);
+                continue;
+            }
+            const tiles::Cell spot{talkSpot_.col - static_cast<int>(k), talkSpot_.row};
+            if (!(spot == c.spot))   // a new place in the line: the first time, or someone ahead has gone to a table
+            {
+                c.spot = spot;
+                map_.FindPath(map_.CellAt(c.body.feet), spot, c.path);
+            }
+            if (!c.path.empty())
+                Step(c.body, c.path, kCustomerSpeed, dt);
+            else
+            {
+                c.body.walking = false;
+                c.body.facing = k == 0 ? kUp : kRight;   // at the counter, or looking at the line ahead
+                if (k == 0)
+                {
+                    c.visit = Visit::Talking;
+                    c.timer = 0.0f;
+                }
+            }
+        }
+
         for (size_t i = 0; i < customers_.size(); ++i)
         {
             Customer& c = customers_[i];
-            if (c.eating > 0.0f && (c.eating -= dt) <= 0.0f)
-                c.untilOrder = 5.0f + static_cast<float>(i) * 2.0f;   // the plate goes; they'll want another
-            else if (c.table >= 0 && !c.waiting && c.eating <= 0.0f && c.untilOrder > 0.0f && (c.untilOrder -= dt) <= 0.0f)
+            switch (c.visit)
             {
-                c.waiting = true;
-                orders_.push_back(static_cast<int>(i));
-                // A dish already waiting on the pass for nobody is theirs.
-                for (PassPlace& p : passPlaces_)
-                    if (p.dish && p.customer < 0)
-                    {
-                        p.customer = NextOrder();
-                        break;
-                    }
+            case Visit::Arriving:   // in once the door is open
+                if (door_.frame == kDoorFrames - 1)
+                    c.visit = Visit::InLine;
+                break;
+            case Visit::ToTable:
+                if (!c.path.empty())
+                    Step(c.body, c.path, kCustomerSpeed, dt);
+                else
+                {
+                    c.body.walking = false;
+                    c.body.facing = kDown;   // behind the table, facing the room
+                    c.visit = Visit::Choosing;
+                    c.timer = kChooseTime;
+                }
+                break;
+            case Visit::Choosing:
+                if ((c.timer -= dt) <= 0.0f)
+                {
+                    c.visit = Visit::Waiting;
+                    orders_.push_back(static_cast<int>(i));
+                    // A dish already waiting on the pass for nobody is theirs.
+                    for (PassPlace& p : passPlaces_)
+                        if (p.dish && p.customer < 0)
+                        {
+                            p.customer = NextOrder();
+                            break;
+                        }
+                }
+                break;
+            case Visit::Eating:
+                if ((c.timer -= dt) <= 0.0f)   // the plate goes, and so do they: the table is free again
+                {
+                    c.visit = Visit::Leaving;
+                    c.table = -1;
+                    map_.FindPath(map_.CellAt(c.body.feet), doorCell_, c.path);
+                }
+                break;
+            case Visit::Leaving:
+                if (!c.path.empty())
+                    Step(c.body, c.path, kCustomerSpeed, dt);
+                else
+                    c.visit = Visit::Exiting;
+                break;
+            case Visit::Exiting:   // up into the doorway, and gone
+                if (MoveTowards(c.body, doorStep_, kCustomerSpeed, dt))
+                    c.visit = Visit::Gone;
+                break;
+            default: break;
             }
         }
+    }
+
+    // A new customer at the door, if every customer already in (or coming in) has a table and one is still free, and
+    // the line isn't too long. They wear the next of the customers' looks in turn.
+    bool Arrive()
+    {
+        if (!door_.present || talkSpot_.col < 0)
+            return false;
+        int pending = 0, seated = 0;
+        for (const Customer& c : customers_)
+        {
+            if (c.visit == Visit::Arriving || c.visit == Visit::InLine || c.visit == Visit::Talking)
+                ++pending;
+            else if (c.table >= 0)
+                ++seated;
+        }
+        if (pending + seated >= static_cast<int>(tables_.size()) || pending >= kLineLength)
+            return false;
+        auto slot = std::find_if(customers_.begin(), customers_.end(), [](const Customer& c) { return c.visit == Visit::Gone; });
+        if (slot == customers_.end())
+            slot = customers_.insert(customers_.end(), Customer{});
+        Customer& c = *slot;
+        c = {};
+        const size_t look = static_cast<size_t>(arrivals_ % kCustomerLooks);
+        c.body.sheet = customerSheets_[look];
+        c.body.stand = kCustomerColours[look];
+        c.body.feet = doorStep_;
+        c.visit = Visit::Arriving;
+        c.arrival = arrivals_++;
+        return true;
+    }
+
+    // At the counter: they ask, the receptionist looks for a free table and says its number, and off they go to it.
+    void Talk(Customer& c, float dt)
+    {
+        c.timer += dt;
+        if (c.timer < kAskTime)
+            return;
+        if (c.table < 0)
+        {
+            c.table = FreeTable();
+            if (c.table < 0)   // none free (Arrive lets no one in without one, so only if that changes): wait
+            {
+                c.timer = kAskTime;
+                return;
+            }
+        }
+        if (c.timer >= kAskTime + kAnswerTime)
+        {
+            const tiles::Cell first = map_.CellAt(tables_[static_cast<size_t>(c.table)].pos);
+            map_.FindPath(map_.CellAt(c.body.feet), {first.col + 1, first.row - 1}, c.path);   // behind its cloth
+            c.visit = Visit::ToTable;
+        }
+    }
+
+    // The lowest-numbered table nobody has been given (-1 if none).
+    int FreeTable() const
+    {
+        for (size_t t = 0; t < tables_.size(); ++t)
+            if (std::none_of(customers_.begin(), customers_.end(), [&](const Customer& c) { return c.table == static_cast<int>(t); }))
+                return static_cast<int>(t);
+        return -1;
     }
 
     // The customer who ordered first and has no dish on its way yet (-1 if none).
@@ -584,7 +757,7 @@ private:
 
         if (!path_.empty())
         {
-            Step(dt);
+            Step(waiter_, path_, kWaiterSpeed, dt);
             return;
         }
         waiter_.walking = false;
@@ -606,8 +779,8 @@ private:
             waiter_.facing = kUp;
             waiter_.carrying = Item::None;
             Customer& c = customers_[static_cast<size_t>(customer_)];
-            c.waiting = false;
-            c.eating = kEatTime;
+            c.visit = Visit::Eating;
+            c.timer = kEatTime;
             ++served_;
             pause_ = 0.4f;
             Walk(waiterHome_);
@@ -623,25 +796,31 @@ private:
         return map_.FindPath(map_.CellAt(waiter_.feet), to, path_);
     }
 
-    // Towards the next cell of the path: the middle of its bottom, where feet stand.
-    void Step(float dt)
+    // Towards the next cell of a path: the middle of its bottom, where feet stand.
+    void Step(Walker& w, std::vector<tiles::Cell>& path, float speed, float dt) const
     {
-        const tiles::Cell next = path_.front();
-        const sa::Vec2 target{(static_cast<float>(next.col) + 0.5f) * tile_, (static_cast<float>(next.row) + 1.0f) * tile_ - 6.0f};
-        const sa::Vec2 d = target - waiter_.feet;
+        const tiles::Cell next = path.front();
+        if (MoveTowards(w, {(static_cast<float>(next.col) + 0.5f) * tile_, (static_cast<float>(next.row) + 1.0f) * tile_ - 6.0f}, speed, dt))
+            path.erase(path.begin());
+    }
+
+    // A walker straight towards a point, facing the way it goes; true once there.
+    static bool MoveTowards(Walker& w, sa::Vec2 target, float speed, float dt)
+    {
+        const sa::Vec2 d = target - w.feet;
         const float distance = std::sqrt(d.x * d.x + d.y * d.y);
-        const float step = kWaiterSpeed * dt;
-        waiter_.walking = true;
-        waiter_.time += dt;
+        const float step = speed * dt;
+        w.walking = true;
+        w.time += dt;
         if (std::fabs(d.x) > 0.5f || std::fabs(d.y) > 0.5f)
-            waiter_.facing = std::fabs(d.x) > std::fabs(d.y) ? (d.x > 0 ? kRight : kLeft) : (d.y > 0 ? kDown : kUp);
+            w.facing = std::fabs(d.x) > std::fabs(d.y) ? (d.x > 0 ? kRight : kLeft) : (d.y > 0 ? kDown : kUp);
         if (distance <= step)
         {
-            waiter_.feet = target;
-            path_.erase(path_.begin());
+            w.feet = target;
+            return true;
         }
-        else
-            waiter_.feet = waiter_.feet + d * (step / distance);
+        w.feet = w.feet + d * (step / distance);
+        return false;
     }
 
     // --- drawing --------------------------------------------------------------------------------------------------
@@ -671,7 +850,8 @@ private:
         std::vector<Figure> figures{{player_.feet.y, [&] { player_.Draw(b, origin_, food_); }},
                                     {waiter_.feet.y, [&] { waiter_.Draw(b, origin_, food_); }}};
         for (const Customer& c : customers_)
-            figures.push_back({c.feet.y, [&] { DrawCustomer(b, c); }});
+            if (c.visit != Visit::Gone && c.visit != Visit::Arriving)
+                figures.push_back({c.body.feet.y, [&] { c.body.Draw(b, origin_, food_); }});
         std::stable_sort(figures.begin(), figures.end(), [](const Figure& a, const Figure& c) { return a.feetY < c.feetY; });
         size_t next = 0;
         for (int row = 0; row < map_.Rows(); ++row)
@@ -689,8 +869,15 @@ private:
 
         // Over everything: the customers' orders and the progress of what is being done.
         for (const Customer& c : customers_)
-            if (c.waiting)
-                DrawBubble(b, c.feet);
+        {
+            if (c.visit == Visit::Waiting)
+                DrawBubble(b, c.body.feet);
+            else if (c.visit == Visit::Talking && c.timer < kAskTime)
+                Say(b, c.body.feet + sa::Vec2{0, -98}, "A table, please!");
+            else if (c.visit == Visit::Talking)   // the receptionist answers, over her head
+                Say(b, ReceptionistTop() + sa::Vec2{0, -2},
+                    c.table >= 0 ? "Table " + std::to_string(c.table + 1) + ", please!" : "Just a moment, please!");
+        }
         if (task_ == Task::Wash || task_ == Task::Chop)
             DrawProgress(b, player_.feet + sa::Vec2{0, -100}, taskTime_ / (task_ == Task::Wash ? kWashTime : kChopTime));
         if (const Station* stove = Find("stove"); stove && cooking_)
@@ -716,28 +903,67 @@ private:
                 pan_.Draw(b, cooked_ ? pan_.frames - 1 : static_cast<int>(cookTime_ / kCookTime * static_cast<float>(pan_.frames)),
                           {at.x, at.y - tile_});
             }
+            else if (s.name == "reception" && row == first.row)
+                DrawReceptionist(b, at);
             else if (s.name == "pass" && row == first.row)
                 for (size_t i = 0; i < passPlaces_.size(); ++i)
                     if (passPlaces_[i].dish)
                         DrawFood(b, food_, Picture(Item::Dish), {at.x + static_cast<float>(i) * tile_, at.y - 6}, tile_);
         }
-        for (const Customer& c : customers_)   // a dish being eaten, in the middle of its table's cloth
-            if (c.eating > 0.0f && c.table >= 0)
-            {
-                const tiles::Box& t = tables_[static_cast<size_t>(c.table)];
-                if (map_.CellAt(t.pos).row == row)
+        for (size_t i = 0; i < tables_.size(); ++i)
+        {
+            const tiles::Box& t = tables_[i];
+            if (map_.CellAt(t.pos).row != row)
+                continue;
+            DrawTableNumber(b, origin_ + t.pos + sa::Vec2{t.size.x / 2, t.size.y - 20}, static_cast<int>(i) + 1);
+            for (const Customer& c : customers_)   // a dish being eaten, in the middle of the cloth
+                if (c.visit == Visit::Eating && c.table == static_cast<int>(i))
                     DrawFood(b, food_, Picture(Item::Dish), origin_ + t.pos + sa::Vec2{t.size.x / 2 - tile_ / 2, 2}, tile_);
-            }
+        }
     }
 
-    void DrawCustomer(sa::Backend& b, const Customer& c) const
+    // The receptionist behind the counter's top cell, her laptop on it (a block when there is no art).
+    void DrawReceptionist(sa::Backend& b, sa::Vec2 cellTopLeft) const
     {
-        const sa::Vec2 topLeft{std::round(origin_.x + c.feet.x - kCharacterSize.x / 2),
-                               std::round(origin_.y + c.feet.y - kCharacterSize.y + 4)};
-        if (customerSheet_.texture)
-            customerSheet_.Draw(b, static_cast<int>(time_ * 8.0f) % kIdleFrames, topLeft, kCharacterSize);
+        const sa::Vec2 topLeft{cellTopLeft.x, cellTopLeft.y - kReceptionistLift};
+        if (receptionist_.texture)
+            receptionist_.Draw(b, static_cast<int>(time_ * kReceptionistFps), topLeft);
         else
-            b.DrawRect({topLeft.x + 12, topLeft.y + 40}, {24, 56}, {0.55f, 0.35f, 0.75f, 1.0f});
+            b.DrawRect({topLeft.x + 12, topLeft.y + 6}, {24, 40}, {0.9f, 0.6f, 0.7f, 1.0f});
+    }
+
+    // The middle of the top of the receptionist's head, map pixels.
+    sa::Vec2 ReceptionistTop() const
+    {
+        const Station* reception = Find("reception");
+        if (!reception)
+            return {};
+        return reception->area.pos + sa::Vec2{tile_ / 2, -kReceptionistLift};
+    }
+
+    // A table's number on a little card, centred on a screen point.
+    void DrawTableNumber(sa::Backend& b, sa::Vec2 centre, int number) const
+    {
+        const std::string text = std::to_string(number);
+        constexpr float kScale = 1.5f;
+        b.DrawRect(centre - sa::Vec2{11, 11}, {22, 22}, {0.45f, 0.25f, 0.33f, 1.0f});
+        b.DrawRect(centre - sa::Vec2{9, 9}, {18, 18}, {1.0f, 0.97f, 0.95f, 1.0f});
+        sa::DrawText(b, {std::round(centre.x - sa::TextWidth(text, kScale) / 2), std::round(centre.y - sa::kGlyphSize * kScale / 2)},
+                     text, kScale, {0.45f, 0.25f, 0.33f, 1.0f});
+    }
+
+    // A speech bubble with a line of text, its tail at a map point (above someone's head).
+    void Say(sa::Backend& b, sa::Vec2 mapPoint, const std::string& text) const
+    {
+        constexpr float kScale = 1.5f;
+        const sa::Vec2 size{std::round(sa::TextWidth(text, kScale)) + 16, sa::kGlyphSize * kScale + 12};
+        const sa::Vec2 tail = origin_ + mapPoint;
+        const sa::Vec2 at{std::clamp(std::round(tail.x - size.x / 2), 4.0f, kWidth - size.x - 4), std::round(tail.y - size.y - 6)};
+        const sa::Color ink{0.25f, 0.2f, 0.25f, 1.0f};
+        b.DrawRect(at - sa::Vec2{2, 2}, size + sa::Vec2{4, 4}, ink);
+        b.DrawRect(at, size, {1.0f, 0.98f, 0.96f, 1.0f});
+        b.DrawRect({std::round(tail.x - 4), at.y + size.y}, {8, 6}, ink);
+        sa::DrawText(b, at + sa::Vec2{8, 6}, text, kScale, ink);
     }
 
     // An order: a speech bubble with the dish, over a customer's head.
@@ -802,7 +1028,11 @@ private:
     std::vector<PassPlace> passPlaces_;   // one per cell of the pass, left to right
 
     std::vector<Customer> customers_;
-    sa::SpriteSheet customerSheet_;
+    std::array<sa::SpriteSheet, kCustomerLooks> customerSheets_;
+    Strip receptionist_;
+    tiles::Cell talkSpot_{-1, -1};   // where the first in line stands to talk to the receptionist
+    float nextArrival_ = 1.0f;       // seconds until the next customer comes in
+    int arrivals_ = 0;
     std::deque<int> orders_;    // customers waiting, first come first served, whose dish hasn't been made yet
     int served_ = 0;
 
@@ -815,6 +1045,8 @@ private:
     float pause_ = 0.0f;
 
     Door door_;
+    sa::Vec2 doorStep_;         // just inside the doorway, map pixels
+    tiles::Cell doorCell_;
 };
 
 } // namespace

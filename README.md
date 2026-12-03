@@ -256,12 +256,16 @@ The cat cafe is a room made of tiles: [`game/assets/cafe/cafe.tmj`](game/assets/
 [Tiled](https://www.mapeditor.org) map (open it there to edit; `game/tools/make_cafe_map.py` wrote the first
 version). Its art is LimeZu's Modern Interiors, which is licensed and is not in this repository: put it in
 `game/assets/limezu/` (ignored by git) and run `ml/.venv/bin/python game/tools/make_pink_art.py`, which makes the
-cafe's pink copies there (and turns LimeZu's animated GIFs, the fridge, sink, burner, pan and door, into strips of
-frames, as the engine draws PNGs). Without it the room is drawn as grey blocks and still plays.
+cafe's pink copies there (and turns LimeZu's animated GIFs, the fridge, sink, burner, pan, door and receptionist,
+into strips of frames, as the engine draws PNGs; the customers are recoloured copies of the waiter). Without it the
+room is drawn as grey blocks and still plays.
 
 You are the cook, in the kitchen in the top-left corner: Space at the fridge takes vegetables, then the sink washes
 them, the cutting board on the long table chops them and the stove cooks them; put the dish on the pass (the long
 table's right half) and the waiter carries it to the customer who ordered it, the one with the dish in a bubble.
+Customers come in at the front door and queue at the reception counter beside it; the receptionist gives each one a
+free table's number (the cards on the cloths), and they walk to that table, order, eat and leave the way they came.
+Nobody new comes in while every table is taken.
 
 "Buy a cat" (on the drawing screen, or `--buy`) turns the sale around: the player is the last buyer in the row,
 opens with an offer, asks the seller one question and reacts to every answer; at the end the seller decides on each

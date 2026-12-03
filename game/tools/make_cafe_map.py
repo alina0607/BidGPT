@@ -30,7 +30,8 @@ SETS = [
      [114,         # small plant
       115, 116]),  # palm pot (its leaves, 99 and 100, hang over the cell behind it)
     ("cream", "../limezu/pink/cream.png", (480, 672), []),   # the room sheet in cream, for the walkway
-    ("kitchen12", "../limezu/pink/kitchen12.png", (768, 1872), []),   # LimeZu's Kitchen theme, pink wooden fronts
+    ("kitchen12", "../limezu/pink/kitchen12.png", (768, 1872),
+     [41, 42, 43, 130, 132, 133, 134]),   # LimeZu's Kitchen theme, pink wooden fronts; the reception counter blocks
     ("food", "../limezu/pink/food.png", (768, 1872), []),             # the same sheet as drawn, for the food
 ]
 
@@ -120,14 +121,20 @@ put(tops, 4, PASS, "food", 588)                              # knife
 # with the 48 px grid; the cloth table, for one, starts 27 px into its first cell and is three cells wide.
 chairs = grid()
 furniture = grid()
-TABLES = [(14, 4), (2, 8), (7, 8), (14, 8)]                             # top-left cells of the four tables
+TABLES = [(2, 8), (7, 8), (12, 8), (16, 8)]                             # top-left cells of tables 1-4
 for col, row in TABLES:                                                # each with a chair either side
     block(furniture, col, row, "kitchen", [[32, 33, 34], [48, 49, 50]])
     block(chairs, col, row, "tables", [[20], [36]])                    # faces right, at the cloth's left edge
     block(chairs, col + 2, row, "tables", [[52], [68]])                # faces left, at its right edge
-block(furniture, 17, 2, "decor", [[99, 100], [115, 116]])              # palm in the corner
-put(furniture, 1, 11, "decor", 114)
+block(furniture, 1, 10, "decor", [[99, 100], [115, 116]])              # palm in the corner
 put(furniture, 18, 11, "decor", 114)
+
+# The reception counter, to the right of the door: everyone who comes in goes there first, and the receptionist (an
+# animation the game draws, sitting behind it on the walkway) gives them a table. Its top is a row, its front the
+# next; customers stand on the floor below its front, in a line going left towards the door.
+RECEPTION = (15, 3)     # the receptionist's cell on the counter's top row
+block(furniture, 14, 3, "kitchen12", [[41, 42, 42, 43], [130, 132, 133, 134]])
+put(blockers, RECEPTION[0], WALKWAY, "room", 1)   # her chair, on the walkway behind the counter
 
 SOLID = {cell(name, n) for name, _, _, solid in SETS for n in solid}
 walkway = [furniture[WALKWAY][c] for c in range(KITCHEN.stop, COLS - 1)] + [chairs[WALKWAY][c] for c in range(COLS)]
@@ -155,7 +162,7 @@ def point(name, x, y):
 # to use them) and the tables (the cells of their cloths). The game draws the stations' animations over them.
 OBJECTS = [
     spawn("player", 4, COOK), spawn("waiter", 10, 6),
-    spawn("customer", 15, 3), spawn("customer", 3, 7), spawn("customer", 15, 7),
+    area("reception", *RECEPTION, 1, 1),
     # The front door: not a tile, the game draws it (door.png) with the middle of its bottom edge here.
     point("door", 12 * TILE, WALKWAY * TILE),
     area("stove", 1, BACK, 1, 2), area("sink", 3, BACK, 2, 2), area("fridge", 6, BACK - 1, 1, 3),
