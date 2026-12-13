@@ -1,0 +1,15 @@
+{
+  "id": "alinachuang/paint-more-dry",
+  "title": "paint more dry",
+  "code_file": "run.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["alinachuang/paint-whole-input", "alinachuang/paint-more-input"],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": []
+}

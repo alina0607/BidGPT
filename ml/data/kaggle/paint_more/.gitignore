@@ -1,0 +1,6 @@
+# the inputs (1.8 GB of photos and npz) and what came back: on the Mac and Kaggle, not in git
+data/ml/
+out_*/out/*.tar
+out_*/ml/
+out_*/todo_session.txt
+out_*/worker.py
