@@ -45,7 +45,7 @@ Sessions: about 470 cats each (173 s a cat per T4, 680 minutes), so about 12 ses
 | 1 (2026-12-11, version 1) | 0 | 439 (GPU0 218, GPU1 221), 0 errors | 160 | time, 682.5 min | `out_s01/`; cats in `runs/paint_stages/`, plans in `data/processed/sketch_plan/kaggle/` |
 | 2 (2026-12-12, version 2) | 436, `SKIP` = the 3 cats GPU1 painted past it | 438 (218, 220), 0 errors | 164 | time, 681 min | `out_s02/`; 435 cats in `runs/paint_stages/`, 3 held in `runs/paint_stages_remote/` |
 | 3 (2026-12-13, version 3) | 875, `SKIP` = 2 cats | 426 (213, 213), 0 errors | 141 | time, 681 min | `out_s03/`; 424 cats in `runs/paint_stages/`, 2 held |
-| 4 (version 4, not pushed) | 1303, `SKIP` none, `REDO` = the 5 held cats first | | | | |
+| 4 (2026-12-14, version 4) | 1303, `SKIP` none, `REDO` = the 5 held cats first; `STOP_MIN` 400 | running | | | |
 
 Session 1: 170 s a cat with a plan, 213 s without (the plan 43 s on the CPU, not the 164.6 s of the dry run), so 439
 cats, not 470. The two GPUs take every other cat, so a session ends with one GPU a cat or two ahead: the next `START`
@@ -61,7 +61,8 @@ limit 10, max diff 0.0046; `…CAT_02__00000511_003` and `…CAT_03__00000810_01
 0.087); the other 424: max diff 0.046, 37 pixels off in all.
 They are in a `done.txt`; the owner (2026-12-13): paint them again. `REDO` in `kernel/run.py` puts all 5 first in
 session 4. Its push (2026-12-14) failed twice on Kaggle's side ("An error occurred while saving the entity changes"),
-after about 34 GPU hours in three sessions this week: probably the 30-hour weekly quota, not checked. Two of them had their plan made on Kaggle in session 2; the repaint
+not the quota: 7 h 17 min of 30 h were left. The third push went through. `STOP_MIN` is 400 for it, so it ends
+before the quota does (a run Kaggle stops for the quota may lose its output); a full session needs about 11.4 h. Two of them had their plan made on Kaggle in session 2; the repaint
 makes it again, and that plan replaces the one in `sketch_plan/kaggle/`. The held folders go once the repaint passes.
 The other 435: max diff 0.031, 39 pixels off in all.
 

@@ -28,7 +28,8 @@ SKIP: set[str] = set()     # none after session 3
 REDO = ["cat__CAT_DATASET_01__CAT_01__00000202_019", "cat__CAT_DATASET_01__CAT_02__00000511_003",
         "cat__CAT_DATASET_02__CAT_03__00000810_017", "cat__CAT_DATASET_01__CAT_02__00000509_027",
         "cat__CAT_DATASET_02__CAT_04__00001017_018"]
-STOP_MIN = 680     # 11-14: 173 s a cat per T4, about 470 cats in a session; Kaggle ends a session at 720 minutes
+STOP_MIN = 400     # session 4: 7 h 17 min of the weekly 30 h left (2026-12-14), so 400 min, not the 680 a full session
+                   # takes (173 s a cat per T4, about 470 cats; Kaggle ends a session at 720 minutes)
 T0 = time.time()
 W = Path("/kaggle/working")
 code = Path(glob.glob("/kaggle/input/**/paint-whole-input/**/tools/paint_stages.py", recursive=True)[0]).parents[1]
