@@ -5,3 +5,6 @@ out_*/ml/
 out_*/todo_session.txt
 out_*/worker.py
 upload_*/
+mac/ml/
+mac/out/run_mac*.log
+mac/STOP

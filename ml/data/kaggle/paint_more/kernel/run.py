@@ -21,9 +21,11 @@ import time
 from pathlib import Path
 
 DRY = False
-START = 1303       # the first cat of todo_more.txt this session paints (the next session: the first one not painted)
-# painted already, past START (the GPUs take every other cat, so one ends ahead): out_s0*/out/done.txt
-SKIP: set[str] = set()     # none after session 3
+START = 1303       # the first cat of todo_more.txt not painted (next_session.py)
+# painted already, past START (Kaggle's done.txt and the Mac's log_mac*.jsonl; next_session.py): 1 cats
+SKIP: set[str] = {
+    "cat__CAT_DATASET_02__CAT_03__00000830_018",
+}
 # painted in sessions 2 and 3 but held back by the Mac replay check (README, Sessions): painted again first
 REDO = ["cat__CAT_DATASET_01__CAT_01__00000202_019", "cat__CAT_DATASET_01__CAT_02__00000511_003",
         "cat__CAT_DATASET_02__CAT_03__00000810_017", "cat__CAT_DATASET_01__CAT_02__00000509_027",

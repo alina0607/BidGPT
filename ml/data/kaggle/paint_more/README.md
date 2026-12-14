@@ -71,3 +71,20 @@ Kaggle datasets (private, one per session: a new version of a dataset uploads ev
 `done_s01.txt`). Version 1 had 4,550 macOS `._` files in it (3,233 named `._*.npz`), which this Mac's `tar tf` does not show;
 version 2 is the tar made with `COPYFILE_DISABLE=1 tar --no-mac-metadata --no-xattrs`: 4,112 files, 0 `._` (listed on Kaggle).
 
+
+## The Mac (from 2026-12-14)
+
+The owner (2026-12-14): paint on the Mac too, alongside Kaggle. `mac/paint_mac.py` runs the same painter: the 11-14
+snapshot of `paint_whole/data/ml` (its `tools` and `sellanything_ml`, copied unchanged into `mac/ml/`; the working copy's
+`tools/paint_stages.py` has changed since and is not used), the inputs of `data/ml/data` linked in as the kernel links
+them, `paint_stages.py --apart --no-gif`, on the M5's GPU (`--device mps`), in brush-gpt's uv Python. It paints
+`todo_more.txt` from the back, and only cats that already have a sketch plan (2,748 of the 4,226 left on 2026-12-14;
+there is no SAM on the Mac), so it and Kaggle (from the front) do not meet. Two processes share the GPU
+(`--part 0/2`, `--part 1/2`, under `caffeinate -i`): 226 s a cat alone, 400 s a cat each with two, so about 200 s a
+cat, about 430 a day. The first 5 passed the replay check with 0 pixels off (max diff 0.0005: the replay runs on the
+machine that painted). Painted cats stay in `mac/ml/runs/paint_stages/` until checked; `mac/out/log_mac*.jsonl` is the
+Mac's `done.txt`. `touch mac/STOP` stops both after the cat each is painting.
+
+`next_session.py` sets `START` and `SKIP` in `kernel/run.py` from both Kaggle's `done.txt` and the Mac's logs, so a
+Kaggle session never paints a cat the Mac has painted. Run it before every push from session 5 on. Session 4 (running)
+paints from 1303 for 400 minutes and cannot reach the Mac's cats.
