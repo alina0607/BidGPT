@@ -21,10 +21,13 @@ import time
 from pathlib import Path
 
 DRY = False
-START = 436        # the first cat of todo_more.txt this session paints (the next session: the first one not painted)
-# painted already, past START (session 1 ended with GPU1 two cats ahead of GPU0): out_s01/out/done.txt
-SKIP = {"cat__CAT_DATASET_02__CAT_04__00000999_010", "cat__CAT_DATASET_02__CAT_06__00001394_026",
-        "afhq__flickr_cat_000809"}
+START = 1303       # the first cat of todo_more.txt this session paints (the next session: the first one not painted)
+# painted already, past START (the GPUs take every other cat, so one ends ahead): out_s0*/out/done.txt
+SKIP: set[str] = set()     # none after session 3
+# painted in sessions 2 and 3 but held back by the Mac replay check (README, Sessions): painted again first
+REDO = ["cat__CAT_DATASET_01__CAT_01__00000202_019", "cat__CAT_DATASET_01__CAT_02__00000511_003",
+        "cat__CAT_DATASET_02__CAT_03__00000810_017", "cat__CAT_DATASET_01__CAT_02__00000509_027",
+        "cat__CAT_DATASET_02__CAT_04__00001017_018"]
 STOP_MIN = 680     # 11-14: 173 s a cat per T4, about 470 cats in a session; Kaggle ends a session at 720 minutes
 T0 = time.time()
 W = Path("/kaggle/working")
@@ -43,7 +46,7 @@ for p in (data / "processed" / "sketch_plan").iterdir():
     q.exists() or q.symlink_to(p)
 (W / "out").mkdir(exist_ok=True)
 
-todo = [c for c in todo_file.read_text().split()[START:] if c not in SKIP]
+todo = REDO + [c for c in todo_file.read_text().split()[START:] if c not in SKIP and c not in REDO]
 if DRY:
     plans = {Path(p).stem for p in glob.glob(f"{data}/processed/sketch_plan/*/shard_*/*.npz")}
     todo = [next(c for c in todo if c in plans), next(c for c in todo if c not in plans)]

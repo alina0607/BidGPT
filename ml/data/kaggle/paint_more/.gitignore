@@ -4,3 +4,4 @@ out_*/out/*.tar
 out_*/ml/
 out_*/todo_session.txt
 out_*/worker.py
+upload_*/

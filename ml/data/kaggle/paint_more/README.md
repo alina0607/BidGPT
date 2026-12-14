@@ -43,7 +43,9 @@ Sessions: about 470 cats each (173 s a cat per T4, 680 minutes), so about 12 ses
 | session | START | painted | plans made here | stop | where on the Mac |
 |---|---|---|---|---|---|
 | 1 (2026-12-11, version 1) | 0 | 439 (GPU0 218, GPU1 221), 0 errors | 160 | time, 682.5 min | `out_s01/`; cats in `runs/paint_stages/`, plans in `data/processed/sketch_plan/kaggle/` |
-| 2 (2026-12-12, version 2) | 436, `SKIP` = the 3 cats GPU1 painted past it | running | | | |
+| 2 (2026-12-12, version 2) | 436, `SKIP` = the 3 cats GPU1 painted past it | 438 (218, 220), 0 errors | 164 | time, 681 min | `out_s02/`; 435 cats in `runs/paint_stages/`, 3 held in `runs/paint_stages_remote/` |
+| 3 (2026-12-13, version 3) | 875, `SKIP` = 2 cats | 426 (213, 213), 0 errors | 141 | time, 681 min | `out_s03/`; 424 cats in `runs/paint_stages/`, 2 held |
+| 4 (version 4, not pushed) | 1303, `SKIP` none, `REDO` = the 5 held cats first | | | | |
 
 Session 1: 170 s a cat with a plan, 213 s without (the plan 43 s on the CPU, not the 164.6 s of the dry run), so 439
 cats, not 470. The two GPUs take every other cat, so a session ends with one GPU a cat or two ahead: the next `START`
@@ -52,3 +54,19 @@ All 439 passed the check `tools/remote_paint.py merge` makes (seven stages, ever
 painted again from the saved strokes on the Mac CPU: max diff 0.033, 36 pixels off in all), run with brush-gpt's uv
 Python (this Mac's own has no torch or modal), each cat's `check.json` written. The 160 plans are byte for byte the
 copies in the tars. Not in git (`.gitignore`): `data/ml/` (the photos and inputs), the tars and `out_*/ml/`.
+
+Session 2: the 3 cats held back failed the replay check by a little (`…CAT_01__00000202_019`: 13 pixels off, the
+limit 10, max diff 0.0046; `…CAT_02__00000511_003` and `…CAT_03__00000810_017`: 1 pixel off each but max diff 0.151 and
+0.098, the limit 0.05). Session 3 held 2 more the same way (`…CAT_02__00000509_027`, `…CAT_04__00001017_018`: 1 pixel off, max diff 0.069 and
+0.087); the other 424: max diff 0.046, 37 pixels off in all.
+They are in a `done.txt`; the owner (2026-12-13): paint them again. `REDO` in `kernel/run.py` puts all 5 first in
+session 4. Its push (2026-12-14) failed twice on Kaggle's side ("An error occurred while saving the entity changes"),
+after about 34 GPU hours in three sessions this week: probably the 30-hour weekly quota, not checked. Two of them had their plan made on Kaggle in session 2; the repaint
+makes it again, and that plan replaces the one in `sketch_plan/kaggle/`. The held folders go once the repaint passes.
+The other 435: max diff 0.031, 39 pixels off in all.
+
+Kaggle datasets (private, one per session: a new version of a dataset uploads every file again):
+`alinachuang/paint-more-s01` = `upload_s01/` (`paint_more_s01.tar`, the 439 cat folders with `check.json`, 4.3 GB, and
+`done_s01.txt`). Version 1 had 4,550 macOS `._` files in it (3,233 named `._*.npz`), which this Mac's `tar tf` does not show;
+version 2 is the tar made with `COPYFILE_DISABLE=1 tar --no-mac-metadata --no-xattrs`: 4,112 files, 0 `._` (listed on Kaggle).
+
