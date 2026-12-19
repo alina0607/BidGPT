@@ -1,0 +1,1067 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/314 [00:00<?, ?it/s]Loading weights:  69%|██████▉   | 218/314 [00:00<00:00, 2166.09it/s]Loading weights: 100%|██████████| 314/314 [00:00<00:00, 2319.34it/s]
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 55.4, "device": "cuda", "apart": true, "l1_cat_before": 0.4336, "l1_cat_after": 0.0948}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 236, "seconds": 28.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0948, "l1_cat_after": 0.0892, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0892, "l1_cat_after": 0.0747}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0747, "l1_cat_after": 0.0717}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0717, "l1_cat_after": 0.0602}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0602, "l1_cat_after": 0.0599}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 473, "seconds": 36.4, "device": "cuda", "apart": true, "l1_cat_before": 0.0599, "l1_cat_after": 0.0528}
+{"gpu": 0, "cat": "cat__CAT_DATASET_01__CAT_01__00000202_019", "plan_made": true, "plan_s": 113.5, "seconds": 284.3}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.1, "device": "cuda", "apart": true, "l1_cat_before": 0.7235, "l1_cat_after": 0.0611}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 218, "seconds": 28.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0611, "l1_cat_after": 0.0592, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0592, "l1_cat_after": 0.0528}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0528, "l1_cat_after": 0.045}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 6.9, "device": "cuda", "apart": true, "l1_cat_before": 0.045, "l1_cat_after": 0.0399}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0399, "l1_cat_after": 0.0393}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 561, "seconds": 34.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0393, "l1_cat_after": 0.0334}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_03__00000810_017", "plan_made": false, "plan_s": 0.3, "seconds": 169.8}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 53.7, "device": "cuda", "apart": true, "l1_cat_before": 0.7192, "l1_cat_after": 0.1212}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 242, "seconds": 28.7, "device": "cuda", "apart": true, "l1_cat_before": 0.1212, "l1_cat_after": 0.1161, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.7, "device": "cuda", "apart": true, "l1_cat_before": 0.1161, "l1_cat_after": 0.0979}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0979, "l1_cat_after": 0.0863}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 6.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0863, "l1_cat_after": 0.0759}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0759, "l1_cat_after": 0.0758}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 295, "seconds": 33.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0758, "l1_cat_after": 0.0749}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_04__00001017_018", "plan_made": false, "plan_s": 0.4, "seconds": 168.2}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 53.1, "device": "cuda", "apart": true, "l1_cat_before": 0.54, "l1_cat_after": 0.1014}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 209, "seconds": 26.2, "device": "cuda", "apart": true, "l1_cat_before": 0.1014, "l1_cat_after": 0.0962, "eye_runs_max_diff": 5.960464477539063e-08}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.4, "device": "cuda", "apart": true, "l1_cat_before": 0.0962, "l1_cat_after": 0.0832}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0832, "l1_cat_after": 0.0774}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 6.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0774, "l1_cat_after": 0.0655}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0655, "l1_cat_after": 0.0652}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 447, "seconds": 34.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0652, "l1_cat_after": 0.0533}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_04__00000995_019", "plan_made": false, "plan_s": 0.3, "seconds": 164.7}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.3, "device": "cuda", "apart": true, "l1_cat_before": 0.5476, "l1_cat_after": 0.0995}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 250, "seconds": 27.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0995, "l1_cat_after": 0.095, "eye_runs_max_diff": 1.7881393432617188e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.8, "device": "cuda", "apart": true, "l1_cat_before": 0.095, "l1_cat_after": 0.0783}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0783, "l1_cat_after": 0.0718}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0718, "l1_cat_after": 0.0586}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 5.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0586, "l1_cat_after": 0.0585}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 480, "seconds": 33.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0585, "l1_cat_after": 0.0484}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_04__00001051_013", "plan_made": false, "plan_s": 0.4, "seconds": 168.2}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.5, "device": "cuda", "apart": true, "l1_cat_before": 0.5708, "l1_cat_after": 0.1}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 246, "seconds": 30.4, "device": "cuda", "apart": true, "l1_cat_before": 0.1, "l1_cat_after": 0.0964, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0964, "l1_cat_after": 0.0844}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0844, "l1_cat_after": 0.0809}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0809, "l1_cat_after": 0.0731}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0731, "l1_cat_after": 0.0727}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 499, "seconds": 36.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0727, "l1_cat_after": 0.0656}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_06__00001450_029", "plan_made": false, "plan_s": 0.4, "seconds": 174.0}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 53.8, "device": "cuda", "apart": true, "l1_cat_before": 0.4152, "l1_cat_after": 0.0954}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 234, "seconds": 28.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0954, "l1_cat_after": 0.0893, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0893, "l1_cat_after": 0.0811}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0811, "l1_cat_after": 0.0762}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0762, "l1_cat_after": 0.0688}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0688, "l1_cat_after": 0.0682}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 492, "seconds": 36.4, "device": "cuda", "apart": true, "l1_cat_before": 0.0682, "l1_cat_after": 0.0644}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_05__00001242_019", "plan_made": false, "plan_s": 0.4, "seconds": 171.5}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.3, "device": "cuda", "apart": true, "l1_cat_before": 0.5699, "l1_cat_after": 0.0873}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 221, "seconds": 27.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0873, "l1_cat_after": 0.0832, "eye_runs_max_diff": 5.960464477539063e-08}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0832, "l1_cat_after": 0.0749}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0749, "l1_cat_after": 0.0695}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0695, "l1_cat_after": 0.0578}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0578, "l1_cat_after": 0.0573}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 490, "seconds": 34.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0573, "l1_cat_after": 0.0494}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_04__00000998_001", "plan_made": false, "plan_s": 0.3, "seconds": 169.3}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 53.2, "device": "cuda", "apart": true, "l1_cat_before": 0.7646, "l1_cat_after": 0.112}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 229, "seconds": 38.7, "device": "cuda", "apart": true, "l1_cat_before": 0.112, "l1_cat_after": 0.1089, "eye_runs_max_diff": 2.9802322387695312e-08}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.5, "device": "cuda", "apart": true, "l1_cat_before": 0.1089, "l1_cat_after": 0.0854}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0854, "l1_cat_after": 0.0699}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 6.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0699, "l1_cat_after": 0.0591}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0591, "l1_cat_after": 0.0589}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 430, "seconds": 34.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0589, "l1_cat_after": 0.0536}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_04__00000973_008", "plan_made": false, "plan_s": 0.3, "seconds": 178.6}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 53.1, "device": "cuda", "apart": true, "l1_cat_before": 0.5692, "l1_cat_after": 0.0812}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 226, "seconds": 35.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0812, "l1_cat_after": 0.079, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.4, "device": "cuda", "apart": true, "l1_cat_before": 0.079, "l1_cat_after": 0.0666}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0666, "l1_cat_after": 0.0595}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 6.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0595, "l1_cat_after": 0.0519}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0519, "l1_cat_after": 0.0506}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 478, "seconds": 34.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0506, "l1_cat_after": 0.0439}
+{"gpu": 0, "cat": "cat__CAT_DATASET_01__CAT_02__00000516_012", "plan_made": true, "plan_s": 44.7, "seconds": 219.1}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.8, "device": "cuda", "apart": true, "l1_cat_before": 0.5332, "l1_cat_after": 0.0718}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 257, "seconds": 26.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0718, "l1_cat_after": 0.0677, "eye_runs_max_diff": 5.960464477539063e-08}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0677, "l1_cat_after": 0.0573}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0573, "l1_cat_after": 0.0553}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0553, "l1_cat_after": 0.0483}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0483, "l1_cat_after": 0.0481}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 542, "seconds": 35.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0481, "l1_cat_after": 0.0439}
+{"gpu": 0, "cat": "afhq__pixabay_cat_001797", "plan_made": false, "plan_s": 0.1, "seconds": 168.9}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 55.5, "device": "cuda", "apart": true, "l1_cat_before": 0.982, "l1_cat_after": 0.0737}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 249, "seconds": 33.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0737, "l1_cat_after": 0.0663, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0663, "l1_cat_after": 0.0567}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 14.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0567, "l1_cat_after": 0.0477}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 6.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0477, "l1_cat_after": 0.0397}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0397, "l1_cat_after": 0.0397}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 605, "seconds": 34.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0397, "l1_cat_after": 0.0296}
+{"gpu": 0, "cat": "cat__CAT_DATASET_01__CAT_00__00000045_014", "plan_made": true, "plan_s": 47.1, "seconds": 222.1}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 53.7, "device": "cuda", "apart": true, "l1_cat_before": 0.3506, "l1_cat_after": 0.0811}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 220, "seconds": 33.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0811, "l1_cat_after": 0.0784, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0784, "l1_cat_after": 0.068}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.1, "device": "cuda", "apart": true, "l1_cat_before": 0.068, "l1_cat_after": 0.0646}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 6.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0646, "l1_cat_after": 0.055}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.6, "device": "cuda", "apart": true, "l1_cat_before": 0.055, "l1_cat_after": 0.0547}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 500, "seconds": 34.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0547, "l1_cat_after": 0.0485}
+{"gpu": 0, "cat": "cat__CAT_DATASET_01__CAT_02__00000627_012", "plan_made": true, "plan_s": 44.7, "seconds": 216.4}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.5, "device": "cuda", "apart": true, "l1_cat_before": 0.634, "l1_cat_after": 0.1207}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 276, "seconds": 34.9, "device": "cuda", "apart": true, "l1_cat_before": 0.1207, "l1_cat_after": 0.1104, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 22.4, "device": "cuda", "apart": true, "l1_cat_before": 0.1104, "l1_cat_after": 0.0962}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0962, "l1_cat_after": 0.0889}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0889, "l1_cat_after": 0.0764}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0764, "l1_cat_after": 0.076}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 737, "seconds": 37.1, "device": "cuda", "apart": true, "l1_cat_before": 0.076, "l1_cat_after": 0.0647}
+{"gpu": 0, "cat": "afhq__pixabay_cat_000379", "plan_made": false, "plan_s": 0.1, "seconds": 180.2}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 53.8, "device": "cuda", "apart": true, "l1_cat_before": 0.7909, "l1_cat_after": 0.0886}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 258, "seconds": 27.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0886, "l1_cat_after": 0.0849, "eye_runs_max_diff": 2.9802322387695312e-08}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0849, "l1_cat_after": 0.0723}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0723, "l1_cat_after": 0.0648}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0648, "l1_cat_after": 0.0545}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0545, "l1_cat_after": 0.0544}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 538, "seconds": 33.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0544, "l1_cat_after": 0.0414}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_04__00000965_013", "plan_made": false, "plan_s": 0.3, "seconds": 167.2}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 55.4, "device": "cuda", "apart": true, "l1_cat_before": 0.8199, "l1_cat_after": 0.0981}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 247, "seconds": 29.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0981, "l1_cat_after": 0.0961, "eye_runs_max_diff": 2.9802322387695312e-08}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 22.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0961, "l1_cat_after": 0.0766}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0766, "l1_cat_after": 0.0693}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0693, "l1_cat_after": 0.06}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.8, "device": "cuda", "apart": true, "l1_cat_before": 0.06, "l1_cat_after": 0.0597}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 549, "seconds": 35.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0597, "l1_cat_after": 0.0492}
+{"gpu": 0, "cat": "cat__CAT_DATASET_01__CAT_00__00000454_002", "plan_made": true, "plan_s": 40.2, "seconds": 212.3}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.3, "device": "cuda", "apart": true, "l1_cat_before": 0.4259, "l1_cat_after": 0.1224}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 244, "seconds": 31.0, "device": "cuda", "apart": true, "l1_cat_before": 0.1224, "l1_cat_after": 0.118, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.9, "device": "cuda", "apart": true, "l1_cat_before": 0.118, "l1_cat_after": 0.1081}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.4, "device": "cuda", "apart": true, "l1_cat_before": 0.1081, "l1_cat_after": 0.1051}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.2, "device": "cuda", "apart": true, "l1_cat_before": 0.1051, "l1_cat_after": 0.0974}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0974, "l1_cat_after": 0.0971}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 571, "seconds": 36.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0971, "l1_cat_after": 0.0913}
+{"gpu": 0, "cat": "afhq__pixabay_cat_000669", "plan_made": false, "plan_s": 0.1, "seconds": 174.4}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.3, "device": "cuda", "apart": true, "l1_cat_before": 0.7298, "l1_cat_after": 0.0957}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 247, "seconds": 29.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0957, "l1_cat_after": 0.0894, "eye_runs_max_diff": 6.46635890007019e-05}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0894, "l1_cat_after": 0.074}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.5, "device": "cuda", "apart": true, "l1_cat_before": 0.074, "l1_cat_after": 0.0692}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0692, "l1_cat_after": 0.0581}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 5.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0581, "l1_cat_after": 0.0576}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 487, "seconds": 34.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0576, "l1_cat_after": 0.0473}
+{"gpu": 0, "cat": "cat__CAT_DATASET_01__CAT_00__00000301_017", "plan_made": true, "plan_s": 44.0, "seconds": 214.7}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 53.1, "device": "cuda", "apart": true, "l1_cat_before": 0.7646, "l1_cat_after": 0.1213}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 245, "seconds": 30.8, "device": "cuda", "apart": true, "l1_cat_before": 0.1213, "l1_cat_after": 0.1131, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.5, "device": "cuda", "apart": true, "l1_cat_before": 0.1131, "l1_cat_after": 0.0894}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0894, "l1_cat_after": 0.0816}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 6.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0816, "l1_cat_after": 0.0721}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0721, "l1_cat_after": 0.0719}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 421, "seconds": 34.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0719, "l1_cat_after": 0.0615}
+{"gpu": 0, "cat": "cat__CAT_DATASET_01__CAT_01__00000209_016", "plan_made": true, "plan_s": 45.2, "seconds": 214.0}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.8, "device": "cuda", "apart": true, "l1_cat_before": 0.6241, "l1_cat_after": 0.1076}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 262, "seconds": 27.5, "device": "cuda", "apart": true, "l1_cat_before": 0.1076, "l1_cat_after": 0.1008, "eye_runs_max_diff": 5.960464477539063e-08}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 22.0, "device": "cuda", "apart": true, "l1_cat_before": 0.1008, "l1_cat_after": 0.0909}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0909, "l1_cat_after": 0.0868}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0868, "l1_cat_after": 0.0781}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0781, "l1_cat_after": 0.0776}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 499, "seconds": 33.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0776, "l1_cat_after": 0.0718}
+{"gpu": 0, "cat": "afhq__pixabay_cat_003679", "plan_made": false, "plan_s": 0.2, "seconds": 168.8}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.3, "device": "cuda", "apart": true, "l1_cat_before": 0.7798, "l1_cat_after": 0.0762}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 242, "seconds": 27.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0762, "l1_cat_after": 0.0747, "eye_runs_max_diff": 5.960464477539063e-08}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0747, "l1_cat_after": 0.0642}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0642, "l1_cat_after": 0.0519}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0519, "l1_cat_after": 0.0432}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0432, "l1_cat_after": 0.0429}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 447, "seconds": 33.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0429, "l1_cat_after": 0.0356}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_06__00001327_029", "plan_made": false, "plan_s": 0.5, "seconds": 167.4}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.8, "device": "cuda", "apart": true, "l1_cat_before": 0.7136, "l1_cat_after": 0.0982}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 250, "seconds": 27.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0982, "l1_cat_after": 0.097, "eye_runs_max_diff": 5.960464477539063e-08}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 22.0, "device": "cuda", "apart": true, "l1_cat_before": 0.097, "l1_cat_after": 0.0873}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0873, "l1_cat_after": 0.0818}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0818, "l1_cat_after": 0.071}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.8, "device": "cuda", "apart": true, "l1_cat_before": 0.071, "l1_cat_after": 0.0708}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 483, "seconds": 35.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0708, "l1_cat_after": 0.0636}
+{"gpu": 0, "cat": "afhq__pixabay_cat_000574", "plan_made": false, "plan_s": 0.1, "seconds": 169.7}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.5, "device": "cuda", "apart": true, "l1_cat_before": 0.7094, "l1_cat_after": 0.117}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 255, "seconds": 27.7, "device": "cuda", "apart": true, "l1_cat_before": 0.117, "l1_cat_after": 0.1025, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.9, "device": "cuda", "apart": true, "l1_cat_before": 0.1025, "l1_cat_after": 0.0807}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0807, "l1_cat_after": 0.0757}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0757, "l1_cat_after": 0.0627}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0627, "l1_cat_after": 0.0627}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 611, "seconds": 34.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0627, "l1_cat_after": 0.0507}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_05__00001154_012", "plan_made": false, "plan_s": 0.4, "seconds": 169.7}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 53.7, "device": "cuda", "apart": true, "l1_cat_before": 0.3605, "l1_cat_after": 0.0758}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 240, "seconds": 28.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0758, "l1_cat_after": 0.0688, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0688, "l1_cat_after": 0.057}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.3, "device": "cuda", "apart": true, "l1_cat_before": 0.057, "l1_cat_after": 0.0531}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0531, "l1_cat_after": 0.0448}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0448, "l1_cat_after": 0.0444}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 501, "seconds": 34.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0444, "l1_cat_after": 0.038}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_05__00001268_020", "plan_made": false, "plan_s": 0.4, "seconds": 169.4}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.8, "device": "cuda", "apart": true, "l1_cat_before": 0.6516, "l1_cat_after": 0.0924}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 262, "seconds": 29.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0924, "l1_cat_after": 0.0898, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 22.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0898, "l1_cat_after": 0.0798}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.4, "device": "cuda", "apart": true, "l1_cat_before": 0.0798, "l1_cat_after": 0.0747}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0747, "l1_cat_after": 0.0676}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 8.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0676, "l1_cat_after": 0.0673}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 621, "seconds": 40.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0673, "l1_cat_after": 0.0566}
+{"gpu": 0, "cat": "afhq__pixabay_cat_001222", "plan_made": false, "plan_s": 0.1, "seconds": 181.5}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.2, "device": "cuda", "apart": true, "l1_cat_before": 0.4856, "l1_cat_after": 0.1138}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 234, "seconds": 26.7, "device": "cuda", "apart": true, "l1_cat_before": 0.1138, "l1_cat_after": 0.1094, "eye_runs_max_diff": 1.7881393432617188e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.9, "device": "cuda", "apart": true, "l1_cat_before": 0.1094, "l1_cat_after": 0.0962}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0962, "l1_cat_after": 0.0907}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0907, "l1_cat_after": 0.0843}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0843, "l1_cat_after": 0.0836}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 498, "seconds": 34.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0836, "l1_cat_after": 0.0803}
+{"gpu": 0, "cat": "afhq__pixabay_cat_001357", "plan_made": false, "plan_s": 0.1, "seconds": 167.8}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.2, "device": "cuda", "apart": true, "l1_cat_before": 0.6057, "l1_cat_after": 0.1008}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 234, "seconds": 26.7, "device": "cuda", "apart": true, "l1_cat_before": 0.1008, "l1_cat_after": 0.0989, "eye_runs_max_diff": 8.940696716308594e-08}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0989, "l1_cat_after": 0.0867}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0867, "l1_cat_after": 0.0802}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0802, "l1_cat_after": 0.0721}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0721, "l1_cat_after": 0.0718}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 429, "seconds": 33.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0718, "l1_cat_after": 0.0657}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_06__00001406_016", "plan_made": false, "plan_s": 0.5, "seconds": 166.4}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 53.7, "device": "cuda", "apart": true, "l1_cat_before": 0.5576, "l1_cat_after": 0.1263}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 244, "seconds": 29.0, "device": "cuda", "apart": true, "l1_cat_before": 0.1263, "l1_cat_after": 0.1188, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.6, "device": "cuda", "apart": true, "l1_cat_before": 0.1188, "l1_cat_after": 0.1068}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.2, "device": "cuda", "apart": true, "l1_cat_before": 0.1068, "l1_cat_after": 0.1005}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.0, "device": "cuda", "apart": true, "l1_cat_before": 0.1005, "l1_cat_after": 0.0879}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0879, "l1_cat_after": 0.0873}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 475, "seconds": 41.4, "device": "cuda", "apart": true, "l1_cat_before": 0.0873, "l1_cat_after": 0.0784}
+{"gpu": 0, "cat": "cat__CAT_DATASET_01__CAT_00__00000300_027", "plan_made": true, "plan_s": 44.6, "seconds": 219.6}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.8, "device": "cuda", "apart": true, "l1_cat_before": 0.7988, "l1_cat_after": 0.1054}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 238, "seconds": 27.4, "device": "cuda", "apart": true, "l1_cat_before": 0.1054, "l1_cat_after": 0.1049, "eye_runs_max_diff": 5.960464477539063e-08}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.9, "device": "cuda", "apart": true, "l1_cat_before": 0.1049, "l1_cat_after": 0.0922}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.4, "device": "cuda", "apart": true, "l1_cat_before": 0.0922, "l1_cat_after": 0.084}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.0, "device": "cuda", "apart": true, "l1_cat_before": 0.084, "l1_cat_after": 0.0736}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0736, "l1_cat_after": 0.0735}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 554, "seconds": 34.4, "device": "cuda", "apart": true, "l1_cat_before": 0.0735, "l1_cat_after": 0.0614}
+{"gpu": 0, "cat": "afhq__pixabay_cat_001557", "plan_made": false, "plan_s": 0.1, "seconds": 169.0}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.4, "device": "cuda", "apart": true, "l1_cat_before": 0.4772, "l1_cat_after": 0.0879}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 250, "seconds": 30.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0879, "l1_cat_after": 0.0806, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0806, "l1_cat_after": 0.0656}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0656, "l1_cat_after": 0.0598}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0598, "l1_cat_after": 0.0514}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0514, "l1_cat_after": 0.0511}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 582, "seconds": 34.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0511, "l1_cat_after": 0.0457}
+{"gpu": 0, "cat": "afhq__pixabay_cat_003108", "plan_made": false, "plan_s": 0.2, "seconds": 172.3}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 53.8, "device": "cuda", "apart": true, "l1_cat_before": 0.4912, "l1_cat_after": 0.0871}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 238, "seconds": 26.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0871, "l1_cat_after": 0.0791, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0791, "l1_cat_after": 0.0683}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0683, "l1_cat_after": 0.0631}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 6.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0631, "l1_cat_after": 0.0565}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0565, "l1_cat_after": 0.0562}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 442, "seconds": 36.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0562, "l1_cat_after": 0.0541}
+{"gpu": 0, "cat": "afhq__pixabay_cat_003066", "plan_made": false, "plan_s": 0.1, "seconds": 168.7}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.9, "device": "cuda", "apart": true, "l1_cat_before": 0.5282, "l1_cat_after": 0.0771}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 229, "seconds": 27.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0771, "l1_cat_after": 0.0748, "eye_runs_max_diff": 5.960464477539063e-08}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 22.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0748, "l1_cat_after": 0.0657}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0657, "l1_cat_after": 0.0598}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0598, "l1_cat_after": 0.0534}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0534, "l1_cat_after": 0.0532}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 475, "seconds": 35.4, "device": "cuda", "apart": true, "l1_cat_before": 0.0532, "l1_cat_after": 0.0488}
+{"gpu": 0, "cat": "afhq__pixabay_cat_003523", "plan_made": false, "plan_s": 0.2, "seconds": 171.1}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.6, "device": "cuda", "apart": true, "l1_cat_before": 0.7959, "l1_cat_after": 0.1189}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 236, "seconds": 27.4, "device": "cuda", "apart": true, "l1_cat_before": 0.1189, "l1_cat_after": 0.1182, "eye_runs_max_diff": 5.960464477539063e-08}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 22.0, "device": "cuda", "apart": true, "l1_cat_before": 0.1182, "l1_cat_after": 0.1026}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.2, "device": "cuda", "apart": true, "l1_cat_before": 0.1026, "l1_cat_after": 0.0983}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0983, "l1_cat_after": 0.0883}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0883, "l1_cat_after": 0.0879}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 592, "seconds": 34.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0879, "l1_cat_after": 0.0786}
+{"gpu": 0, "cat": "afhq__pixabay_cat_000725", "plan_made": false, "plan_s": 0.1, "seconds": 168.2}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.7, "device": "cuda", "apart": true, "l1_cat_before": 0.5386, "l1_cat_after": 0.148}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 220, "seconds": 34.7, "device": "cuda", "apart": true, "l1_cat_before": 0.148, "l1_cat_after": 0.1459, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 22.1, "device": "cuda", "apart": true, "l1_cat_before": 0.1459, "l1_cat_after": 0.1311}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.2, "device": "cuda", "apart": true, "l1_cat_before": 0.1311, "l1_cat_after": 0.1242}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.2, "device": "cuda", "apart": true, "l1_cat_before": 0.1242, "l1_cat_after": 0.1122}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 5.0, "device": "cuda", "apart": true, "l1_cat_before": 0.1122, "l1_cat_after": 0.1117}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 580, "seconds": 36.1, "device": "cuda", "apart": true, "l1_cat_before": 0.1117, "l1_cat_after": 0.1039}
+{"gpu": 0, "cat": "afhq__pixabay_cat_003303", "plan_made": false, "plan_s": 0.2, "seconds": 178.6}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 53.4, "device": "cuda", "apart": true, "l1_cat_before": 0.7574, "l1_cat_after": 0.1082}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 254, "seconds": 27.3, "device": "cuda", "apart": true, "l1_cat_before": 0.1082, "l1_cat_after": 0.1014, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.6, "device": "cuda", "apart": true, "l1_cat_before": 0.1014, "l1_cat_after": 0.0771}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0771, "l1_cat_after": 0.0619}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 6.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0619, "l1_cat_after": 0.0523}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0523, "l1_cat_after": 0.0519}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 462, "seconds": 33.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0519, "l1_cat_after": 0.0439}
+{"gpu": 0, "cat": "cat__CAT_DATASET_01__CAT_02__00000542_005", "plan_made": true, "plan_s": 40.7, "seconds": 206.0}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 53.9, "device": "cuda", "apart": true, "l1_cat_before": 0.6047, "l1_cat_after": 0.0645}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 248, "seconds": 28.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0645, "l1_cat_after": 0.0604, "eye_runs_max_diff": 5.960464477539063e-08}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0604, "l1_cat_after": 0.0469}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0469, "l1_cat_after": 0.0405}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 6.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0405, "l1_cat_after": 0.0338}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0338, "l1_cat_after": 0.0336}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 497, "seconds": 33.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0336, "l1_cat_after": 0.0257}
+{"gpu": 0, "cat": "cat__CAT_DATASET_01__CAT_01__00000136_012", "plan_made": true, "plan_s": 42.5, "seconds": 208.6}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 53.7, "device": "cuda", "apart": true, "l1_cat_before": 0.4644, "l1_cat_after": 0.1012}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 227, "seconds": 26.6, "device": "cuda", "apart": true, "l1_cat_before": 0.1012, "l1_cat_after": 0.0961, "eye_runs_max_diff": 8.940696716308594e-08}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0961, "l1_cat_after": 0.0764}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0764, "l1_cat_after": 0.0705}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 6.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0705, "l1_cat_after": 0.0596}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0596, "l1_cat_after": 0.0583}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 428, "seconds": 32.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0583, "l1_cat_after": 0.0537}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_05__00001119_004", "plan_made": false, "plan_s": 0.4, "seconds": 164.7}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.6, "device": "cuda", "apart": true, "l1_cat_before": 0.6504, "l1_cat_after": 0.0886}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 237, "seconds": 27.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0886, "l1_cat_after": 0.0842, "eye_runs_max_diff": 5.960464477539063e-08}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 22.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0842, "l1_cat_after": 0.0699}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0699, "l1_cat_after": 0.0637}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0637, "l1_cat_after": 0.0555}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0555, "l1_cat_after": 0.0551}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 508, "seconds": 33.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0551, "l1_cat_after": 0.0479}
+{"gpu": 0, "cat": "cat__CAT_DATASET_01__CAT_00__00000399_017", "plan_made": true, "plan_s": 40.9, "seconds": 207.4}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.6, "device": "cuda", "apart": true, "l1_cat_before": 0.7916, "l1_cat_after": 0.1001}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 219, "seconds": 26.3, "device": "cuda", "apart": true, "l1_cat_before": 0.1001, "l1_cat_after": 0.0978, "eye_runs_max_diff": 8.940696716308594e-08}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0978, "l1_cat_after": 0.0831}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0831, "l1_cat_after": 0.0746}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0746, "l1_cat_after": 0.0625}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0625, "l1_cat_after": 0.0624}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 485, "seconds": 33.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0624, "l1_cat_after": 0.0536}
+{"gpu": 0, "cat": "cat__CAT_DATASET_01__CAT_01__00000148_028", "plan_made": true, "plan_s": 46.0, "seconds": 211.6}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.4, "device": "cuda", "apart": true, "l1_cat_before": 0.504, "l1_cat_after": 0.1057}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 247, "seconds": 30.4, "device": "cuda", "apart": true, "l1_cat_before": 0.1057, "l1_cat_after": 0.1012, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.9, "device": "cuda", "apart": true, "l1_cat_before": 0.1012, "l1_cat_after": 0.0894}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0894, "l1_cat_after": 0.0856}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0856, "l1_cat_after": 0.0772}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0772, "l1_cat_after": 0.077}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 472, "seconds": 35.4, "device": "cuda", "apart": true, "l1_cat_before": 0.077, "l1_cat_after": 0.0694}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_03__00000812_009", "plan_made": false, "plan_s": 0.3, "seconds": 173.2}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.9, "device": "cuda", "apart": true, "l1_cat_before": 0.6776, "l1_cat_after": 0.1113}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 267, "seconds": 32.1, "device": "cuda", "apart": true, "l1_cat_before": 0.1113, "l1_cat_after": 0.1039, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 22.2, "device": "cuda", "apart": true, "l1_cat_before": 0.1039, "l1_cat_after": 0.0891}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.4, "device": "cuda", "apart": true, "l1_cat_before": 0.0891, "l1_cat_after": 0.0843}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0843, "l1_cat_after": 0.0752}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.4, "device": "cuda", "apart": true, "l1_cat_before": 0.0752, "l1_cat_after": 0.075}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 526, "seconds": 33.2, "device": "cuda", "apart": true, "l1_cat_before": 0.075, "l1_cat_after": 0.0664}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_05__00001219_008", "plan_made": false, "plan_s": 0.4, "seconds": 173.1}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 53.6, "device": "cuda", "apart": true, "l1_cat_before": 0.3389, "l1_cat_after": 0.0693}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 267, "seconds": 26.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0693, "l1_cat_after": 0.0621, "eye_runs_max_diff": 1.7881393432617188e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0621, "l1_cat_after": 0.0523}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0523, "l1_cat_after": 0.048}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 6.9, "device": "cuda", "apart": true, "l1_cat_before": 0.048, "l1_cat_after": 0.0397}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0397, "l1_cat_after": 0.0393}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 309, "seconds": 33.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0393, "l1_cat_after": 0.0372}
+{"gpu": 0, "cat": "cat__CAT_DATASET_01__CAT_01__00000246_022", "plan_made": true, "plan_s": 45.2, "seconds": 209.6}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 53.7, "device": "cuda", "apart": true, "l1_cat_before": 0.5788, "l1_cat_after": 0.1461}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 226, "seconds": 29.7, "device": "cuda", "apart": true, "l1_cat_before": 0.1461, "l1_cat_after": 0.1436, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.7, "device": "cuda", "apart": true, "l1_cat_before": 0.1436, "l1_cat_after": 0.1258}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.1, "device": "cuda", "apart": true, "l1_cat_before": 0.1258, "l1_cat_after": 0.1192}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 6.9, "device": "cuda", "apart": true, "l1_cat_before": 0.1192, "l1_cat_after": 0.1096}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.3, "device": "cuda", "apart": true, "l1_cat_before": 0.1096, "l1_cat_after": 0.1092}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 437, "seconds": 34.4, "device": "cuda", "apart": true, "l1_cat_before": 0.1092, "l1_cat_after": 0.1065}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_06__00001376_002", "plan_made": false, "plan_s": 0.5, "seconds": 169.4}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 53.8, "device": "cuda", "apart": true, "l1_cat_before": 0.4755, "l1_cat_after": 0.0715}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 220, "seconds": 27.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0715, "l1_cat_after": 0.0689, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0689, "l1_cat_after": 0.058}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.1, "device": "cuda", "apart": true, "l1_cat_before": 0.058, "l1_cat_after": 0.0556}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0556, "l1_cat_after": 0.0489}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0489, "l1_cat_after": 0.0488}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 423, "seconds": 33.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0488, "l1_cat_after": 0.0431}
+{"gpu": 0, "cat": "cat__CAT_DATASET_01__CAT_02__00000625_017", "plan_made": true, "plan_s": 41.3, "seconds": 207.1}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.0, "device": "cuda", "apart": true, "l1_cat_before": 0.5682, "l1_cat_after": 0.1203}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 224, "seconds": 27.2, "device": "cuda", "apart": true, "l1_cat_before": 0.1203, "l1_cat_after": 0.1167, "eye_runs_max_diff": 2.384185791015625e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.8, "device": "cuda", "apart": true, "l1_cat_before": 0.1167, "l1_cat_after": 0.0952}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0952, "l1_cat_after": 0.0872}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0872, "l1_cat_after": 0.0722}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0722, "l1_cat_after": 0.072}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 448, "seconds": 32.8, "device": "cuda", "apart": true, "l1_cat_before": 0.072, "l1_cat_after": 0.062}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_04__00001059_007", "plan_made": false, "plan_s": 0.3, "seconds": 166.0}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.1, "device": "cuda", "apart": true, "l1_cat_before": 0.3558, "l1_cat_after": 0.0724}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 230, "seconds": 36.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0724, "l1_cat_after": 0.0681, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0681, "l1_cat_after": 0.0579}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0579, "l1_cat_after": 0.0548}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0548, "l1_cat_after": 0.0468}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0468, "l1_cat_after": 0.0465}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 520, "seconds": 34.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0465, "l1_cat_after": 0.0394}
+{"gpu": 0, "cat": "cat__CAT_DATASET_01__CAT_02__00000571_007", "plan_made": true, "plan_s": 42.3, "seconds": 217.6}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 52.0, "device": "cuda", "apart": true, "l1_cat_before": 0.8323, "l1_cat_after": 0.1204}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 216, "seconds": 26.4, "device": "cuda", "apart": true, "l1_cat_before": 0.1204, "l1_cat_after": 0.1186, "eye_runs_max_diff": 4.470348358154297e-08}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.0, "device": "cuda", "apart": true, "l1_cat_before": 0.1186, "l1_cat_after": 0.1007}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 14.8, "device": "cuda", "apart": true, "l1_cat_before": 0.1007, "l1_cat_after": 0.0918}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 6.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0918, "l1_cat_after": 0.0799}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0799, "l1_cat_after": 0.0798}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 320, "seconds": 33.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0798, "l1_cat_after": 0.0725}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_06__00001409_005", "plan_made": false, "plan_s": 0.6, "seconds": 162.2}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 53.8, "device": "cuda", "apart": true, "l1_cat_before": 0.6097, "l1_cat_after": 0.1071}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 247, "seconds": 26.9, "device": "cuda", "apart": true, "l1_cat_before": 0.1071, "l1_cat_after": 0.1032, "eye_runs_max_diff": 5.960464477539063e-08}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.8, "device": "cuda", "apart": true, "l1_cat_before": 0.1032, "l1_cat_after": 0.0932}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0932, "l1_cat_after": 0.086}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.4, "device": "cuda", "apart": true, "l1_cat_before": 0.086, "l1_cat_after": 0.078}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.5, "device": "cuda", "apart": true, "l1_cat_before": 0.078, "l1_cat_after": 0.0779}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 514, "seconds": 33.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0779, "l1_cat_after": 0.0693}
+{"gpu": 0, "cat": "afhq__flickr_cat_000776", "plan_made": false, "plan_s": 0.0, "seconds": 167.3}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 53.7, "device": "cuda", "apart": true, "l1_cat_before": 0.5711, "l1_cat_after": 0.1055}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 226, "seconds": 25.5, "device": "cuda", "apart": true, "l1_cat_before": 0.1055, "l1_cat_after": 0.102, "eye_runs_max_diff": 1.7881393432617188e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.6, "device": "cuda", "apart": true, "l1_cat_before": 0.102, "l1_cat_after": 0.091}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.2, "device": "cuda", "apart": true, "l1_cat_before": 0.091, "l1_cat_after": 0.0851}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 6.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0851, "l1_cat_after": 0.0731}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0731, "l1_cat_after": 0.0726}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 449, "seconds": 35.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0726, "l1_cat_after": 0.064}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_03__00000880_000", "plan_made": false, "plan_s": 0.3, "seconds": 166.2}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 53.7, "device": "cuda", "apart": true, "l1_cat_before": 0.5182, "l1_cat_after": 0.0959}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 221, "seconds": 28.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0959, "l1_cat_after": 0.091, "eye_runs_max_diff": 0.006698139011859894}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.9, "device": "cuda", "apart": true, "l1_cat_before": 0.091, "l1_cat_after": 0.08}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.7, "device": "cuda", "apart": true, "l1_cat_before": 0.08, "l1_cat_after": 0.0778}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 8.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0778, "l1_cat_after": 0.0701}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 6.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0701, "l1_cat_after": 0.0696}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 477, "seconds": 35.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0696, "l1_cat_after": 0.0625}
+{"gpu": 0, "cat": "cat__CAT_DATASET_01__CAT_01__00000206_022", "plan_made": true, "plan_s": 44.6, "seconds": 217.7}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.4, "device": "cuda", "apart": true, "l1_cat_before": 0.6109, "l1_cat_after": 0.062}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 249, "seconds": 26.3, "device": "cuda", "apart": true, "l1_cat_before": 0.062, "l1_cat_after": 0.0588, "eye_runs_max_diff": 2.9802322387695312e-08}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0588, "l1_cat_after": 0.0481}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0481, "l1_cat_after": 0.046}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.0, "device": "cuda", "apart": true, "l1_cat_before": 0.046, "l1_cat_after": 0.0405}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0405, "l1_cat_after": 0.0401}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 488, "seconds": 43.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0401, "l1_cat_after": 0.0328}
+{"gpu": 0, "cat": "afhq__pixabay_cat_004070", "plan_made": false, "plan_s": 0.2, "seconds": 176.1}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.1, "device": "cuda", "apart": true, "l1_cat_before": 0.4319, "l1_cat_after": 0.1101}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 233, "seconds": 28.3, "device": "cuda", "apart": true, "l1_cat_before": 0.1101, "l1_cat_after": 0.1042, "eye_runs_max_diff": 2.384185791015625e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.8, "device": "cuda", "apart": true, "l1_cat_before": 0.1042, "l1_cat_after": 0.092}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.2, "device": "cuda", "apart": true, "l1_cat_before": 0.092, "l1_cat_after": 0.0864}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0864, "l1_cat_after": 0.0761}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0761, "l1_cat_after": 0.0756}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 503, "seconds": 35.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0756, "l1_cat_after": 0.0659}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_03__00000863_007", "plan_made": false, "plan_s": 0.3, "seconds": 170.3}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.3, "device": "cuda", "apart": true, "l1_cat_before": 0.5364, "l1_cat_after": 0.1547}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 243, "seconds": 27.3, "device": "cuda", "apart": true, "l1_cat_before": 0.1547, "l1_cat_after": 0.1477, "eye_runs_max_diff": 1.7881393432617188e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.7, "device": "cuda", "apart": true, "l1_cat_before": 0.1477, "l1_cat_after": 0.1284}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.1, "device": "cuda", "apart": true, "l1_cat_before": 0.1284, "l1_cat_after": 0.1216}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.0, "device": "cuda", "apart": true, "l1_cat_before": 0.1216, "l1_cat_after": 0.1115}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.3, "device": "cuda", "apart": true, "l1_cat_before": 0.1115, "l1_cat_after": 0.111}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 532, "seconds": 35.4, "device": "cuda", "apart": true, "l1_cat_before": 0.111, "l1_cat_after": 0.1018}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_05__00001190_009", "plan_made": false, "plan_s": 0.4, "seconds": 169.5}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 53.6, "device": "cuda", "apart": true, "l1_cat_before": 0.3899, "l1_cat_after": 0.0579}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 243, "seconds": 26.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0579, "l1_cat_after": 0.0508, "eye_runs_max_diff": 5.960464477539063e-08}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0508, "l1_cat_after": 0.043}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.1, "device": "cuda", "apart": true, "l1_cat_before": 0.043, "l1_cat_after": 0.0363}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 6.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0363, "l1_cat_after": 0.0322}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0322, "l1_cat_after": 0.0319}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 402, "seconds": 32.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0319, "l1_cat_after": 0.0293}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_04__00000930_005", "plan_made": false, "plan_s": 0.4, "seconds": 164.6}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.9, "device": "cuda", "apart": true, "l1_cat_before": 0.7125, "l1_cat_after": 0.1299}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 251, "seconds": 26.0, "device": "cuda", "apart": true, "l1_cat_before": 0.1299, "l1_cat_after": 0.1187, "eye_runs_max_diff": 1.7881393432617188e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 22.0, "device": "cuda", "apart": true, "l1_cat_before": 0.1187, "l1_cat_after": 0.1035}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.1, "device": "cuda", "apart": true, "l1_cat_before": 0.1035, "l1_cat_after": 0.1}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.1, "device": "cuda", "apart": true, "l1_cat_before": 0.1, "l1_cat_after": 0.0907}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0907, "l1_cat_after": 0.0906}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 550, "seconds": 35.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0906, "l1_cat_after": 0.084}
+{"gpu": 0, "cat": "afhq__pixabay_cat_003972", "plan_made": false, "plan_s": 0.2, "seconds": 169.1}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.2, "device": "cuda", "apart": true, "l1_cat_before": 0.5567, "l1_cat_after": 0.109}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 241, "seconds": 26.9, "device": "cuda", "apart": true, "l1_cat_before": 0.109, "l1_cat_after": 0.1057, "eye_runs_max_diff": 5.960464477539063e-08}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.8, "device": "cuda", "apart": true, "l1_cat_before": 0.1057, "l1_cat_after": 0.0919}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0919, "l1_cat_after": 0.0876}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0876, "l1_cat_after": 0.0775}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0775, "l1_cat_after": 0.0763}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 523, "seconds": 34.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0763, "l1_cat_after": 0.0694}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_03__00000819_028", "plan_made": false, "plan_s": 0.5, "seconds": 168.5}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.6, "device": "cuda", "apart": true, "l1_cat_before": 0.5584, "l1_cat_after": 0.185}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 258, "seconds": 34.9, "device": "cuda", "apart": true, "l1_cat_before": 0.185, "l1_cat_after": 0.1808, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.8, "device": "cuda", "apart": true, "l1_cat_before": 0.1808, "l1_cat_after": 0.1668}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.1, "device": "cuda", "apart": true, "l1_cat_before": 0.1668, "l1_cat_after": 0.1616}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.0, "device": "cuda", "apart": true, "l1_cat_before": 0.1616, "l1_cat_after": 0.1508}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.4, "device": "cuda", "apart": true, "l1_cat_before": 0.1508, "l1_cat_after": 0.15}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 632, "seconds": 35.1, "device": "cuda", "apart": true, "l1_cat_before": 0.15, "l1_cat_after": 0.1388}
+{"gpu": 0, "cat": "cat__CAT_DATASET_01__CAT_00__00000421_025", "plan_made": true, "plan_s": 45.6, "seconds": 221.2}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.7, "device": "cuda", "apart": true, "l1_cat_before": 0.6867, "l1_cat_after": 0.098}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 247, "seconds": 31.9, "device": "cuda", "apart": true, "l1_cat_before": 0.098, "l1_cat_after": 0.0899, "eye_runs_max_diff": 1.7881393432617188e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 22.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0899, "l1_cat_after": 0.0704}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0704, "l1_cat_after": 0.0626}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0626, "l1_cat_after": 0.0545}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0545, "l1_cat_after": 0.0543}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 558, "seconds": 35.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0543, "l1_cat_after": 0.0435}
+{"gpu": 0, "cat": "cat__CAT_DATASET_01__CAT_02__00000581_001", "plan_made": true, "plan_s": 41.4, "seconds": 214.6}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 53.7, "device": "cuda", "apart": true, "l1_cat_before": 0.3803, "l1_cat_after": 0.0927}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 243, "seconds": 31.4, "device": "cuda", "apart": true, "l1_cat_before": 0.0927, "l1_cat_after": 0.0881, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 22.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0881, "l1_cat_after": 0.0771}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0771, "l1_cat_after": 0.0752}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0752, "l1_cat_after": 0.0672}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.4, "device": "cuda", "apart": true, "l1_cat_before": 0.0672, "l1_cat_after": 0.0671}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 517, "seconds": 32.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0671, "l1_cat_after": 0.0619}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_06__00001400_022", "plan_made": false, "plan_s": 0.5, "seconds": 170.3}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.9, "device": "cuda", "apart": true, "l1_cat_before": 0.9104, "l1_cat_after": 0.0698}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 235, "seconds": 26.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0698, "l1_cat_after": 0.0652, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0652, "l1_cat_after": 0.0581}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0581, "l1_cat_after": 0.0499}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0499, "l1_cat_after": 0.0423}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0423, "l1_cat_after": 0.0421}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 529, "seconds": 32.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0421, "l1_cat_after": 0.0302}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_03__00000804_000", "plan_made": false, "plan_s": 0.3, "seconds": 165.9}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.4, "device": "cuda", "apart": true, "l1_cat_before": 0.6536, "l1_cat_after": 0.062}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 232, "seconds": 26.9, "device": "cuda", "apart": true, "l1_cat_before": 0.062, "l1_cat_after": 0.0606, "eye_runs_max_diff": 5.960464477539063e-08}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0606, "l1_cat_after": 0.0521}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0521, "l1_cat_after": 0.0479}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0479, "l1_cat_after": 0.0407}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0407, "l1_cat_after": 0.0405}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 440, "seconds": 33.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0405, "l1_cat_after": 0.0329}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_04__00000940_026", "plan_made": false, "plan_s": 0.4, "seconds": 166.6}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.5, "device": "cuda", "apart": true, "l1_cat_before": 0.6111, "l1_cat_after": 0.0811}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 257, "seconds": 27.4, "device": "cuda", "apart": true, "l1_cat_before": 0.0811, "l1_cat_after": 0.0758, "eye_runs_max_diff": 2.9802322387695312e-08}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0758, "l1_cat_after": 0.0644}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0644, "l1_cat_after": 0.0545}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 8.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0545, "l1_cat_after": 0.0435}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 8.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0435, "l1_cat_after": 0.0433}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 497, "seconds": 39.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0433, "l1_cat_after": 0.0362}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_04__00001069_015", "plan_made": false, "plan_s": 0.4, "seconds": 179.4}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.3, "device": "cuda", "apart": true, "l1_cat_before": 0.5342, "l1_cat_after": 0.1025}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 255, "seconds": 28.7, "device": "cuda", "apart": true, "l1_cat_before": 0.1025, "l1_cat_after": 0.096, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.9, "device": "cuda", "apart": true, "l1_cat_before": 0.096, "l1_cat_after": 0.0861}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0861, "l1_cat_after": 0.0761}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0761, "l1_cat_after": 0.0695}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 8.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0695, "l1_cat_after": 0.0692}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 536, "seconds": 36.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0692, "l1_cat_after": 0.0625}
+{"gpu": 0, "cat": "cat__CAT_DATASET_01__CAT_00__00000327_025", "plan_made": true, "plan_s": 43.7, "seconds": 219.2}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.0, "device": "cuda", "apart": true, "l1_cat_before": 0.4621, "l1_cat_after": 0.0804}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 234, "seconds": 25.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0804, "l1_cat_after": 0.0776, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0776, "l1_cat_after": 0.0653}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0653, "l1_cat_after": 0.0608}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0608, "l1_cat_after": 0.0544}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 5.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0544, "l1_cat_after": 0.054}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 487, "seconds": 33.4, "device": "cuda", "apart": true, "l1_cat_before": 0.054, "l1_cat_after": 0.0466}
+{"gpu": 0, "cat": "afhq__pixabay_cat_000506", "plan_made": false, "plan_s": 0.1, "seconds": 165.1}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.4, "device": "cuda", "apart": true, "l1_cat_before": 0.6508, "l1_cat_after": 0.1102}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 256, "seconds": 26.5, "device": "cuda", "apart": true, "l1_cat_before": 0.1102, "l1_cat_after": 0.105, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.9, "device": "cuda", "apart": true, "l1_cat_before": 0.105, "l1_cat_after": 0.0822}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0822, "l1_cat_after": 0.0747}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.4, "device": "cuda", "apart": true, "l1_cat_before": 0.0747, "l1_cat_after": 0.0633}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 5.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0633, "l1_cat_after": 0.0632}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 532, "seconds": 36.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0632, "l1_cat_after": 0.0524}
+{"gpu": 0, "cat": "cat__CAT_DATASET_01__CAT_02__00000584_005", "plan_made": true, "plan_s": 40.3, "seconds": 210.5}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.6, "device": "cuda", "apart": true, "l1_cat_before": 0.4708, "l1_cat_after": 0.1045}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 239, "seconds": 28.5, "device": "cuda", "apart": true, "l1_cat_before": 0.1045, "l1_cat_after": 0.0995, "eye_runs_max_diff": 2.384185791015625e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 22.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0995, "l1_cat_after": 0.0861}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0861, "l1_cat_after": 0.0804}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0804, "l1_cat_after": 0.0751}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0751, "l1_cat_after": 0.0749}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 562, "seconds": 41.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0749, "l1_cat_after": 0.0678}
+{"gpu": 0, "cat": "afhq__pixabay_cat_003462", "plan_made": false, "plan_s": 0.2, "seconds": 177.4}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.7, "device": "cuda", "apart": true, "l1_cat_before": 0.5195, "l1_cat_after": 0.1394}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 262, "seconds": 30.4, "device": "cuda", "apart": true, "l1_cat_before": 0.1394, "l1_cat_after": 0.1326, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 22.0, "device": "cuda", "apart": true, "l1_cat_before": 0.1326, "l1_cat_after": 0.12}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.3, "device": "cuda", "apart": true, "l1_cat_before": 0.12, "l1_cat_after": 0.1157}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.1, "device": "cuda", "apart": true, "l1_cat_before": 0.1157, "l1_cat_after": 0.1089}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.5, "device": "cuda", "apart": true, "l1_cat_before": 0.1089, "l1_cat_after": 0.1085}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 568, "seconds": 33.8, "device": "cuda", "apart": true, "l1_cat_before": 0.1085, "l1_cat_after": 0.0994}
+{"gpu": 0, "cat": "afhq__pixabay_cat_000891", "plan_made": false, "plan_s": 0.1, "seconds": 172.8}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 53.6, "device": "cuda", "apart": true, "l1_cat_before": 0.6478, "l1_cat_after": 0.0931}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 250, "seconds": 28.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0931, "l1_cat_after": 0.0906, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0906, "l1_cat_after": 0.0796}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0796, "l1_cat_after": 0.0698}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 6.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0698, "l1_cat_after": 0.0625}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0625, "l1_cat_after": 0.0623}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 515, "seconds": 33.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0623, "l1_cat_after": 0.0527}
+{"gpu": 0, "cat": "cat__CAT_DATASET_01__CAT_02__00000647_020", "plan_made": true, "plan_s": 48.0, "seconds": 213.9}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 53.9, "device": "cuda", "apart": true, "l1_cat_before": 0.3146, "l1_cat_after": 0.0744}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 259, "seconds": 30.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0744, "l1_cat_after": 0.0658, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0658, "l1_cat_after": 0.0584}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0584, "l1_cat_after": 0.0558}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0558, "l1_cat_after": 0.0504}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.4, "device": "cuda", "apart": true, "l1_cat_before": 0.0504, "l1_cat_after": 0.0499}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 369, "seconds": 34.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0499, "l1_cat_after": 0.046}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_04__00001057_023", "plan_made": false, "plan_s": 0.4, "seconds": 171.0}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.4, "device": "cuda", "apart": true, "l1_cat_before": 0.4893, "l1_cat_after": 0.1263}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 247, "seconds": 27.6, "device": "cuda", "apart": true, "l1_cat_before": 0.1263, "l1_cat_after": 0.1209, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.8, "device": "cuda", "apart": true, "l1_cat_before": 0.1209, "l1_cat_after": 0.1068}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.2, "device": "cuda", "apart": true, "l1_cat_before": 0.1068, "l1_cat_after": 0.0962}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0962, "l1_cat_after": 0.0872}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0872, "l1_cat_after": 0.0864}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 484, "seconds": 35.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0864, "l1_cat_after": 0.0804}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_03__00000832_024", "plan_made": false, "plan_s": 0.3, "seconds": 169.3}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 55.0, "device": "cuda", "apart": true, "l1_cat_before": 0.5341, "l1_cat_after": 0.133}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 239, "seconds": 36.5, "device": "cuda", "apart": true, "l1_cat_before": 0.133, "l1_cat_after": 0.1256, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 22.0, "device": "cuda", "apart": true, "l1_cat_before": 0.1256, "l1_cat_after": 0.1156}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.3, "device": "cuda", "apart": true, "l1_cat_before": 0.1156, "l1_cat_after": 0.1102}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.1, "device": "cuda", "apart": true, "l1_cat_before": 0.1102, "l1_cat_after": 0.1024}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.5, "device": "cuda", "apart": true, "l1_cat_before": 0.1024, "l1_cat_after": 0.102}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 551, "seconds": 36.0, "device": "cuda", "apart": true, "l1_cat_before": 0.102, "l1_cat_after": 0.0961}
+{"gpu": 0, "cat": "afhq__pixabay_cat_004382", "plan_made": false, "plan_s": 0.2, "seconds": 180.0}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 53.8, "device": "cuda", "apart": true, "l1_cat_before": 0.4412, "l1_cat_after": 0.0917}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 228, "seconds": 27.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0917, "l1_cat_after": 0.0892, "eye_runs_max_diff": 1.7881393432617188e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0892, "l1_cat_after": 0.0748}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0748, "l1_cat_after": 0.0698}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0698, "l1_cat_after": 0.0628}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0628, "l1_cat_after": 0.0626}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 481, "seconds": 34.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0626, "l1_cat_after": 0.0557}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_06__00001344_014", "plan_made": false, "plan_s": 0.5, "seconds": 168.1}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.1, "device": "cuda", "apart": true, "l1_cat_before": 0.4313, "l1_cat_after": 0.0859}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 224, "seconds": 26.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0859, "l1_cat_after": 0.0839, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0839, "l1_cat_after": 0.0731}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0731, "l1_cat_after": 0.0661}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0661, "l1_cat_after": 0.0579}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0579, "l1_cat_after": 0.0576}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 433, "seconds": 33.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0576, "l1_cat_after": 0.0512}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_03__00000858_029", "plan_made": false, "plan_s": 0.3, "seconds": 166.1}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 55.1, "device": "cuda", "apart": true, "l1_cat_before": 0.5661, "l1_cat_after": 0.1079}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 281, "seconds": 32.9, "device": "cuda", "apart": true, "l1_cat_before": 0.1079, "l1_cat_after": 0.0983, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 22.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0983, "l1_cat_after": 0.0847}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.4, "device": "cuda", "apart": true, "l1_cat_before": 0.0847, "l1_cat_after": 0.0793}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0793, "l1_cat_after": 0.069}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.4, "device": "cuda", "apart": true, "l1_cat_before": 0.069, "l1_cat_after": 0.0686}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 616, "seconds": 32.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0686, "l1_cat_after": 0.0614}
+{"gpu": 0, "cat": "afhq__pixabay_cat_000043", "plan_made": false, "plan_s": 0.0, "seconds": 175.0}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.8, "device": "cuda", "apart": true, "l1_cat_before": 0.8572, "l1_cat_after": 0.1148}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 242, "seconds": 26.6, "device": "cuda", "apart": true, "l1_cat_before": 0.1148, "l1_cat_after": 0.1132, "eye_runs_max_diff": 5.960464477539063e-08}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 22.0, "device": "cuda", "apart": true, "l1_cat_before": 0.1132, "l1_cat_after": 0.0973}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0973, "l1_cat_after": 0.0882}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0882, "l1_cat_after": 0.081}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.6, "device": "cuda", "apart": true, "l1_cat_before": 0.081, "l1_cat_after": 0.081}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 546, "seconds": 33.4, "device": "cuda", "apart": true, "l1_cat_before": 0.081, "l1_cat_after": 0.069}
+{"gpu": 0, "cat": "cat__CAT_DATASET_01__CAT_02__00000641_005", "plan_made": true, "plan_s": 38.1, "seconds": 204.6}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.0, "device": "cuda", "apart": true, "l1_cat_before": 0.481, "l1_cat_after": 0.0901}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 242, "seconds": 26.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0901, "l1_cat_after": 0.0861, "eye_runs_max_diff": 1.7881393432617188e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 22.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0861, "l1_cat_after": 0.0688}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.4, "device": "cuda", "apart": true, "l1_cat_before": 0.0688, "l1_cat_after": 0.066}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.0, "device": "cuda", "apart": true, "l1_cat_before": 0.066, "l1_cat_after": 0.0566}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0566, "l1_cat_after": 0.0564}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 435, "seconds": 34.4, "device": "cuda", "apart": true, "l1_cat_before": 0.0564, "l1_cat_after": 0.0499}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_03__00000837_015", "plan_made": false, "plan_s": 0.3, "seconds": 167.2}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.6, "device": "cuda", "apart": true, "l1_cat_before": 0.4154, "l1_cat_after": 0.07}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 220, "seconds": 26.2, "device": "cuda", "apart": true, "l1_cat_before": 0.07, "l1_cat_after": 0.0681, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0681, "l1_cat_after": 0.057}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.1, "device": "cuda", "apart": true, "l1_cat_before": 0.057, "l1_cat_after": 0.0507}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 6.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0507, "l1_cat_after": 0.0415}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0415, "l1_cat_after": 0.0415}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 453, "seconds": 33.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0415, "l1_cat_after": 0.0354}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_04__00001082_025", "plan_made": false, "plan_s": 0.4, "seconds": 166.0}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.2, "device": "cuda", "apart": true, "l1_cat_before": 0.5698, "l1_cat_after": 0.1335}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 251, "seconds": 27.1, "device": "cuda", "apart": true, "l1_cat_before": 0.1335, "l1_cat_after": 0.1219, "eye_runs_max_diff": 8.940696716308594e-08}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.9, "device": "cuda", "apart": true, "l1_cat_before": 0.1219, "l1_cat_after": 0.1053}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.5, "device": "cuda", "apart": true, "l1_cat_before": 0.1053, "l1_cat_after": 0.1007}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 8.0, "device": "cuda", "apart": true, "l1_cat_before": 0.1007, "l1_cat_after": 0.0869}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 8.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0869, "l1_cat_after": 0.0863}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 502, "seconds": 35.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0863, "l1_cat_after": 0.0777}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_05__00001141_020", "plan_made": false, "plan_s": 0.4, "seconds": 173.7}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.8, "device": "cuda", "apart": true, "l1_cat_before": 0.4823, "l1_cat_after": 0.0848}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 254, "seconds": 29.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0848, "l1_cat_after": 0.0792, "eye_runs_max_diff": 8.940696716308594e-08}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 22.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0792, "l1_cat_after": 0.0679}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0679, "l1_cat_after": 0.0633}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0633, "l1_cat_after": 0.0555}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0555, "l1_cat_after": 0.0549}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 604, "seconds": 32.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0549, "l1_cat_after": 0.0473}
+{"gpu": 0, "cat": "afhq__pixabay_cat_004656", "plan_made": false, "plan_s": 0.2, "seconds": 169.9}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.2, "device": "cuda", "apart": true, "l1_cat_before": 0.5033, "l1_cat_after": 0.0733}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 239, "seconds": 30.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0733, "l1_cat_after": 0.0698, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0698, "l1_cat_after": 0.0599}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0599, "l1_cat_after": 0.055}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.0, "device": "cuda", "apart": true, "l1_cat_before": 0.055, "l1_cat_after": 0.0473}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.4, "device": "cuda", "apart": true, "l1_cat_before": 0.0473, "l1_cat_after": 0.0471}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 458, "seconds": 34.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0471, "l1_cat_after": 0.0392}
+{"gpu": 0, "cat": "cat__CAT_DATASET_01__CAT_01__00000115_018", "plan_made": true, "plan_s": 41.2, "seconds": 210.7}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 52.9, "device": "cuda", "apart": true, "l1_cat_before": 0.7062, "l1_cat_after": 0.1109}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 209, "seconds": 26.8, "device": "cuda", "apart": true, "l1_cat_before": 0.1109, "l1_cat_after": 0.1093, "eye_runs_max_diff": 5.960464477539063e-08}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.4, "device": "cuda", "apart": true, "l1_cat_before": 0.1093, "l1_cat_after": 0.0871}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0871, "l1_cat_after": 0.0796}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 6.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0796, "l1_cat_after": 0.0691}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0691, "l1_cat_after": 0.0682}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 368, "seconds": 32.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0682, "l1_cat_after": 0.0636}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_04__00000974_020", "plan_made": false, "plan_s": 0.3, "seconds": 163.4}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 53.2, "device": "cuda", "apart": true, "l1_cat_before": 0.7109, "l1_cat_after": 0.111}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 219, "seconds": 28.9, "device": "cuda", "apart": true, "l1_cat_before": 0.111, "l1_cat_after": 0.1091, "eye_runs_max_diff": 1.7881393432617188e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.4, "device": "cuda", "apart": true, "l1_cat_before": 0.1091, "l1_cat_after": 0.0969}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0969, "l1_cat_after": 0.0841}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 6.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0841, "l1_cat_after": 0.0742}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0742, "l1_cat_after": 0.0738}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 307, "seconds": 34.4, "device": "cuda", "apart": true, "l1_cat_before": 0.0738, "l1_cat_after": 0.0687}
+{"gpu": 0, "cat": "cat__CAT_DATASET_01__CAT_00__00000008_002", "plan_made": true, "plan_s": 40.8, "seconds": 207.3}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.4, "device": "cuda", "apart": true, "l1_cat_before": 0.4513, "l1_cat_after": 0.1212}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 241, "seconds": 29.6, "device": "cuda", "apart": true, "l1_cat_before": 0.1212, "l1_cat_after": 0.1166, "eye_runs_max_diff": 1.7881393432617188e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 22.0, "device": "cuda", "apart": true, "l1_cat_before": 0.1166, "l1_cat_after": 0.1057}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.4, "device": "cuda", "apart": true, "l1_cat_before": 0.1057, "l1_cat_after": 0.1036}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.0, "device": "cuda", "apart": true, "l1_cat_before": 0.1036, "l1_cat_after": 0.0977}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 5.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0977, "l1_cat_after": 0.0974}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 480, "seconds": 35.4, "device": "cuda", "apart": true, "l1_cat_before": 0.0974, "l1_cat_after": 0.0945}
+{"gpu": 0, "cat": "afhq__pixabay_cat_002218", "plan_made": false, "plan_s": 0.1, "seconds": 172.7}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 53.9, "device": "cuda", "apart": true, "l1_cat_before": 0.578, "l1_cat_after": 0.1178}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 218, "seconds": 28.0, "device": "cuda", "apart": true, "l1_cat_before": 0.1178, "l1_cat_after": 0.1166, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.8, "device": "cuda", "apart": true, "l1_cat_before": 0.1166, "l1_cat_after": 0.1}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.2, "device": "cuda", "apart": true, "l1_cat_before": 0.1, "l1_cat_after": 0.0967}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 6.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0967, "l1_cat_after": 0.0893}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0893, "l1_cat_after": 0.0888}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 489, "seconds": 33.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0888, "l1_cat_after": 0.0841}
+{"gpu": 0, "cat": "afhq__pixabay_cat_003353", "plan_made": false, "plan_s": 0.2, "seconds": 167.3}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.0, "device": "cuda", "apart": true, "l1_cat_before": 0.5848, "l1_cat_after": 0.1287}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 243, "seconds": 38.3, "device": "cuda", "apart": true, "l1_cat_before": 0.1287, "l1_cat_after": 0.1186, "eye_runs_max_diff": 5.960464477539063e-08}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.9, "device": "cuda", "apart": true, "l1_cat_before": 0.1186, "l1_cat_after": 0.0969}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0969, "l1_cat_after": 0.0927}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0927, "l1_cat_after": 0.0803}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0803, "l1_cat_after": 0.0798}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 525, "seconds": 35.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0798, "l1_cat_after": 0.0678}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_05__00001224_006", "plan_made": false, "plan_s": 0.4, "seconds": 179.5}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.2, "device": "cuda", "apart": true, "l1_cat_before": 0.6914, "l1_cat_after": 0.0963}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 252, "seconds": 25.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0963, "l1_cat_after": 0.0937, "eye_runs_max_diff": 5.960464477539063e-08}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0937, "l1_cat_after": 0.0817}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0817, "l1_cat_after": 0.0746}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0746, "l1_cat_after": 0.0665}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0665, "l1_cat_after": 0.066}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 497, "seconds": 33.5, "device": "cuda", "apart": true, "l1_cat_before": 0.066, "l1_cat_after": 0.0562}
+{"gpu": 0, "cat": "cat__CAT_DATASET_01__CAT_01__00000131_016", "plan_made": true, "plan_s": 43.1, "seconds": 208.1}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.8, "device": "cuda", "apart": true, "l1_cat_before": 0.4355, "l1_cat_after": 0.0972}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 246, "seconds": 25.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0972, "l1_cat_after": 0.095, "eye_runs_max_diff": 1.7881393432617188e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.9, "device": "cuda", "apart": true, "l1_cat_before": 0.095, "l1_cat_after": 0.0875}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0875, "l1_cat_after": 0.0821}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0821, "l1_cat_after": 0.0761}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0761, "l1_cat_after": 0.0758}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 514, "seconds": 34.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0758, "l1_cat_after": 0.0716}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_04__00001016_006", "plan_made": false, "plan_s": 0.4, "seconds": 167.4}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.8, "device": "cuda", "apart": true, "l1_cat_before": 0.3694, "l1_cat_after": 0.0608}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 242, "seconds": 25.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0608, "l1_cat_after": 0.0597, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 22.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0597, "l1_cat_after": 0.0515}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0515, "l1_cat_after": 0.0483}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0483, "l1_cat_after": 0.0433}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0433, "l1_cat_after": 0.0431}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 554, "seconds": 33.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0431, "l1_cat_after": 0.0381}
+{"gpu": 0, "cat": "afhq__pixabay_cat_004550", "plan_made": false, "plan_s": 0.2, "seconds": 166.8}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 53.7, "device": "cuda", "apart": true, "l1_cat_before": 0.6317, "l1_cat_after": 0.0998}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 246, "seconds": 25.4, "device": "cuda", "apart": true, "l1_cat_before": 0.0998, "l1_cat_after": 0.0945, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0945, "l1_cat_after": 0.0778}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0778, "l1_cat_after": 0.0699}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0699, "l1_cat_after": 0.0621}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0621, "l1_cat_after": 0.0616}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 529, "seconds": 35.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0616, "l1_cat_after": 0.0525}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_04__00001074_006", "plan_made": false, "plan_s": 0.4, "seconds": 166.9}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.4, "device": "cuda", "apart": true, "l1_cat_before": 0.6837, "l1_cat_after": 0.0983}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 232, "seconds": 26.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0983, "l1_cat_after": 0.0971, "eye_runs_max_diff": 5.960464477539063e-08}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0971, "l1_cat_after": 0.0875}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0875, "l1_cat_after": 0.0789}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 6.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0789, "l1_cat_after": 0.0715}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.4, "device": "cuda", "apart": true, "l1_cat_before": 0.0715, "l1_cat_after": 0.0713}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 490, "seconds": 34.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0713, "l1_cat_after": 0.0637}
+{"gpu": 0, "cat": "cat__CAT_DATASET_01__CAT_01__00000292_014", "plan_made": true, "plan_s": 39.6, "seconds": 205.7}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.5, "device": "cuda", "apart": true, "l1_cat_before": 0.4659, "l1_cat_after": 0.1011}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 232, "seconds": 25.6, "device": "cuda", "apart": true, "l1_cat_before": 0.1011, "l1_cat_after": 0.0983, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 22.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0983, "l1_cat_after": 0.0847}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0847, "l1_cat_after": 0.0795}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0795, "l1_cat_after": 0.0719}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0719, "l1_cat_after": 0.0716}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 511, "seconds": 32.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0716, "l1_cat_after": 0.0658}
+{"gpu": 0, "cat": "afhq__pixabay_cat_000869", "plan_made": false, "plan_s": 0.1, "seconds": 165.1}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.0, "device": "cuda", "apart": true, "l1_cat_before": 0.3261, "l1_cat_after": 0.1104}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 218, "seconds": 28.8, "device": "cuda", "apart": true, "l1_cat_before": 0.1104, "l1_cat_after": 0.1085, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.8, "device": "cuda", "apart": true, "l1_cat_before": 0.1085, "l1_cat_after": 0.0983}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0983, "l1_cat_after": 0.0959}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0959, "l1_cat_after": 0.0902}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0902, "l1_cat_after": 0.0896}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 535, "seconds": 35.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0896, "l1_cat_after": 0.0832}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_03__00000877_015", "plan_made": false, "plan_s": 0.3, "seconds": 170.1}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 53.9, "device": "cuda", "apart": true, "l1_cat_before": 0.591, "l1_cat_after": 0.1245}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 230, "seconds": 26.1, "device": "cuda", "apart": true, "l1_cat_before": 0.1245, "l1_cat_after": 0.1208, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.7, "device": "cuda", "apart": true, "l1_cat_before": 0.1208, "l1_cat_after": 0.1059}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.1, "device": "cuda", "apart": true, "l1_cat_before": 0.1059, "l1_cat_after": 0.0988}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0988, "l1_cat_after": 0.0886}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0886, "l1_cat_after": 0.0881}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 509, "seconds": 35.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0881, "l1_cat_after": 0.0822}
+{"gpu": 0, "cat": "afhq__pixabay_cat_001292", "plan_made": false, "plan_s": 0.1, "seconds": 166.9}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.8, "device": "cuda", "apart": true, "l1_cat_before": 0.7044, "l1_cat_after": 0.0945}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 235, "seconds": 31.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0945, "l1_cat_after": 0.0924, "eye_runs_max_diff": 5.960464477539063e-08}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0924, "l1_cat_after": 0.0823}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0823, "l1_cat_after": 0.074}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.1, "device": "cuda", "apart": true, "l1_cat_before": 0.074, "l1_cat_after": 0.0633}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0633, "l1_cat_after": 0.063}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 604, "seconds": 33.6, "device": "cuda", "apart": true, "l1_cat_before": 0.063, "l1_cat_after": 0.0501}
+{"gpu": 0, "cat": "afhq__pixabay_cat_001819", "plan_made": false, "plan_s": 0.1, "seconds": 172.1}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.5, "device": "cuda", "apart": true, "l1_cat_before": 0.621, "l1_cat_after": 0.0803}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 251, "seconds": 32.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0803, "l1_cat_after": 0.0745, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 22.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0745, "l1_cat_after": 0.0626}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0626, "l1_cat_after": 0.0577}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0577, "l1_cat_after": 0.0504}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0504, "l1_cat_after": 0.0502}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 485, "seconds": 34.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0502, "l1_cat_after": 0.0445}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_05__00001125_010", "plan_made": false, "plan_s": 0.4, "seconds": 173.7}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.3, "device": "cuda", "apart": true, "l1_cat_before": 0.6629, "l1_cat_after": 0.1079}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 225, "seconds": 30.4, "device": "cuda", "apart": true, "l1_cat_before": 0.1079, "l1_cat_after": 0.1044, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.8, "device": "cuda", "apart": true, "l1_cat_before": 0.1044, "l1_cat_after": 0.0918}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0918, "l1_cat_after": 0.0864}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0864, "l1_cat_after": 0.08}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.4, "device": "cuda", "apart": true, "l1_cat_before": 0.08, "l1_cat_after": 0.0798}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 490, "seconds": 35.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0798, "l1_cat_after": 0.0701}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_05__00001237_021", "plan_made": false, "plan_s": 0.5, "seconds": 172.6}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.2, "device": "cuda", "apart": true, "l1_cat_before": 0.482, "l1_cat_after": 0.0768}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 238, "seconds": 26.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0768, "l1_cat_after": 0.0751, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0751, "l1_cat_after": 0.0627}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0627, "l1_cat_after": 0.0587}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0587, "l1_cat_after": 0.0488}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0488, "l1_cat_after": 0.0487}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 464, "seconds": 32.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0487, "l1_cat_after": 0.0417}
+{"gpu": 0, "cat": "cat__CAT_DATASET_01__CAT_02__00000547_000", "plan_made": true, "plan_s": 39.9, "seconds": 204.2}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 53.8, "device": "cuda", "apart": true, "l1_cat_before": 0.7449, "l1_cat_after": 0.0754}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 220, "seconds": 25.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0754, "l1_cat_after": 0.0741, "eye_runs_max_diff": 4.470348358154297e-08}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0741, "l1_cat_after": 0.0592}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0592, "l1_cat_after": 0.053}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 6.8, "device": "cuda", "apart": true, "l1_cat_before": 0.053, "l1_cat_after": 0.0438}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0438, "l1_cat_after": 0.0437}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 507, "seconds": 33.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0437, "l1_cat_after": 0.0354}
+{"gpu": 0, "cat": "cat__CAT_DATASET_01__CAT_00__00000049_012", "plan_made": true, "plan_s": 40.8, "seconds": 203.7}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 53.7, "device": "cuda", "apart": true, "l1_cat_before": 0.6156, "l1_cat_after": 0.1129}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 254, "seconds": 27.9, "device": "cuda", "apart": true, "l1_cat_before": 0.1129, "l1_cat_after": 0.1065, "eye_runs_max_diff": 8.940696716308594e-08}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.7, "device": "cuda", "apart": true, "l1_cat_before": 0.1065, "l1_cat_after": 0.0927}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0927, "l1_cat_after": 0.086}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 6.9, "device": "cuda", "apart": true, "l1_cat_before": 0.086, "l1_cat_after": 0.0757}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0757, "l1_cat_after": 0.0752}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 395, "seconds": 32.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0752, "l1_cat_after": 0.0673}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_05__00001271_022", "plan_made": false, "plan_s": 0.4, "seconds": 166.4}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.0, "device": "cuda", "apart": true, "l1_cat_before": 0.4717, "l1_cat_after": 0.0685}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 248, "seconds": 29.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0685, "l1_cat_after": 0.0659, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0659, "l1_cat_after": 0.0576}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0576, "l1_cat_after": 0.051}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.0, "device": "cuda", "apart": true, "l1_cat_before": 0.051, "l1_cat_after": 0.046}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 5.3, "device": "cuda", "apart": true, "l1_cat_before": 0.046, "l1_cat_after": 0.0459}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 427, "seconds": 33.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0459, "l1_cat_after": 0.0397}
+{"gpu": 0, "cat": "cat__CAT_DATASET_01__CAT_00__00000352_002", "plan_made": true, "plan_s": 43.9, "seconds": 213.3}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.7, "device": "cuda", "apart": true, "l1_cat_before": 0.6456, "l1_cat_after": 0.1252}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 253, "seconds": 28.2, "device": "cuda", "apart": true, "l1_cat_before": 0.1252, "l1_cat_after": 0.1176, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.9, "device": "cuda", "apart": true, "l1_cat_before": 0.1176, "l1_cat_after": 0.1}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.2, "device": "cuda", "apart": true, "l1_cat_before": 0.1, "l1_cat_after": 0.0954}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0954, "l1_cat_after": 0.0854}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0854, "l1_cat_after": 0.0849}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 504, "seconds": 32.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0849, "l1_cat_after": 0.0746}
+{"gpu": 0, "cat": "afhq__pixabay_cat_004214", "plan_made": false, "plan_s": 0.3, "seconds": 168.0}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 53.9, "device": "cuda", "apart": true, "l1_cat_before": 0.6825, "l1_cat_after": 0.0997}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 222, "seconds": 36.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0997, "l1_cat_after": 0.0979, "eye_runs_max_diff": 5.960464477539063e-08}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0979, "l1_cat_after": 0.0846}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0846, "l1_cat_after": 0.077}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 6.9, "device": "cuda", "apart": true, "l1_cat_before": 0.077, "l1_cat_after": 0.067}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.5, "device": "cuda", "apart": true, "l1_cat_before": 0.067, "l1_cat_after": 0.0667}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 475, "seconds": 34.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0667, "l1_cat_after": 0.0581}
+{"gpu": 0, "cat": "afhq__pixabay_cat_004412", "plan_made": false, "plan_s": 0.2, "seconds": 176.8}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.3, "device": "cuda", "apart": true, "l1_cat_before": 0.5507, "l1_cat_after": 0.1268}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 221, "seconds": 28.5, "device": "cuda", "apart": true, "l1_cat_before": 0.1268, "l1_cat_after": 0.1224, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 22.1, "device": "cuda", "apart": true, "l1_cat_before": 0.1224, "l1_cat_after": 0.1038}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.5, "device": "cuda", "apart": true, "l1_cat_before": 0.1038, "l1_cat_after": 0.099}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.1, "device": "cuda", "apart": true, "l1_cat_before": 0.099, "l1_cat_after": 0.086}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.6, "device": "cuda", "apart": true, "l1_cat_before": 0.086, "l1_cat_after": 0.0856}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 517, "seconds": 34.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0856, "l1_cat_after": 0.0769}
+{"gpu": 0, "cat": "afhq__pixabay_cat_003231", "plan_made": false, "plan_s": 0.2, "seconds": 169.7}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.1, "device": "cuda", "apart": true, "l1_cat_before": 0.5831, "l1_cat_after": 0.1375}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 233, "seconds": 29.9, "device": "cuda", "apart": true, "l1_cat_before": 0.1375, "l1_cat_after": 0.1309, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.8, "device": "cuda", "apart": true, "l1_cat_before": 0.1309, "l1_cat_after": 0.1156}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.1, "device": "cuda", "apart": true, "l1_cat_before": 0.1156, "l1_cat_after": 0.1111}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.0, "device": "cuda", "apart": true, "l1_cat_before": 0.1111, "l1_cat_after": 0.0997}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.4, "device": "cuda", "apart": true, "l1_cat_before": 0.0997, "l1_cat_after": 0.0994}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 517, "seconds": 34.4, "device": "cuda", "apart": true, "l1_cat_before": 0.0994, "l1_cat_after": 0.0917}
+{"gpu": 0, "cat": "afhq__pixabay_cat_003668", "plan_made": false, "plan_s": 0.2, "seconds": 170.2}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 55.0, "device": "cuda", "apart": true, "l1_cat_before": 0.7606, "l1_cat_after": 0.1092}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 242, "seconds": 25.9, "device": "cuda", "apart": true, "l1_cat_before": 0.1092, "l1_cat_after": 0.1027, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.9, "device": "cuda", "apart": true, "l1_cat_before": 0.1027, "l1_cat_after": 0.0877}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0877, "l1_cat_after": 0.0819}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0819, "l1_cat_after": 0.0734}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0734, "l1_cat_after": 0.0723}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 534, "seconds": 32.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0723, "l1_cat_after": 0.064}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_03__00000801_025", "plan_made": false, "plan_s": 0.3, "seconds": 166.2}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.7, "device": "cuda", "apart": true, "l1_cat_before": 0.7706, "l1_cat_after": 0.0768}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 252, "seconds": 26.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0768, "l1_cat_after": 0.0756, "eye_runs_max_diff": 2.9802322387695312e-08}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0756, "l1_cat_after": 0.0661}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0661, "l1_cat_after": 0.0571}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0571, "l1_cat_after": 0.0484}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0484, "l1_cat_after": 0.048}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 477, "seconds": 32.6, "device": "cuda", "apart": true, "l1_cat_before": 0.048, "l1_cat_after": 0.0407}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_05__00001211_004", "plan_made": false, "plan_s": 0.4, "seconds": 166.2}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.3, "device": "cuda", "apart": true, "l1_cat_before": 0.5496, "l1_cat_after": 0.1089}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 244, "seconds": 28.0, "device": "cuda", "apart": true, "l1_cat_before": 0.1089, "l1_cat_after": 0.1069, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.9, "device": "cuda", "apart": true, "l1_cat_before": 0.1069, "l1_cat_after": 0.0921}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0921, "l1_cat_after": 0.0875}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.4, "device": "cuda", "apart": true, "l1_cat_before": 0.0875, "l1_cat_after": 0.08}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.6, "device": "cuda", "apart": true, "l1_cat_before": 0.08, "l1_cat_after": 0.0797}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 574, "seconds": 35.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0797, "l1_cat_after": 0.0697}
+{"gpu": 0, "cat": "afhq__pixabay_cat_002362", "plan_made": false, "plan_s": 0.2, "seconds": 170.1}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.8, "device": "cuda", "apart": true, "l1_cat_before": 0.903, "l1_cat_after": 0.0713}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 254, "seconds": 27.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0713, "l1_cat_after": 0.071, "eye_runs_max_diff": 7.450580596923828e-09}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.7, "device": "cuda", "apart": true, "l1_cat_before": 0.071, "l1_cat_after": 0.0594}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0594, "l1_cat_after": 0.0514}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 6.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0514, "l1_cat_after": 0.0429}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0429, "l1_cat_after": 0.0429}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 520, "seconds": 33.4, "device": "cuda", "apart": true, "l1_cat_before": 0.0429, "l1_cat_after": 0.0325}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_04__00001045_029", "plan_made": false, "plan_s": 0.3, "seconds": 167.5}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.5, "device": "cuda", "apart": true, "l1_cat_before": 0.5681, "l1_cat_after": 0.0906}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 236, "seconds": 31.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0906, "l1_cat_after": 0.0853, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0853, "l1_cat_after": 0.0755}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0755, "l1_cat_after": 0.0729}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0729, "l1_cat_after": 0.0657}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0657, "l1_cat_after": 0.0654}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 545, "seconds": 33.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0654, "l1_cat_after": 0.0574}
+{"gpu": 0, "cat": "afhq__flickr_cat_000290", "plan_made": false, "plan_s": 0.0, "seconds": 171.9}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 53.7, "device": "cuda", "apart": true, "l1_cat_before": 0.6079, "l1_cat_after": 0.0991}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 246, "seconds": 26.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0991, "l1_cat_after": 0.0941, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0941, "l1_cat_after": 0.0809}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0809, "l1_cat_after": 0.0745}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0745, "l1_cat_after": 0.0628}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0628, "l1_cat_after": 0.0624}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 472, "seconds": 32.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0624, "l1_cat_after": 0.0552}
+{"gpu": 0, "cat": "cat__CAT_DATASET_01__CAT_01__00000113_024", "plan_made": true, "plan_s": 46.7, "seconds": 210.7}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 53.4, "device": "cuda", "apart": true, "l1_cat_before": 0.6365, "l1_cat_after": 0.1215}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 250, "seconds": 27.4, "device": "cuda", "apart": true, "l1_cat_before": 0.1215, "l1_cat_after": 0.1153, "eye_runs_max_diff": 1.7881393432617188e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.6, "device": "cuda", "apart": true, "l1_cat_before": 0.1153, "l1_cat_after": 0.0949}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0949, "l1_cat_after": 0.0849}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 6.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0849, "l1_cat_after": 0.0709}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0709, "l1_cat_after": 0.0697}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 521, "seconds": 33.4, "device": "cuda", "apart": true, "l1_cat_before": 0.0697, "l1_cat_after": 0.0604}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_03__00000822_023", "plan_made": false, "plan_s": 0.2, "seconds": 165.9}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.6, "device": "cuda", "apart": true, "l1_cat_before": 0.8574, "l1_cat_after": 0.0937}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 249, "seconds": 25.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0937, "l1_cat_after": 0.0851, "eye_runs_max_diff": 1.7881393432617188e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0851, "l1_cat_after": 0.0735}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0735, "l1_cat_after": 0.0639}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0639, "l1_cat_after": 0.0544}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0544, "l1_cat_after": 0.0533}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 534, "seconds": 33.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0533, "l1_cat_after": 0.041}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_05__00001207_022", "plan_made": false, "plan_s": 0.4, "seconds": 166.4}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.8, "device": "cuda", "apart": true, "l1_cat_before": 0.708, "l1_cat_after": 0.1064}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 244, "seconds": 36.6, "device": "cuda", "apart": true, "l1_cat_before": 0.1064, "l1_cat_after": 0.1047, "eye_runs_max_diff": 5.960464477539063e-08}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 22.0, "device": "cuda", "apart": true, "l1_cat_before": 0.1047, "l1_cat_after": 0.0918}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.4, "device": "cuda", "apart": true, "l1_cat_before": 0.0918, "l1_cat_after": 0.0865}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0865, "l1_cat_after": 0.0777}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0777, "l1_cat_after": 0.0773}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 510, "seconds": 34.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0773, "l1_cat_after": 0.0676}
+{"gpu": 0, "cat": "afhq__pixabay_cat_001676", "plan_made": false, "plan_s": 0.1, "seconds": 178.5}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.5, "device": "cuda", "apart": true, "l1_cat_before": 0.7172, "l1_cat_after": 0.1068}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 279, "seconds": 27.3, "device": "cuda", "apart": true, "l1_cat_before": 0.1068, "l1_cat_after": 0.0922, "eye_runs_max_diff": 1.7881393432617188e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 22.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0922, "l1_cat_after": 0.075}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.1, "device": "cuda", "apart": true, "l1_cat_before": 0.075, "l1_cat_after": 0.0674}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0674, "l1_cat_after": 0.0539}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0539, "l1_cat_after": 0.0537}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 530, "seconds": 33.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0537, "l1_cat_after": 0.0433}
+{"gpu": 0, "cat": "cat__CAT_DATASET_01__CAT_00__00000382_010", "plan_made": true, "plan_s": 45.7, "seconds": 213.0}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 55.2, "device": "cuda", "apart": true, "l1_cat_before": 0.5953, "l1_cat_after": 0.0702}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 251, "seconds": 25.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0702, "l1_cat_after": 0.0655, "eye_runs_max_diff": 4.470348358154297e-08}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0655, "l1_cat_after": 0.0567}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0567, "l1_cat_after": 0.0527}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0527, "l1_cat_after": 0.0452}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0452, "l1_cat_after": 0.0449}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 516, "seconds": 33.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0449, "l1_cat_after": 0.0388}
+{"gpu": 0, "cat": "cat__CAT_DATASET_01__CAT_02__00000601_007", "plan_made": true, "plan_s": 44.5, "seconds": 210.3}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 53.4, "device": "cuda", "apart": true, "l1_cat_before": 0.5698, "l1_cat_after": 0.1086}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 251, "seconds": 26.0, "device": "cuda", "apart": true, "l1_cat_before": 0.1086, "l1_cat_after": 0.0933, "eye_runs_max_diff": 2.9802322387695312e-08}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0933, "l1_cat_after": 0.0736}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0736, "l1_cat_after": 0.0692}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 6.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0692, "l1_cat_after": 0.0592}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0592, "l1_cat_after": 0.0584}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 556, "seconds": 34.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0584, "l1_cat_after": 0.0528}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_04__00001031_014", "plan_made": false, "plan_s": 0.4, "seconds": 165.2}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.1, "device": "cuda", "apart": true, "l1_cat_before": 0.3834, "l1_cat_after": 0.1319}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 238, "seconds": 25.4, "device": "cuda", "apart": true, "l1_cat_before": 0.1319, "l1_cat_after": 0.1303, "eye_runs_max_diff": 1.7881393432617188e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.8, "device": "cuda", "apart": true, "l1_cat_before": 0.1303, "l1_cat_after": 0.1177}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.2, "device": "cuda", "apart": true, "l1_cat_before": 0.1177, "l1_cat_after": 0.1139}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 6.9, "device": "cuda", "apart": true, "l1_cat_before": 0.1139, "l1_cat_after": 0.1059}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.4, "device": "cuda", "apart": true, "l1_cat_before": 0.1059, "l1_cat_after": 0.1053}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 500, "seconds": 34.3, "device": "cuda", "apart": true, "l1_cat_before": 0.1053, "l1_cat_after": 0.0994}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_06__00001381_004", "plan_made": false, "plan_s": 0.6, "seconds": 165.9}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 53.8, "device": "cuda", "apart": true, "l1_cat_before": 0.2994, "l1_cat_after": 0.0682}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 227, "seconds": 29.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0682, "l1_cat_after": 0.0624, "eye_runs_max_diff": 1.7881393432617188e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0624, "l1_cat_after": 0.0563}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0563, "l1_cat_after": 0.0527}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 6.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0527, "l1_cat_after": 0.0471}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0471, "l1_cat_after": 0.0469}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 465, "seconds": 33.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0469, "l1_cat_after": 0.0423}
+{"gpu": 0, "cat": "cat__CAT_DATASET_01__CAT_01__00000289_025", "plan_made": true, "plan_s": 41.2, "seconds": 208.8}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 53.6, "device": "cuda", "apart": true, "l1_cat_before": 0.8189, "l1_cat_after": 0.1234}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 227, "seconds": 26.7, "device": "cuda", "apart": true, "l1_cat_before": 0.1234, "l1_cat_after": 0.1191, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.6, "device": "cuda", "apart": true, "l1_cat_before": 0.1191, "l1_cat_after": 0.0939}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0939, "l1_cat_after": 0.0848}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 6.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0848, "l1_cat_after": 0.0722}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 5.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0722, "l1_cat_after": 0.072}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 446, "seconds": 34.9, "device": "cuda", "apart": true, "l1_cat_before": 0.072, "l1_cat_after": 0.0591}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_03__00000824_008", "plan_made": false, "plan_s": 0.3, "seconds": 167.1}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.2, "device": "cuda", "apart": true, "l1_cat_before": 0.772, "l1_cat_after": 0.0833}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 233, "seconds": 28.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0833, "l1_cat_after": 0.0793, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0793, "l1_cat_after": 0.067}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 14.9, "device": "cuda", "apart": true, "l1_cat_before": 0.067, "l1_cat_after": 0.066}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 6.9, "device": "cuda", "apart": true, "l1_cat_before": 0.066, "l1_cat_after": 0.0611}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0611, "l1_cat_after": 0.061}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 582, "seconds": 33.0, "device": "cuda", "apart": true, "l1_cat_before": 0.061, "l1_cat_after": 0.0518}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_06__00001399_025", "plan_made": false, "plan_s": 0.5, "seconds": 167.2}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.5, "device": "cuda", "apart": true, "l1_cat_before": 0.6298, "l1_cat_after": 0.1132}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 240, "seconds": 26.6, "device": "cuda", "apart": true, "l1_cat_before": 0.1132, "l1_cat_after": 0.1105, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 22.0, "device": "cuda", "apart": true, "l1_cat_before": 0.1105, "l1_cat_after": 0.0979}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0979, "l1_cat_after": 0.0925}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0925, "l1_cat_after": 0.0855}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.4, "device": "cuda", "apart": true, "l1_cat_before": 0.0855, "l1_cat_after": 0.085}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 518, "seconds": 32.7, "device": "cuda", "apart": true, "l1_cat_before": 0.085, "l1_cat_after": 0.0799}
+{"gpu": 0, "cat": "afhq__pixabay_cat_000770", "plan_made": false, "plan_s": 0.1, "seconds": 165.8}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 53.5, "device": "cuda", "apart": true, "l1_cat_before": 0.8128, "l1_cat_after": 0.1252}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 235, "seconds": 36.9, "device": "cuda", "apart": true, "l1_cat_before": 0.1252, "l1_cat_after": 0.1233, "eye_runs_max_diff": 5.960464477539063e-08}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.6, "device": "cuda", "apart": true, "l1_cat_before": 0.1233, "l1_cat_after": 0.1084}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.1, "device": "cuda", "apart": true, "l1_cat_before": 0.1084, "l1_cat_after": 0.0996}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 6.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0996, "l1_cat_after": 0.0911}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0911, "l1_cat_after": 0.0908}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 478, "seconds": 36.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0908, "l1_cat_after": 0.0819}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_05__00001128_000", "plan_made": false, "plan_s": 0.4, "seconds": 178.2}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 53.4, "device": "cuda", "apart": true, "l1_cat_before": 0.3925, "l1_cat_after": 0.11}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 264, "seconds": 26.0, "device": "cuda", "apart": true, "l1_cat_before": 0.11, "l1_cat_after": 0.0915, "eye_runs_max_diff": 8.940696716308594e-08}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0915, "l1_cat_after": 0.0741}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0741, "l1_cat_after": 0.0671}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 6.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0671, "l1_cat_after": 0.0586}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0586, "l1_cat_after": 0.0581}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 475, "seconds": 34.4, "device": "cuda", "apart": true, "l1_cat_before": 0.0581, "l1_cat_after": 0.0502}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_04__00000929_009", "plan_made": false, "plan_s": 0.3, "seconds": 165.1}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 53.8, "device": "cuda", "apart": true, "l1_cat_before": 0.728, "l1_cat_after": 0.0935}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 234, "seconds": 27.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0935, "l1_cat_after": 0.0829, "eye_runs_max_diff": 1.7881393432617188e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0829, "l1_cat_after": 0.0655}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0655, "l1_cat_after": 0.0618}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 6.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0618, "l1_cat_after": 0.0499}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0499, "l1_cat_after": 0.0497}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 394, "seconds": 33.4, "device": "cuda", "apart": true, "l1_cat_before": 0.0497, "l1_cat_after": 0.0452}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_03__00000825_021", "plan_made": false, "plan_s": 0.3, "seconds": 165.7}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 53.7, "device": "cuda", "apart": true, "l1_cat_before": 0.4205, "l1_cat_after": 0.0973}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 222, "seconds": 24.4, "device": "cuda", "apart": true, "l1_cat_before": 0.0973, "l1_cat_after": 0.0918, "eye_runs_max_diff": 1.7881393432617188e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0918, "l1_cat_after": 0.0805}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0805, "l1_cat_after": 0.0727}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 6.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0727, "l1_cat_after": 0.0651}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0651, "l1_cat_after": 0.0647}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 443, "seconds": 32.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0647, "l1_cat_after": 0.0589}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_04__00001004_022", "plan_made": false, "plan_s": 0.3, "seconds": 163.0}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.5, "device": "cuda", "apart": true, "l1_cat_before": 0.6852, "l1_cat_after": 0.0986}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 289, "seconds": 29.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0986, "l1_cat_after": 0.0902, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0902, "l1_cat_after": 0.0751}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0751, "l1_cat_after": 0.0691}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0691, "l1_cat_after": 0.0603}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0603, "l1_cat_after": 0.0597}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 516, "seconds": 35.4, "device": "cuda", "apart": true, "l1_cat_before": 0.0597, "l1_cat_after": 0.0506}
+{"gpu": 0, "cat": "cat__CAT_DATASET_01__CAT_02__00000551_008", "plan_made": true, "plan_s": 43.3, "seconds": 213.4}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 53.7, "device": "cuda", "apart": true, "l1_cat_before": 0.4718, "l1_cat_after": 0.1094}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 218, "seconds": 34.1, "device": "cuda", "apart": true, "l1_cat_before": 0.1094, "l1_cat_after": 0.1071, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.7, "device": "cuda", "apart": true, "l1_cat_before": 0.1071, "l1_cat_after": 0.0927}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0927, "l1_cat_after": 0.0889}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 6.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0889, "l1_cat_after": 0.0796}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.4, "device": "cuda", "apart": true, "l1_cat_before": 0.0796, "l1_cat_after": 0.0793}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 469, "seconds": 34.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0793, "l1_cat_after": 0.075}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_06__00001424_003", "plan_made": false, "plan_s": 0.5, "seconds": 174.4}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.1, "device": "cuda", "apart": true, "l1_cat_before": 0.4885, "l1_cat_after": 0.1132}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 227, "seconds": 29.0, "device": "cuda", "apart": true, "l1_cat_before": 0.1132, "l1_cat_after": 0.1096, "eye_runs_max_diff": 1.7881393432617188e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 22.1, "device": "cuda", "apart": true, "l1_cat_before": 0.1096, "l1_cat_after": 0.0945}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0945, "l1_cat_after": 0.0895}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0895, "l1_cat_after": 0.0788}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.6, "device": "cuda", "apart": true, "l1_cat_before": 0.0788, "l1_cat_after": 0.0783}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 505, "seconds": 34.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0783, "l1_cat_after": 0.0689}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_05__00001284_019", "plan_made": false, "plan_s": 0.4, "seconds": 170.6}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.4, "device": "cuda", "apart": true, "l1_cat_before": 0.8619, "l1_cat_after": 0.0938}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 260, "seconds": 25.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0938, "l1_cat_after": 0.0836, "eye_runs_max_diff": 1.7881393432617188e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0836, "l1_cat_after": 0.0685}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0685, "l1_cat_after": 0.0616}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0616, "l1_cat_after": 0.05}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.7, "device": "cuda", "apart": true, "l1_cat_before": 0.05, "l1_cat_after": 0.0499}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 437, "seconds": 32.5, "device": "cuda", "apart": true, "l1_cat_before": 0.0499, "l1_cat_after": 0.045}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_05__00001232_020", "plan_made": false, "plan_s": 0.4, "seconds": 165.2}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 54.2, "device": "cuda", "apart": true, "l1_cat_before": 0.5538, "l1_cat_after": 0.1136}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 241, "seconds": 26.5, "device": "cuda", "apart": true, "l1_cat_before": 0.1136, "l1_cat_after": 0.1091, "eye_runs_max_diff": 1.1920928955078125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.8, "device": "cuda", "apart": true, "l1_cat_before": 0.1091, "l1_cat_after": 0.0942}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.3, "device": "cuda", "apart": true, "l1_cat_before": 0.0942, "l1_cat_after": 0.0902}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 7.0, "device": "cuda", "apart": true, "l1_cat_before": 0.0902, "l1_cat_after": 0.0814}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.8, "device": "cuda", "apart": true, "l1_cat_before": 0.0814, "l1_cat_after": 0.0809}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 507, "seconds": 33.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0809, "l1_cat_after": 0.0777}
+{"gpu": 0, "cat": "afhq__pixabay_cat_002695", "plan_made": false, "plan_s": 0.2, "seconds": 166.4}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 52.9, "device": "cuda", "apart": true, "l1_cat_before": 0.517, "l1_cat_after": 0.1367}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 202, "seconds": 25.9, "device": "cuda", "apart": true, "l1_cat_before": 0.1367, "l1_cat_after": 0.1346, "eye_runs_max_diff": 4.76837158203125e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.4, "device": "cuda", "apart": true, "l1_cat_before": 0.1346, "l1_cat_after": 0.1187}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.0, "device": "cuda", "apart": true, "l1_cat_before": 0.1187, "l1_cat_after": 0.1096}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 6.8, "device": "cuda", "apart": true, "l1_cat_before": 0.1096, "l1_cat_after": 0.0965}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.4, "device": "cuda", "apart": true, "l1_cat_before": 0.0965, "l1_cat_after": 0.0944}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 451, "seconds": 35.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0944, "l1_cat_after": 0.0903}
+{"gpu": 0, "cat": "cat__CAT_DATASET_02__CAT_05__00001122_026", "plan_made": false, "plan_s": 0.4, "seconds": 164.8}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 53.7, "device": "cuda", "apart": true, "l1_cat_before": 0.432, "l1_cat_after": 0.118}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 244, "seconds": 27.0, "device": "cuda", "apart": true, "l1_cat_before": 0.118, "l1_cat_after": 0.111, "eye_runs_max_diff": 1.7881393432617188e-07}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.7, "device": "cuda", "apart": true, "l1_cat_before": 0.111, "l1_cat_after": 0.0934}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 15.2, "device": "cuda", "apart": true, "l1_cat_before": 0.0934, "l1_cat_after": 0.0867}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 6.9, "device": "cuda", "apart": true, "l1_cat_before": 0.0867, "l1_cat_after": 0.0739}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.4, "device": "cuda", "apart": true, "l1_cat_before": 0.0739, "l1_cat_after": 0.0732}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 499, "seconds": 34.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0732, "l1_cat_after": 0.0664}
+{"gpu": 0, "cat": "cat__CAT_DATASET_01__CAT_00__00000349_015", "plan_made": true, "plan_s": 45.9, "seconds": 211.5}
+{"stage": 1, "layers": ["block-in: stick", "block-in: wet"], "strokes": 160, "seconds": 52.3, "device": "cuda", "apart": true, "l1_cat_before": 0.6421, "l1_cat_after": 0.1627}
+{"stage": 2, "layers": ["iris base", "irises", "lid shadow", "pupils", "lids", "highlights"], "strokes": 250, "seconds": 27.7, "device": "cuda", "apart": true, "l1_cat_before": 0.1627, "l1_cat_after": 0.1407, "eye_runs_max_diff": 8.940696716308594e-08}
+{"stage": 3, "layers": ["form"], "strokes": 160, "seconds": 21.2, "device": "cuda", "apart": true, "l1_cat_before": 0.1407, "l1_cat_after": 0.1019}
+{"stage": 4, "layers": ["edges"], "strokes": 140, "seconds": 14.9, "device": "cuda", "apart": true, "l1_cat_before": 0.1019, "l1_cat_after": 0.0877}
+{"stage": 5, "layers": ["markings"], "strokes": 160, "seconds": 6.7, "device": "cuda", "apart": true, "l1_cat_before": 0.0877, "l1_cat_after": 0.071}
+{"stage": 6, "layers": ["nose", "mouth"], "strokes": 54, "seconds": 4.2, "device": "cuda", "apart": true, "l1_cat_before": 0.071, "l1_cat_after": 0.0705}
+{"stage": 7, "layers": ["ear back", "ear fill", "ear rim", "ear shadow", "ear tufts", "muzzle dots", "whiskers", "brow whiskers"], "strokes": 414, "seconds": 33.1, "device": "cuda", "apart": true, "l1_cat_before": 0.0705, "l1_cat_after": 0.0664}
+{"gpu": 0, "cat": "cat__CAT_DATASET_01__CAT_02__00000632_012", "plan_made": true, "plan_s": 41.6, "seconds": 204.3}
+{"gpu": 0, "stop": "time", "minutes": 403.2}

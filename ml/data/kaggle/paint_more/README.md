@@ -45,7 +45,8 @@ Sessions: about 470 cats each (173 s a cat per T4, 680 minutes), so about 12 ses
 | 1 (2026-12-11, version 1) | 0 | 439 (GPU0 218, GPU1 221), 0 errors | 160 | time, 682.5 min | `out_s01/`; cats in `runs/paint_stages/`, plans in `data/processed/sketch_plan/kaggle/` |
 | 2 (2026-12-12, version 2) | 436, `SKIP` = the 3 cats GPU1 painted past it | 438 (218, 220), 0 errors | 164 | time, 681 min | `out_s02/`; 435 cats in `runs/paint_stages/`, 3 held in `runs/paint_stages_remote/` |
 | 3 (2026-12-13, version 3) | 875, `SKIP` = 2 cats | 426 (213, 213), 0 errors | 141 | time, 681 min | `out_s03/`; 424 cats in `runs/paint_stages/`, 2 held |
-| 4 (2026-12-14, version 4) | 1303, `SKIP` none, `REDO` = the 5 held cats first; `STOP_MIN` 400 | running | | | |
+| 4 (2026-12-14, version 4) | 1303, `SKIP` none, `REDO` = the 5 held cats first; `STOP_MIN` 400 | 261 (133, 128), 0 errors | 87 | time, 403 min | `out_s04/`; 257 in `runs/paint_stages/` (the 5 repaints all passed, 0 pixels off), 4 held |
+| 5 (2026-12-19, version 5) | 1555, `SKIP` = 782 (2 Kaggle, 780 Mac), `REDO` none; `STOP_MIN` 680 | running | | | |
 
 Session 1: 170 s a cat with a plan, 213 s without (the plan 43 s on the CPU, not the 164.6 s of the dry run), so 439
 cats, not 470. The two GPUs take every other cat, so a session ends with one GPU a cat or two ahead: the next `START`
@@ -88,3 +89,11 @@ Mac's `done.txt`. `touch mac/STOP` stops both after the cat each is painting.
 `next_session.py` sets `START` and `SKIP` in `kernel/run.py` from both Kaggle's `done.txt` and the Mac's logs, so a
 Kaggle session never paints a cat the Mac has painted. Run it before every push from session 5 on. Session 4 (running)
 paints from 1303 for 400 minutes and cannot reach the Mac's cats.
+
+2026-12-19: the quota was back (30 h). Session 4's 4 held cats (`afhq__flickr_cat_000717`, `…CAT_01__00000206_022`,
+`…CAT_03__00000832_024`, `…CAT_06__00001475_024`: 2, 22, 1, 1 pixels off) are `REDO` for session 6; session 5 was pushed
+before session 4 was checked. The Mac had painted 788 cats in five days, 0 errors (about 155 a day, not 430: it was
+not painting all the time); the 781 finished at the check all passed it (max diff 0.049, 51 pixels off in all) and are
+in `runs/paint_stages/`. Their stage-7 l1 is the Kaggle cats' (median 0.0535 against 0.0527, p90 0.084 against 0.081).
+`runs/paint_stages/`: 2,336 cats, 26 GB.
+
