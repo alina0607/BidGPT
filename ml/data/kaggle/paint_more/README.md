@@ -46,7 +46,8 @@ Sessions: about 470 cats each (173 s a cat per T4, 680 minutes), so about 12 ses
 | 2 (2026-12-12, version 2) | 436, `SKIP` = the 3 cats GPU1 painted past it | 438 (218, 220), 0 errors | 164 | time, 681 min | `out_s02/`; 435 cats in `runs/paint_stages/`, 3 held in `runs/paint_stages_remote/` |
 | 3 (2026-12-13, version 3) | 875, `SKIP` = 2 cats | 426 (213, 213), 0 errors | 141 | time, 681 min | `out_s03/`; 424 cats in `runs/paint_stages/`, 2 held |
 | 4 (2026-12-14, version 4) | 1303, `SKIP` none, `REDO` = the 5 held cats first; `STOP_MIN` 400 | 261 (133, 128), 0 errors | 87 | time, 403 min | `out_s04/`; 257 in `runs/paint_stages/` (the 5 repaints all passed, 0 pixels off), 4 held |
-| 5 (2026-12-19, version 5) | 1555, `SKIP` = 782 (2 Kaggle, 780 Mac), `REDO` none; `STOP_MIN` 680 | running | | | |
+| 5 (2026-12-19, version 5) | 1555, `SKIP` = 782 (2 Kaggle, 780 Mac), `REDO` none; `STOP_MIN` 680 | 436 (220, 216), 0 errors | 160 | time, 681 min | `out_s05/`; all 436 in `runs/paint_stages/` |
+| 6 (2026-12-20, version 6) | 1992, `SKIP` = 846 (3 Kaggle, 843 Mac), `REDO` = session 4's 4 held cats; `STOP_MIN` 680 | running | | | |
 
 Session 1: 170 s a cat with a plan, 213 s without (the plan 43 s on the CPU, not the 164.6 s of the dry run), so 439
 cats, not 470. The two GPUs take every other cat, so a session ends with one GPU a cat or two ahead: the next `START`
@@ -97,3 +98,10 @@ not painting all the time); the 781 finished at the check all passed it (max dif
 in `runs/paint_stages/`. Their stage-7 l1 is the Kaggle cats' (median 0.0535 against 0.0527, p90 0.084 against 0.081).
 `runs/paint_stages/`: 2,336 cats, 26 GB.
 
+2026-12-20: session 5 painted 436 cats in 681 minutes (median 175 s a cat, stage-7 l1 median 0.051), 0 errors, and made
+160 plans (now 709 in `sketch_plan/kaggle/`, none clashing). With the Mac's next 62 cats, 498 were checked: 497 passed
+and are in `runs/paint_stages/`; 1 is held in `runs/paint_stages_remote/` (`afhq__pixabay_cat_000020`, a Mac cat, 1 pixel
+off, max 0.152) and is `REDO` in `kernel/run.py` for session 7 (move it out of `paint_stages_remote/` before unpacking
+session 7). Session 4's 4 held folders were moved out before session 5 was unpacked; session 6 repaints them.
+Session 6 (version 6) was pushed with 2,695 cats on its list (4 `REDO` + the 2,691 not painted by Kaggle or the Mac).
+`runs/paint_stages/`: 2,833 cats, 31 GB.
