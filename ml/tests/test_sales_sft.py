@@ -210,3 +210,33 @@ def test_format_10_drops_the_seller_views_oldest_lines_to_fit(monkeypatch):
         assert words(b["prompt"] + b["target"]) <= S.MAX_TOKENS and b["prompt"].count("\n") < a["prompt"].count("\n")
         assert a["prompt"].endswith(b["prompt"].split("\n", 1)[1])               # the oldest lines went first
     assert S.examples(s, 8, words) == S.examples(s, 8)                             # format 8 as before
+
+
+def test_format_11_shows_the_seller_the_openings_only_when_deciding():
+    cat = {"age": "2 years", "breed": "mixed", "home": "indoor", "fixed": "spayed", "health": "healthy",
+           "virus": "FIV negative", "company": [], "temperament": "calm", "quirks": []}
+    s = {**sale(6), "sale": {"cat": cat, "seller_style": "plain", "asking": 80}}
+    offers = {e["name"]: e["offer"] for e in s["events"] if e["kind"] == "react"}
+    s["events"] = [e for e in s["events"] if e["kind"] != "sold"] + [
+        {"kind": "decide", "name": n, "offer": o, "action": "refuse", "says": "No."} for n, o in offers.items()]
+    ten, eleven = S.examples(s, 10), S.examples(s, 11)
+    assert [e for e in ten if e["task"] != "decide"] == [e for e in eleven if e["task"] != "decide"]
+    pairs = [(a, b) for a, b in zip(ten, eleven, strict=True) if a["task"] == "decide"]
+    assert len(pairs) == len(offers)
+    openings = {e["name"]: e["says"] for e in s["events"] if e["kind"] == "open"}
+    for a, b in pairs:
+        old, new = (e["prompt"].split(fmt.LOG)[1].split("\n") for e in (a, b))
+        assert openings[a["name"]] not in a["prompt"] and new[0].endswith(openings[a["name"]])
+        assert new[1:] == old[1:] and a["target"] == b["target"]       # it takes the place of the oldest line
+
+
+def test_the_opening_stays_when_a_format_11_view_is_cut_to_fit(monkeypatch):
+    cat = {"age": "2 years", "breed": "mixed", "home": "indoor", "fixed": "spayed", "health": "healthy",
+           "virus": "FIV negative", "company": [], "temperament": "calm", "quirks": []}
+    s = {**sale(6), "sale": {"cat": cat, "seller_style": "plain", "asking": 80}}
+    offer = [e["offer"] for e in s["events"] if e["kind"] == "react" and e["name"] == "Ann"][-1]
+    s["events"] = [e for e in s["events"] if e["kind"] != "sold"] + [
+        {"kind": "decide", "name": "Ann", "offer": offer, "action": "refuse", "says": "No."}]
+    monkeypatch.setattr(S, "MAX_TOKENS", 1)
+    log = S.examples(s, 11, lambda text: len(text.split()))[-1]["prompt"].split(fmt.LOG)[1].split("\n")
+    assert len(log) == 2 and log[0].startswith("Ann (") and log[1].startswith("Ann's final offer")

@@ -33,7 +33,7 @@ from pathlib import Path
 from typing import Any
 
 from .format import (ANIMAL_TOKENS, ANSWER, ANSWER_FORMATS, ASK, BUYER_TOKENS, DECIDE, END, IMAGINE, ITEM, LINE_FIRST_FORMATS, LOG,
-                     NOTE, NOTE_FORMATS, OPEN, PERSONA, REACT, REPLY, SELLER, SELLER_FORMATS, THING_TOKENS,
+                     NOTE, NOTE_FORMATS, OPEN, OPENING_FORMATS, PERSONA, REACT, REPLY, SELLER, SELLER_FORMATS, THING_TOKENS,
                      TOKEN_FORMATS)
 from .schema import DATA_DIR
 from .stories import mention_order
@@ -43,7 +43,9 @@ PROMPT_FORMAT = 5          # 4 (buyer GPT B1): the card shows a budget; 5: no bu
                            # animal, the persona and the scene's three things as tokens (format.py); 7: as 5, and
                            # older rounds keep a short note of their answer, which the buyer writes as a task;
                            # 9: as 5, the scene written line first (format.LINE_FIRST_FORMATS); 10: as 8, and older
-                           # rounds keep the seller's answers (format.ANSWER_FORMATS, Story)
+                           # rounds keep the seller's answers (format.ANSWER_FORMATS, Story); 11: as 10, and the
+                           # seller decides with the buyer's opening in view (format.OPENING_FORMATS)
+HEARD = 12                                 # public lines of the sale the seller sees
 K = 2                                      # full rounds in the story (fits 768 tokens: devlog 2026-10-11 §3)
 # Format 10: how much of the older rounds' answers the story keeps, so every example still fits 768 tokens
 # (docs/prompt-format-older-answers.md). The whole story may hold STORY_WORDS words; what the rest of it leaves is
@@ -219,6 +221,14 @@ def seller_prompt(card_line: str, story: str, task_token: str, item: str = "cat"
     return f"{ITEM}{item}{END}{SELLER}{card_line}{END}{LOG}{story}{END}{task_token}"
 
 
+def decide_lines(heard: list[str], opening: str | None) -> list[str]:
+    """What the seller has in view when deciding on one buyer (prompt format 11): that buyer's opening line, then the
+    latest other public lines, HEARD lines in all as before. The training data and the game (cat_market) both build the view here."""
+    if opening is None:
+        return heard
+    return [opening, *[line for line in heard if line != opening][-(HEARD - 1):]]
+
+
 class _Walk:
     """Goes through one sale's events, keeping each buyer's story and offer, and collects the examples."""
 
@@ -233,21 +243,23 @@ class _Walk:
         self.meta = {"seed": self.seed, "author": sale.get("author", "qwen_v9_edited")}
         self.seller = prompt_format in SELLER_FORMATS                  # format 8: the seller's examples too
         self.seller_card = seller_card(sale["sale"]) if self.seller else ""
+        self.openings: dict[str, str] = {}   # each buyer's opening line as the seller heard it
         self.seller_log: list[str] = []      # everything said in the open: openings, questions, answers, reactions
 
-    def add_seller(self, task: str, lines: list[str], target: str, name: str = "seller") -> None:
+    def add_seller(self, task: str, lines: list[str], target: str, name: str = "seller",
+                   keep: int = 0) -> None:
         """One seller example (format 8): the seller's prompt for the task and what the seller did. With a token
         count (format 10), the oldest lines go first until prompt and target fit MAX_TOKENS, instead of sft.py
-        skipping the whole example (the late rounds of long sales)."""
+        skipping the whole example (the late rounds of long sales); the first `keep` lines always stay."""
         while True:
             prompt = seller_prompt(self.seller_card, "\n".join(lines) or "(nothing yet)", TASK_TOKENS[task],
                                    animal(self.prompt_format))
-            if not self.count or len(lines) <= 1 or self.count(prompt + target + END) <= MAX_TOKENS:
+            if not self.count or len(lines) <= keep + 1 or self.count(prompt + target + END) <= MAX_TOKENS:
                 break
-            lines = lines[1:]
+            lines = lines[:keep] + lines[keep + 1:]
         self.out.append({"task": task, "name": name, "prompt": prompt, "target": target + END, **self.meta})
 
-    def heard(self, k: int = 12) -> list[str]:
+    def heard(self, k: int = HEARD) -> list[str]:
         """The seller's view: the last k public lines of the sale."""
         return self.seller_log[-k:]
 
@@ -263,7 +275,8 @@ class _Walk:
         self.add("open", name, None, "(nothing yet)", f"{e['says']} | {money(e['offer'])}")
         self.offers[name] = e["offer"]
         self.stories[name].opening = f"Your opening ({money(e['offer'])}): {e['says']}"
-        self.seller_log.append(f"{name} ({money(e['offer'])}): {e['says']}")
+        self.openings[name] = f"{name} ({money(e['offer'])}): {e['says']}"
+        self.seller_log.append(self.openings[name])
 
     def ask(self, e: dict[str, Any]) -> None:
         """The question this buyer asks, from their story so far; it starts the round under way."""
@@ -321,8 +334,9 @@ class _Walk:
             return
         name = e["name"]
         price = money(e["price"]) if e.get("price") else "-"
-        story = [*self.heard(), f"{name}'s final offer: {money(e['offer'])}"]
-        self.add_seller("decide", story, f"{e['action']} | {price} | {e['says']}", name)
+        opening = self.openings.get(name) if self.prompt_format in OPENING_FORMATS else None
+        story = [*decide_lines(self.heard(), opening), f"{name}'s final offer: {money(e['offer'])}"]
+        self.add_seller("decide", story, f"{e['action']} | {price} | {e['says']}", name, keep=1 if opening else 0)
         if e.get("reply"):
             buyer_story = self.stories[name].text() + f"\nSeller ({price}): {e['says']}"
             self.add("reply", name, e["offer"], buyer_story, f"{e['reply'][0]} | {e['reply'][1]}")
@@ -415,9 +429,10 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", type=Path, default=OUT_DIR)
     ap.add_argument("--tokenizer", type=Path, default=TOKENIZER_DIR / "sp8192.model")
-    ap.add_argument("--prompt-format", type=int, default=PROMPT_FORMAT, choices=[4, 5, 6, 7, 8, 9, 10],
+    ap.add_argument("--prompt-format", type=int, default=PROMPT_FORMAT, choices=[4, 5, 6, 7, 8, 9, 10, 11],
                     help="4 rebuilds buyer GPT B1's data (budget on the card); 6 uses the persona, animal and thing "
-                         "tokens; 9 writes the scene line first; 10 keeps older rounds' answers")
+                         "tokens; 9 writes the scene line first; 10 keeps older rounds' answers; 11 is 10 with "
+                         "the buyer's opening in the seller's view when they decide")
     ap.add_argument("--sources", choices=["b2", "b3", "b4", "b5", "b6", "b7"], default="b2",
                     help="b2: the sales of B2 (default); b3: all format-5 sales so far plus Muse's 100; "
                          "b4: b3 plus sales_b3.jsonl (the scene-quota sales); b5: with the seller's decisions; "

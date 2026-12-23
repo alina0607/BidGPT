@@ -16,7 +16,8 @@ it answers each question from the cat's sheet (its facts, a way of talking and a
 what has been said, and at the end decides on each final offer (accept, counter or refuse); a buyer it counters
 answers once (accept or walk). With the seller played by the model the player can be one of the buyers (`player`), or
 nobody, and the model plays both sides (tools/self_play.py). The seller sees what the training sales gave it: the last
-twelve public lines (openings, questions, answers and reactions), never a buyer's card or story.
+twelve public lines (openings, questions, answers and reactions), never a buyer's card or story; from prompt format 11
+on, it decides on a buyer with that buyer's opening line in view.
 """
 
 from __future__ import annotations
@@ -30,8 +31,9 @@ from typing import Any, cast
 
 from . import stories
 from .asking import asking
-from .format import ANSWER_FORMATS, END, LINE_FIRST_FORMATS, SELLER_FORMATS
-from .sales_sft import CARDS_FILE, TASK_TOKENS, Story, animal, buyer_prompt, card, money, seller_card, seller_prompt
+from .format import ANSWER_FORMATS, END, LINE_FIRST_FORMATS, OPENING_FORMATS, SELLER_FORMATS
+from .sales_sft import (CARDS_FILE, HEARD, TASK_TOKENS, Story, animal, buyer_prompt, card, decide_lines, money, seller_card,
+                        seller_prompt)
 from .schema import DATA_DIR
 
 ML_DIR = DATA_DIR.parent
@@ -40,14 +42,13 @@ CHECKPOINTS = (ML_DIR / "runs" / "sft_b7" / "best.pt", ML_DIR / "runs" / "sft_b6
                ML_DIR / "runs" / "sft_b5" / "best.pt",
                ML_DIR / "runs" / "sft_b3_resume" / "best.pt", ML_DIR / "runs" / "sft_b2" / "best.pt",
                ML_DIR / "runs" / "sft_b1" / "best.pt")
-SELLER_CHECKPOINTS = (ML_DIR / "runs" / "sft_b7" / "best.pt",        # prompt formats 8 and 10: the seller's side too
+SELLER_CHECKPOINTS = (ML_DIR / "runs" / "sft_b7" / "best.pt",        # prompt formats 8, 10 and 11: the seller's side too
                       ML_DIR / "runs" / "sft_b6" / "best.pt",
                       ML_DIR / "runs" / "sft_b5" / "best.pt")
 TYPICAL = 75                               # a typical cat's price in the sales the model learned from
 # note: prompt format 7; answer, decide and reply: format 8 (the longest written ones are 117, 64 and 51 tokens).
 # open was 48 until B5: 1,923 of B5's 8,030 written openings are longer (the b3 sales', up to 83 tokens) and were cut.
 MAX_NEW = {"open": 96, "ask": 48, "react": 80, "imagine": 64, "note": 32, "answer": 120, "decide": 72, "reply": 56}
-HEARD = 12                                 # public lines the seller sees, as in the training sales (_Walk.heard)
 SELLER_ACTIONS = ("accept", "counter", "refuse")
 # A line-first scene (format 9) ends with its list, so a cut would lose the list: room for the longest written scene
 # (85 tokens in B4's sales; 126 of 3,740 were longer than 64). Older formats keep 64, so their evaluations do not move.
@@ -108,7 +109,7 @@ def load_named(name: str, device: str = "cpu") -> BuyerGPT | None:
 
 
 def load_seller(device: str = "cpu") -> BuyerGPT | None:
-    """The newest model that learned the seller's side too (prompt format 8 or 10), or None."""
+    """The newest model that learned the seller's side too (prompt format 8, 10 or 11), or None."""
     path = next((p for p in SELLER_CHECKPOINTS if p.exists()), None)
     return BuyerGPT(path, device) if path else None
 
@@ -246,6 +247,7 @@ class CatMarket:
     label: str = "buy"
     # what the seller has heard, in the training sales' words: openings, questions, answers, reactions (_Walk.heard)
     public: list[str] = field(default_factory=list)
+    openings: dict[str, str] = field(default_factory=dict)      # each buyer's opening line, as in `public`
     seller: dict[str, Any] | None = None        # the cat's sheet when the model is the seller (seller_sheet)
     player: str | None = None                   # the player's name when the player is one of the buyers
     waiting: str | None = None                  # what the player-buyer must do next: open, ask, react or reply
@@ -345,7 +347,8 @@ class CatMarket:
             return
         self._log(name, row["says"], "model")
         self.stories[name].opening = f"Your opening ({money(row['offer'])}): {row['says']}"
-        self.public.append(f"{name} ({money(row['offer'])}): {row['says']}")
+        self.openings[name] = f"{name} ({money(row['offer'])}): {row['says']}"
+        self.public.append(self.openings[name])
 
     def present(self) -> list[str]:
         """Buyers still bidding (offer above 0), in seating order."""
@@ -469,6 +472,11 @@ class CatMarket:
         """The seller's view: the last HEARD public lines of the sale."""
         return "\n".join(self.public[-HEARD:]) or "(nothing yet)"
 
+    def heard_deciding(self, name: str) -> str:
+        """The seller's view when deciding on this buyer: from prompt format 11 on, their opening line comes first."""
+        opening = self.openings.get(name) if self.gpt.prompt_format in OPENING_FORMATS else None
+        return "\n".join(decide_lines(self.public[-HEARD:], opening)) or "(nothing yet)"
+
     def _seller_say(self, task: str, story: str) -> tuple[dict[str, Any] | None, str]:
         """One seller line from the model, parsed (None when unreadable: shown as it is and counted), and the text."""
         prompt = seller_prompt(seller_card(self._sheet), story, TASK_TOKENS[task], animal(self.gpt.prompt_format))
@@ -507,10 +515,11 @@ class CatMarket:
     def _decide_all(self) -> None:
         """The seller's decision on every final offer (accept, counter or refuse), each from the same view of the sale
         with that buyer's final offer, as in the training sales; a model buyer answers a counter-offer at once."""
-        heard, ask = self.heard(), self._sheet["asking"]
+        ask = self._sheet["asking"]
+        views = {name: self.heard_deciding(name) for name in self.present()}   # before any decision is said
         for name in self.present():
             offer = self.offers[name]
-            row, _ = self._seller_say("decide", heard + f"\n{name}'s final offer: {money(offer)}")
+            row, _ = self._seller_say("decide", views[name] + f"\n{name}'s final offer: {money(offer)}")
             if row is None:
                 self.decisions[name] = {"offer": offer, "action": None}      # unreadable: no deal with this buyer
                 continue
@@ -555,7 +564,8 @@ class CatMarket:
             raise ValueError("the first offer must be a whole number of dollars above 0")
         start = len(self.log)
         self._log(self._me, f"{says} ({money(offer)})", "player")
-        self.public.append(f"{self._me} ({money(offer)}): {says}")
+        self.openings[self._me] = f"{self._me} ({money(offer)}): {says}"
+        self.public.append(self.openings[self._me])
         self.offers[self._me], self.waiting = offer, None
         self._next_question()
         self._advance()

@@ -197,3 +197,23 @@ def test_a_sale_with_two_guests_of_the_same_name_is_refused():
         raise AssertionError("two buyers of one name were seated")
     m = C.CatMarket.start(ScriptedGPT(), 2, seed=1, cards=CARDS, guests=[a, b], ask=False)
     assert list(m.cards) == [a["name"], b["name"]]
+
+
+def test_a_format_11_seller_decides_with_the_buyers_opening_in_view():
+    for prompt_format, shown in ((10, False), (11, True)):
+        gpt = ScriptedSeller()
+        gpt.prompt_format = prompt_format
+        m = C.CatMarket.start(gpt, 3, seed=4, cards=CARDS, seller=C.seller_sheet(2502), player="Alina")
+        m.player_open("I'm Alina and my home is quiet.", 40)
+        while m.waiting != "reply":
+            if m.waiting == "ask":
+                m.player_ask("Does she scratch?")
+            else:
+                m.player_react("Fine.", 50)
+        decides = [p for p in gpt.prompts if p.endswith(C.TASK_TOKENS["decide"])]
+        assert len(decides) == len(m.present()) == 4
+        for name, prompt in zip(m.present(), decides, strict=True):
+            log = prompt.split("<|log|>")[1].split("\n")
+            assert len(log) == C.HEARD + 1 and f"{name}'s final offer" in log[-1]
+            assert (log[0] == m.openings[name]) is shown
+        assert ("my home is quiet" in decides[-1]) is shown
